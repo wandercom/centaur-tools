@@ -1,7 +1,8 @@
 ---
 import Mark from '../components/centaur/Mark.astro';
-import {pages} from '../data/centaur';
+import {pages, claims} from '../data/centaur';
 import '../styles/centaur.css';
+interface Props { title: string; description: string }
 const {title, description} = Astro.props;
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 const canonical = new URL(path, 'https://centaur.tools');
@@ -14,7 +15,7 @@ const canonical = new URL(path, 'https://centaur.tools');
   <link rel="icon" href="/centaur-mark.svg" type="image/svg+xml" />
   <link rel="canonical" href={canonical} />
   <link rel="alternate" type="text/markdown" href="/llms-full.txt" title="Centaur in Markdown" />
-  <title>{title === 'Centaur' ? 'Centaur — Spend judgment where it counts' : title+' | Centaur'}</title>
+  <title>{title === 'Centaur' ? 'Centaur | '+claims.headline : title+' | Centaur'}</title>
   <meta name="description" content={description}/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="Centaur"/>
@@ -36,12 +37,12 @@ const canonical = new URL(path, 'https://centaur.tools');
     <footer>
       <a href="/" class="brand" aria-label="Centaur home"><Mark/>Centaur</a>
       <p>Human judgment. Machine execution. Evidence you can inspect.</p>
-      <div class="elsewhere" aria-label="Related sites">
+      <nav class="elsewhere" aria-label="Related sites">
         <a href="https://perardua.dev/">Jeremy McEntire</a>
         <a href="https://labs.wander.com/">Wander Labs</a>
         <a href="https://exemplar.tools/">Exemplar</a>
         <a href="https://pact.tools/">Pact</a>
-      </div>
+      </nav>
     </footer>
   </div>
 </body>

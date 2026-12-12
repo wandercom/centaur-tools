@@ -1,13 +1,13 @@
 ---
 import Layout from '../layouts/CentaurLayout.astro';
-import {articles, claims, formatDate} from '../data/centaur';
-const feature = articles[0];
+import {featuredArticle as feature, claims, formatDate} from '../data/centaur';
+
 ---
 <Layout title="Centaur" description={claims.summary}>
   <section class="hero" aria-labelledby="main-title">
     <div class="hero-words">
       <p class="kicker">The Centaur philosophy</p>
-      <h1 id="main-title">Spend judgment<br class="widebreak"/> where it counts.</h1>
+      <h1 id="main-title">{claims.headline}</h1>
       <p class="lede">{claims.summary}</p>
       <div class="actions"><a class="primary" href="/practice/">Learn the practice</a><a href="/writing/">Read the essays</a></div>
     </div>
@@ -50,6 +50,6 @@ const feature = articles[0];
   </section>
   <section class="section latest" aria-labelledby="latest-title">
     <div><p class="kicker">From the essays</p><h2 id="latest-title">{feature.title}</h2><p class="byline">Jeremy McEntire · <time datetime={feature.date}>{formatDate(feature.date)}</time></p></div>
-    <div><p>{feature.note}</p><p><a href={feature.href}>Read on LinkedIn</a> <span class="inline-divider">/</span> <a href="/writing/">Browse the reading list</a></p></div>
+    <div><p>{feature.note}</p><p><a href={feature.href}>Read on {feature.source}</a> <span class="inline-divider">/</span> <a href="/writing/">Browse the reading list</a></p></div>
   </section>
 </Layout>

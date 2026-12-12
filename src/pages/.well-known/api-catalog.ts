@@ -15,9 +15,9 @@ const BODY = JSON.stringify({
       ],
       'service-doc': [
         {
-          href: 'https://centaur.tools/llms-full.txt',
+          href: 'https://centaur.tools/registry-api.txt',
           type: 'text/markdown',
-          title: 'centaur.tools — full context for AI agents',
+          title: 'Centaur registry API reference',
         },
       ],
       item: [

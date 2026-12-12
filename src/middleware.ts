@@ -20,6 +20,7 @@ const CONTENT_TYPE_OVERRIDES: Record<string, string> = {
 
 // Advertise the current editorial representation; existing API URLs remain available.
 const ROOT_LINK_HEADER =
+  '</.well-known/api-catalog>; rel="api-catalog", ' +
   '</llms.txt>; rel="alternate"; type="text/markdown", ' +
   '</llms-full.txt>; rel="alternate"; type="text/markdown"';
 
