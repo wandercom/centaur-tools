@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/CentaurLayout.astro';
+---
+<Layout title="Human in the loop" description="Give people authority at the points that change the result. Give agents bounded work and check it independently.">
+  <section class="pagehead"><p class="kicker">The practice</p><h1>Keep the human where the decision is.</h1><p class="lede">The worst time to ask what a system should do is after someone has built it. Put the human in the loop while a decision is still cheap to change.</p></section>
+  <section class="section case"><div><h2>Before</h2><p>Define the work.</p></div><div class="section-copy"><p>Write the result, the boundaries, and a few examples that would prove it wrong. Decide who owns each fact and which promises cross team boundaries. Settle the expensive disagreements before agents start work in parallel.</p><p>For a change to checkout, “make it faster” is insufficient. “Do not charge a guest more than the quote they accepted” gives an independent tester something to check.</p></div></section>
+  <section class="section case"><div><h2>During</h2><p>Protect attention.</p></div><div class="section-copy">
+    <p>An agent should know when it can make a routine, reversible decision, when to flag an assumption, and when work must stop for a person with authority.</p>
+    <div class="interrupts">
+      <details><summary>Interrupt now <span>Decision or permission</span></summary><p>A material choice cannot be inferred safely. Bring the fact in dispute, the options, and what stops until someone decides.</p></details>
+      <details><summary>Look soon <span>Important judgment call</span></summary><p>Work can proceed reversibly. Surface the assumption clearly and leave time to correct it before it becomes expensive.</p></details>
+      <details><summary>Keep on the board <span>Routine work and full detail</span></summary><p>Leave status, decisions made, and evidence in the workstream. A person can see what happened without reading the entire transcript.</p></details>
+    </div>
+    <p>Jeremy describes this interface as Dash in <a href="https://www.linkedin.com/pulse/productivity-jeremy-mcentire-sna1c">Productivity</a>. It is an example of the operating model, not a claim that every connector is available.</p>
+  </div></section>
+  <section class="section case"><div><h2>After</h2><p>Ask for evidence.</p></div><div class="section-copy"><p>Acceptance should check what a user or another service can observe. Test the promise from outside the implementation. A failed check should name what did not hold; a passing check should not silently approve anything it never exercised.</p><p>The remaining human review should fit the risk. A reversible copy change and a money movement do not warrant the same stop.</p><p><a href="/chiron/">See how Chiron applies this to engineering</a></p></div></section>
+</Layout>

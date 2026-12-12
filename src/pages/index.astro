@@ -1,75 +1,55 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
+import Layout from '../layouts/CentaurLayout.astro';
+import {articles, claims, formatDate} from '../data/centaur';
+const feature = articles[0];
 ---
-
-<BaseLayout>
-  <Nav />
-
-  <section class="max-w-3xl mx-auto px-6 pt-16 pb-20">
-    <h1 class="text-4xl font-bold text-primary tracking-tight leading-tight mb-6">
-      Find what's already been built.
-    </h1>
-    <p class="text-lg text-body leading-relaxed mb-10 max-w-2xl">
-      A community registry for AI tools. Discover who's working on similar problems. Keep the incentives that make building worthwhile.
-    </p>
-    <div class="flex items-center gap-5">
-      <a href="/explore" class="px-5 py-2.5 bg-emphasis font-medium text-sm rounded-md hover:opacity-90 transition-opacity" style="color: #ffffff;">
-        Explore the registry
-      </a>
-      <a href="/submit" class="text-sm text-emphasis hover:opacity-70 transition-opacity">
-        Submit a tool
-      </a>
+<Layout title="Centaur" description={claims.summary}>
+  <section class="hero" aria-labelledby="main-title">
+    <div class="hero-words">
+      <p class="kicker">The Centaur philosophy</p>
+      <h1 id="main-title">Spend judgment<br class="widebreak"/> where it counts.</h1>
+      <p class="lede">{claims.summary}</p>
+      <div class="actions"><a class="primary" href="/practice/">Learn the practice</a><a href="/writing/">Read the essays</a></div>
     </div>
+    <figure class="hero-figure">
+      <svg role="img" aria-labelledby="flow-title" viewBox="0 0 420 370" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <title id="flow-title">A person makes a decision. Agents explore several paths. Independent evidence brings the work back to a decision.</title>
+        <defs><pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#9da8e5" opacity=".32"/></pattern></defs>
+        <rect width="420" height="370" rx="24" fill="url(#dots)"/>
+        <g stroke="#8786db" stroke-width="1.25"><path d="M88 211C137 211 121 128 180 128s48 83 102 83h46"/><path d="M88 211h240"/><path d="M88 211c49 0 33 81 92 81s48-81 102-81h46"/><path d="M133 168c42-68 103-68 161-68" opacity=".55"/><path d="M135 253c58 58 94 67 159 67" opacity=".55"/></g>
+        <path d="M88 211c49 0 33-83 92-83s48 83 102 83h46" stroke="#d4f694" stroke-width="3.5" stroke-linecap="round"/>
+        <g fill="#211955" stroke="#aaa5ee" stroke-width="1.5"><circle cx="180" cy="211" r="8"/><circle cx="180" cy="292" r="8"/><circle cx="296" cy="100" r="4"/><circle cx="296" cy="320" r="4"/></g>
+        <g fill="#d4f694"><circle cx="88" cy="211" r="12"/><circle cx="180" cy="128" r="8"/><circle cx="328" cy="211" r="12"/></g>
+        <g fill="#f5f7fe" font-family="system-ui,sans-serif" font-size="16"><text x="36" y="248">Judgment</text><text x="146" y="100">Execution</text><text x="281" y="248">Evidence</text></g>
+        <g stroke="#d4f694" stroke-width="1.6" opacity=".65"><circle cx="88" cy="211" r="20"/><circle cx="328" cy="211" r="20"/></g>
+      </svg>
+    </figure>
   </section>
 
-  <section class="max-w-3xl mx-auto px-6 py-16 border-t border-rule">
-    <h2 class="text-xl font-semibold text-primary mb-8">The origin</h2>
-    <div class="space-y-5 text-body leading-relaxed">
-      <p>In 1997, Garry Kasparov lost to Deep Blue. His response wasn't to stop playing chess. It was to invent a new kind — advanced chess, where human and machine play together.</p>
-      <p>The team that won wasn't the best human or the best machine. It was the best partnership. We call that a centaur.</p>
-    </div>
-
-    <div class="border-t border-rule my-12"></div>
-
-    <div class="space-y-5 text-body leading-relaxed">
-      <p>The AI tools moment feels like that. Builders everywhere. Discoveries daily. The energy is real and the work is extraordinary. But spend time in the channels where this work happens and you'll notice something: the room is full and somehow also empty.</p>
-      <p>Everyone broadcasts. Nobody accumulates. Two nearly equivalent tools appear in consecutive messages and nobody asks: how do these differ? What does one do that the other doesn't? Wouldn't it be something if someone built the version that had both?</p>
-      <p>The signal that could become knowledge never quite gets there — because there's nowhere for it to happen. This is that place.</p>
+  <section class="section case" aria-labelledby="case-title">
+    <div><p class="kicker">The argument</p><h2 id="case-title">Hours were never<br/> what ran out.</h2></div>
+    <div class="section-copy">
+      <p>Take away the coding, ticket updates, and status meetings and an engineer gets more room to think. She does not get ten times as much capacity to hold a difficult problem in her head. Give her six agent workstreams to manage and the sixth can slow down the other five.</p>
+      <p>Put the person where her judgment changes the outcome: at the decision to build, at the contract between teams, and at the exceptions no rule can settle. Make everything else easy to delegate and inspect.</p>
     </div>
   </section>
-
-  <section class="max-w-3xl mx-auto px-6 py-16 border-t border-rule">
-    <h2 class="text-xl font-semibold text-primary mb-10">How it works</h2>
-    <div class="space-y-10">
-      <div>
-        <h3 class="text-base font-semibold text-primary mb-2">Provenance</h3>
-        <p class="text-body">Every tool carries its lineage. Related projects link to each other. When work overlaps, both builders know.</p>
-      </div>
-      <div>
-        <h3 class="text-base font-semibold text-primary mb-2">Proximity</h3>
-        <p class="text-body">Submit a tool, meet your neighbors. The registry matches on the problem you're solving and introduces you to others working in the same space.</p>
-      </div>
-      <div>
-        <h3 class="text-base font-semibold text-primary mb-2">One rule</h3>
-        <p class="text-body">MIT license. Everything on centaur.tools is forkable, stealable, buildable-upon. The only social contract is: cite your parents.</p>
-      </div>
+  <section class="section worked" aria-labelledby="worked-title">
+    <p class="kicker">In practice</p><h2 id="worked-title">Put the decision before the work.</h2>
+    <ol class="steps">
+      <li><h3>Write the promise.</h3><p>Say what must happen, what must never happen, and which decisions the agent may make alone.</p></li>
+      <li><h3>Keep the check independent.</h3><p>Give the builder and the tester the same promise. Don’t let the builder rewrite the test to match what shipped.</p></li>
+      <li><h3>Interrupt for judgment.</h3><p>Escalate a decision the agent cannot make. Keep the routine work and its evidence on the board.</p></li>
+    </ol>
+  </section>
+  <section class="section applications" aria-labelledby="tools-title">
+    <h2 id="tools-title">The same idea, two kinds of work.</h2>
+    <div class="tile-grid">
+      <a href="/chiron/" class="tile"><span>Software</span><h3>Chiron</h3><p>Move engineering judgment out of the review queue and into intent, contracts, and independent acceptance.</p><span class="read">How Chiron works</span></a>
+      <a href="/hylonome/" class="tile alt"><span>Design</span><h3>Hylonome</h3><p>Record why a design works so the next change can preserve it without asking someone to redesign the whole product.</p><span class="read">How Hylonome works</span></a>
     </div>
   </section>
-
-  <section class="max-w-3xl mx-auto px-6 py-16 border-t border-rule">
-    <h2 class="text-xl font-semibold text-primary mb-4">The tools are here. The builders are here.</h2>
-    <p class="text-body mb-8">centaur.tools is where they meet.</p>
-    <div class="flex items-center gap-5">
-      <a href="/explore" class="px-5 py-2.5 bg-emphasis font-medium text-sm rounded-md hover:opacity-90 transition-opacity" style="color: #ffffff;">
-        Explore the registry
-      </a>
-      <a href="/submit" class="text-sm text-emphasis hover:opacity-70 transition-opacity">
-        Submit a tool
-      </a>
-    </div>
+  <section class="section latest" aria-labelledby="latest-title">
+    <div><p class="kicker">From the essays</p><h2 id="latest-title">{feature.title}</h2><p class="byline">Jeremy McEntire · <time datetime={feature.date}>{formatDate(feature.date)}</time></p></div>
+    <div><p>{feature.note}</p><p><a href={feature.href}>Read on LinkedIn</a> <span class="inline-divider">/</span> <a href="/writing/">Browse the reading list</a></p></div>
   </section>
-
-  <Footer />
-</BaseLayout>
+</Layout>

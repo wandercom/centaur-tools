@@ -1,9 +1,8 @@
-// Serve llms.txt as text/markdown (Astro's static handler would serve text/plain).
 import type { APIRoute } from 'astro';
-import body from '../data/llms.md?raw';
-
-export const GET: APIRoute = () =>
-  new Response(body, {
-    status: 200,
-    headers: { 'Content-Type': 'text/markdown; charset=utf-8' },
-  });
+import {claims, pages, articles} from '../data/centaur';
+export const GET: APIRoute = () => new Response([
+  '# Centaur', '', '> '+claims.summary, '', '## Start here',
+  ...pages.map(p=>'- ['+p.title+'](https://centaur.tools'+p.href+')'),
+  '', '## Featured writing', '- [Productivity]('+articles[0].href+'): '+articles[0].note,
+  '', '## Related tools', '- [Exemplar](https://exemplar.tools/)', '- [Pact](https://pact.tools/)', '',
+].join('\n'), {headers:{'Content-Type':'text/markdown; charset=utf-8'}});

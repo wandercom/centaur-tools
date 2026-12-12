@@ -1,0 +1,11 @@
+---
+import Layout from '../layouts/CentaurLayout.astro';
+import {articles, essaysByPath, formatDate} from '../data/centaur';
+const feature=articles[0];
+---
+<Layout title="Writing" description="Jeremy McEntire’s essays on executive function, engineering intent, verification, and the Centaur operating model.">
+  <section class="pagehead"><p class="kicker">By Jeremy McEntire</p><h1>Writing on the Centaur.</h1><p class="lede">What can be delegated, where human judgment matters, and how to know that the work was done right.</p></section>
+  <section class="section latest"><div><p class="kicker">Start here</p><h2>{feature.title}</h2><p class="byline"><time datetime={feature.date}>{formatDate(feature.date)}</time> · {feature.source}</p></div><div><p>{feature.note}</p><a href={feature.href}>Read Productivity</a></div></section>
+  <section class="section case"><div><h2>A reading path</h2></div><div><ol class="reading">{essaysByPath.slice(1).map(a=><li><a href={a.href}>{a.title}</a><p>{a.note}</p></li>)}</ol></div></section>
+  <section class="section case"><div><h2>More essays</h2></div><div><ul class="reading unordered">{articles.filter(a=>!essaysByPath.includes(a)).map(a=><li><a href={a.href}>{a.title}</a><p class="byline"><time datetime={a.date}>{formatDate(a.date)}</time> · {a.source}</p><p>{a.note}</p></li>)}</ul></div></section>
+</Layout>
