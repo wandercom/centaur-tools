@@ -1,0 +1,49 @@
+---
+import Mark from '../components/centaur/Mark.astro';
+import {pages, claims} from '../data/centaur';
+import '../styles/centaur.css';
+interface Props { title: string; description: string }
+const {title, description} = Astro.props;
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const canonical = new URL(path, 'https://centaur.tools');
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" href="/centaur-mark.svg" type="image/svg+xml" />
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" type="text/markdown" href="/llms-full.txt" title="Centaur in Markdown" />
+  <title>{title === 'Centaur' ? 'Centaur | '+claims.headline : title+' | Centaur'}</title>
+  <meta name="description" content={description}/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Centaur"/>
+  <meta property="og:title" content={title}/>
+  <meta property="og:description" content={description}/>
+  <meta property="og:url" content={canonical}/>
+  <meta name="theme-color" content="#f5f7fe" />
+</head>
+<body class="centaur">
+  <a href="#main" class="skiplink">Skip to content</a>
+  <div class="shell">
+    <header class="topbar">
+      <a href="/" class="brand" aria-label="Centaur home"><Mark/>Centaur</a>
+      <nav aria-label="Main navigation">
+        {pages.map(page => <a href={page.href} aria-current={path===page.href ? 'page': undefined}>{page.label}</a>)}
+      </nav>
+    </header>
+    <main id="main" tabindex="-1"><slot/></main>
+    <footer>
+      <a href="/" class="brand" aria-label="Centaur home"><Mark/>Centaur</a>
+      <p>Human judgment. Machine execution. Evidence you can inspect.</p>
+      <nav class="elsewhere" aria-label="Related sites">
+        <a href="https://perardua.dev/">Jeremy McEntire</a>
+        <a href="https://labs.wander.com/">Wander Labs</a>
+        <a href="https://exemplar.tools/">Exemplar</a>
+        <a href="https://pact.tools/">Pact</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

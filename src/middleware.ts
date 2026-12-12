@@ -18,7 +18,7 @@ const CONTENT_TYPE_OVERRIDES: Record<string, string> = {
   '/.well-known/capabilities.yaml': 'application/yaml',
 };
 
-// Link header advertising machine-readable discovery endpoints (RFC 9727, llms.txt).
+// Advertise the current editorial representation; existing API URLs remain available.
 const ROOT_LINK_HEADER =
   '</.well-known/api-catalog>; rel="api-catalog", ' +
   '</llms.txt>; rel="alternate"; type="text/markdown", ' +
@@ -91,9 +91,10 @@ export const onRequest: MiddlewareHandler = async (context, next) => {
   if (override) {
     headers.set('Content-Type', override);
   }
-  // Link header advertising api-catalog + llms.txt on /.
+  // Keep the HTML and Markdown homepage representations separate in caches.
   if (url.pathname === '/') {
     headers.set('Link', ROOT_LINK_HEADER);
+    headers.append('Vary', 'Accept');
   }
 
   return addSecurityHeaders(new Response(response.body, {

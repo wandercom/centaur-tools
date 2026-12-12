@@ -1,9 +1,6 @@
-// Serve sitemap.xml with application/xml content-type.
 import type { APIRoute } from 'astro';
-import body from '../data/sitemap.xml?raw';
-
-export const GET: APIRoute = () =>
-  new Response(body, {
-    status: 200,
-    headers: { 'Content-Type': 'application/xml; charset=utf-8' },
-  });
+import legacy from '../data/sitemap.xml?raw';
+import {pages} from '../data/centaur';
+export const GET: APIRoute = () => new Response(
+  legacy.replace('</urlset>', pages.map(p=>'<url><loc>https://centaur.tools'+p.href+'</loc></url>').join('\n')+'</urlset>'),
+  {headers:{'Content-Type':'application/xml; charset=utf-8'}});
