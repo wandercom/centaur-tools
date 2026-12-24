@@ -6,6 +6,7 @@ export const pages = [
   {href:'/practice/', title:'Human in the loop', label:'The practice'},
   {href:'/chiron/', title:'Chiron', label:'Chiron'},
   {href:'/hylonome/', title:'Hylonome', label:'Hylonome'},
+  {href:'/agora/', title:'Agora', label:'Agora'},
   {href:'/writing/', title:'Writing', label:'Essays'}
 ];
 const ln = 'https://www.linkedin.com/pulse/';

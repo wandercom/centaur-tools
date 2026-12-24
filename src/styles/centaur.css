@@ -36,7 +36,7 @@ h3{font-size:1.48rem;letter-spacing:-.045em;line-height:1.16}
 .steps li{counter-increment:step;border-top:2px solid var(--violet);padding:13px 12px 0 0}
 .steps li::before{content:"0" counter(step);display:block;font-size:.9rem;font-weight:720;color:var(--violet);margin-bottom:17px}
 .steps p{margin-top:10px;max-width:30ch;color:var(--muted)}
-.tile-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:27px}
+.tile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:27px}
 .tile{display:grid;align-content:start;gap:12px;background:var(--night);color:var(--paper);text-decoration:none;padding:28px;min-height:245px;border-radius:20px 20px 20px 4px}
 .tile h3{font-size:clamp(2.2rem,4vw,3.3rem)}
 .tile p{max-width:37ch}
@@ -50,6 +50,7 @@ h3{font-size:1.48rem;letter-spacing:-.045em;line-height:1.16}
 .inline-divider{margin:0 .5em;color:var(--muted)}
 .pagehead{padding:66px 0 57px;max-width:970px}
 .pagehead h1{font-size:clamp(3.05rem,7.2vw,6.4rem)}
+.pagehead .byline{margin-top:16px}
 .interrupts{margin:22px 0}
 details{border-top:1px solid var(--line);padding:12px 0}
 details:last-child{border-bottom:1px solid var(--line)}
@@ -61,6 +62,7 @@ details p{padding:9px 0 3px 20px;color:var(--muted)}
 .roles div:first-child,.reading li:first-child{padding-top:0;border-top:0}
 .roles dt{font-weight:680}
 .roles dd{margin:4px 0 0;color:var(--muted)}
+.section-copy > .roles + p{margin-top:15px}
 .reading{padding-left:24px}
 .reading.unordered{list-style:none;padding-left:0}
 .reading a{font-weight:700}
