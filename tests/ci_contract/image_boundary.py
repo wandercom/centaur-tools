@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import hashlib
 import os
 import re
 import shlex
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 NODE_SAFE_ENV = [
@@ -41,7 +44,7 @@ def image_env_mode() -> str:
 
 def image_path_mode() -> str:
     mode = os.environ.get("A2_CI_IMAGE_PATHS", "clean")
-    return mode if mode in {"clean", "forbidden"} else "clean"
+    return mode if mode in {"clean", "forbidden", "forbidden-api", "forbidden-web"} else "clean"
 
 
 def image_family(tag: str, context: str) -> str:
@@ -190,8 +193,75 @@ def _eval_shell_body(body: str) -> int | None:
     return None
 
 
+# The production check is a shell allowlist over each application root, not
+# a series of independent "test" tokens. Execute its exact trusted public
+# predicate with only the fixed /app root relocated to disposable fixtures.
+# A changed predicate fails this synthetic witness closed until re-reviewed;
+# never run arbitrary Docker stdin on the host.
+_RUNTIME_PATH_SCRIPT_SHA256 = "3ceafa43610a7eb4778be4ee51e1c50a146a5ec7a7d178660a138c0b313883fb"
+_RUNTIME_FILES = {
+    "web": ("package.json", "start.mjs", "src/hosting.mjs"),
+    "api": (
+        "linux-amd64-cp312.requirements.lock",
+        "api/__init__.py", "api/config.py", "api/database.py", "api/main.py",
+        "api/migrate.py", "api/models.py",
+        "migrations/001_initial.sql", "migrations/002_merge_comments.sql",
+        "migrations/003_thread_votes.sql", "migrations/004_api_tokens.sql",
+    ),
+}
+_RUNTIME_DIRS = {
+    "web": ("dist", "node_modules", "src"),
+    "api": (
+        "api", "migrations", "api/__pycache__", "api/auth", "api/feed",
+        "api/forum", "api/notifications", "api/provenance", "api/proximity",
+        "api/registry", "api/search", "api/users", "api/voting",
+    ),
+}
+
+
+def _runtime_path_probe(tokens: list[str], body: str) -> int | None:
+    if tokens[:3] != ["sh", "-eu", "-s"]:
+        return None
+    if len(tokens) != 4 or tokens[3] not in _RUNTIME_FILES:
+        return 1
+    if (
+        hashlib.sha256(body.encode("utf-8")).hexdigest() != _RUNTIME_PATH_SCRIPT_SHA256
+        or not body.startswith("cd /app\n")
+        or body.count("cd /app\n") != 1
+    ):
+        return 1
+    family = tokens[3]
+    with tempfile.TemporaryDirectory(prefix="runtime-tree-") as tmp:
+        root = Path(tmp) / "app"
+        root.mkdir()
+        for name in _RUNTIME_DIRS[family]:
+            (root / name).mkdir(parents=True, exist_ok=True)
+        for name in _RUNTIME_FILES[family]:
+            (root / name).write_text("", encoding="utf-8")
+        if image_path_mode() in {"forbidden", f"forbidden-{family}"}:
+            # Real hidden forbidden entry at a governed nested boundary.
+            bad = root / ("src" if family == "web" else "api") / ".env"
+            bad.write_text(CONTAMINATED_VALUE, encoding="utf-8")
+        relocated = "cd " + shlex.quote(str(root)) + "\n" + body[len("cd /app\n"):]
+        completed = subprocess.run(
+            ["/bin/sh", "-eu", "-s", family],
+            input=relocated,
+            cwd=root,
+            env={"PATH": "/usr/bin:/bin", "LANG": "C", "LC_ALL": "C"},
+            capture_output=True,
+            text=True,
+            timeout=5,
+            check=False,
+        )
+        # Never reflect contents, names or subprocess diagnostics.
+        return completed.returncode
+
+
 def path_probe(argv: list[str], joined: str, stdin_text: str = "") -> int | None:
     tokens = _command_tokens(argv)
+    runtime_status = _runtime_path_probe(tokens, stdin_text)
+    if runtime_status is not None:
+        return runtime_status
     head = Path(tokens[0]).name if tokens else ""
     if stdin_text and head in {"sh", "bash"}:
         shell_status = _eval_shell_body(stdin_text)

@@ -154,8 +154,8 @@ class QualificationHarness:
             raise ValueError("docker_ambiguous must be empty, container, or network")
         if docker_image_env not in {"safe", "contaminated"}:
             raise ValueError("docker_image_env must be safe or contaminated")
-        if docker_image_paths not in {"clean", "forbidden"}:
-            raise ValueError("docker_image_paths must be clean or forbidden")
+        if docker_image_paths not in {"clean", "forbidden", "forbidden-api", "forbidden-web"}:
+            raise ValueError("docker_image_paths must be a known clean or forbidden fixture")
         self.uname_s = uname_s
         self.uname_m = uname_m
         self.docker_mode = docker_mode

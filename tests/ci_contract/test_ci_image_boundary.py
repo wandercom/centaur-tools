@@ -73,6 +73,8 @@ def test_qualification_accepts_official_base_env_without_treating_it_as_credenti
         if argv and (argv[0] in {"inspect", "image"} or argv[:2] == ["image", "inspect"])
     ]
     assert inspected, "qualification must inspect built image metadata"
+    probes = [argv[-1] for argv in docker_calls(result) if argv[-4:-1] == ["sh", "-eu", "-s"]]
+    assert sorted(probes) == ["api", "web"], "both governed roots must be checked"
 
 
 def test_qualification_refuses_baked_app_secret_env_without_printing_values() -> None:
@@ -83,7 +85,14 @@ def test_qualification_refuses_baked_app_secret_env_without_printing_values() ->
 
 
 def test_qualification_refuses_forbidden_runtime_paths_and_cleans_owned_resources() -> None:
-    result = _run(docker_image_paths="forbidden")
-    assert result.returncode != 0
-    _assert_values_unprinted(result)
-    _assert_cleanup(result)
+    for mode, families in (
+        ("forbidden", ["api"]),
+        ("forbidden-api", ["api"]),
+        ("forbidden-web", ["api", "web"]),
+    ):
+        result = _run(docker_image_paths=mode)
+        assert result.returncode != 0
+        probes = [argv[-1] for argv in docker_calls(result) if argv[-4:-1] == ["sh", "-eu", "-s"]]
+        assert probes == families
+        _assert_values_unprinted(result)
+        _assert_cleanup(result)
