@@ -6,6 +6,10 @@ import hashlib
 import os
 from pathlib import Path
 import sys
+from typing import TYPE_CHECKING, NoReturn
+
+if TYPE_CHECKING:
+    from asyncpg import Connection
 
 DIRECTORY = Path(__file__).resolve().parents[1] / "migrations"
 MANIFEST = (
@@ -18,7 +22,7 @@ VERSIONS = tuple(name[:3] for name, _ in MANIFEST)
 LEDGER = "centaur_schema_migrations"
 
 
-def scripts():
+def scripts() -> list[str]:
     if DIRECTORY.is_symlink() or set(DIRECTORY.iterdir()) != {
         DIRECTORY / name for name, _ in MANIFEST
     }:
@@ -35,7 +39,7 @@ def scripts():
     return result
 
 
-async def relations(db):
+async def relations(db: "Connection") -> dict[str, list[str]]:
     # Ignore extension-owned objects, but reject unexpected public relations.
     rows = await db.fetch("""
         SELECT c.relname, c.relkind::text AS kind,
@@ -54,7 +58,7 @@ async def relations(db):
     return {row["relname"]: row["cols"] for row in rows}
 
 
-def check_schema(tables, version):
+def check_schema(tables: dict[str, list[str]], version: int) -> None:
     expected = {
         LEDGER: "version sha256 applied_at",
         "users": "id github_id username display_name email avatar_url bio created_at updated_at",
@@ -89,7 +93,7 @@ def check_schema(tables, version):
         raise ValueError
 
 
-async def prefix(db, target):
+async def prefix(db: "Connection", target: int) -> int:
     tables = await relations(db)
     if not tables:
         await db.execute("""
@@ -127,7 +131,7 @@ async def prefix(db, target):
     return len(rows)
 
 
-async def check_comments(db):
+async def check_comments(db: "Connection") -> None:
     # 002 adds a new nullable tool_id, so every thread starts unlinked.
     # Hold all inputs stable until the copy and DROP have committed.
     await db.execute("""
@@ -157,7 +161,7 @@ async def check_comments(db):
         raise ValueError
 
 
-async def apply(db, target, sql):
+async def apply(db: "Connection", target: int, sql: list[str]) -> None:
     async with db.transaction(isolation="read_committed"):
         await db.execute("""
             SET LOCAL search_path = public, pg_temp;
@@ -184,7 +188,7 @@ async def apply(db, target, sql):
             raise ValueError
 
 
-async def migrate(target):
+async def migrate(target: int) -> None:
     if os.environ.get("CENTAUR_DEPLOYMENT_MODE") != "synthetic":
         raise ValueError
     raw = os.environ["CENTAUR_MIGRATION_DATABASE_URL"]
@@ -210,11 +214,11 @@ async def migrate(target):
 
 
 class Parser(argparse.ArgumentParser):
-    def error(self, message):
+    def error(self, message: str) -> NoReturn:
         self.exit(2, "Invalid migration arguments.\n")
 
 
-def main():
+def main() -> int:
     parser = Parser(allow_abbrev=False)
     parser.add_argument("--through", choices=VERSIONS, default="004")
     args = parser.parse_args()
