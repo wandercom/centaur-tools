@@ -9,7 +9,11 @@ from __future__ import annotations
 
 import hashlib
 
+import pytest
+
 from migrate_support import MIGRATIONS_DIR, PINNED_SQL_SHA256
+
+pytestmark = pytest.mark.a2_migration
 
 
 def test_pinned_sql_files_keep_original_raw_byte_digests() -> None:

@@ -8,11 +8,11 @@ from __future__ import annotations
 
 import pytest
 
-from migrate_support import Cluster, DisposablePostgres, require_admin_url
-
 
 @pytest.fixture
-def pg() -> Cluster:
+def pg() -> "Cluster":
+    from migrate_support import Cluster, DisposablePostgres, require_admin_url
+
     manager = DisposablePostgres(require_admin_url())
     cluster = manager.open()
     try:

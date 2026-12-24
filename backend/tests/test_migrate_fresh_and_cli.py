@@ -7,6 +7,8 @@ past --through, mutating receipts on repeat, depending on caller cwd.
 
 from __future__ import annotations
 
+import pytest
+
 from migrate_support import (
     assert_ledger_versions,
     assert_milestone,
@@ -21,6 +23,8 @@ from migrate_support import (
     BACKEND_ROOT,
     REPO_ROOT,
 )
+
+pytestmark = pytest.mark.a2_migration
 
 
 def test_fresh_default_applies_all_four_with_pinned_receipts(pg) -> None:

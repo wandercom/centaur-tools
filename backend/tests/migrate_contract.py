@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from urllib.parse import quote, unquote, urlparse, urlunparse
 
@@ -43,8 +44,35 @@ APP_TABLES_001 = (
 
 LEDGER = "centaur_schema_migrations"
 ADMIN_URL_ENV = "CENTAUR_TEST_PG_ADMIN_URL"
+ADMIN_URL_REFUSAL = (
+    f"{ADMIN_URL_ENV} is not a permitted loopback PostgreSQL admin URL"
+)
 SUBPROCESS_TIMEOUT_S = 60
 LOCK_POLL_S = 15
+_ADMIN_URL_RE = re.compile(
+    r"^postgresql://"
+    r"(?P<user>[^:/?#\[\]@\s]+)"
+    r"(?::(?P<password>[^:/?#\[\]@\s]*))?"
+    r"@127\.0\.0\.1:"
+    r"(?P<port>[1-9][0-9]{0,4})"
+    r"/postgres$"
+)
+
+
+def _contains_unsafe_url_chars(url: str) -> bool:
+    return any(ord(char) <= 32 or ord(char) == 127 for char in url)
+
+
+def validate_admin_url(url: str) -> str:
+    if not url or _contains_unsafe_url_chars(url):
+        raise RuntimeError(ADMIN_URL_REFUSAL)
+    matched = _ADMIN_URL_RE.fullmatch(url)
+    if matched is None:
+        raise RuntimeError(ADMIN_URL_REFUSAL)
+    port = int(matched.group("port"))
+    if port < 1 or port > 65535:
+        raise RuntimeError(ADMIN_URL_REFUSAL)
+    return url
 
 
 def to_asyncpg_dsn(url: str) -> str:

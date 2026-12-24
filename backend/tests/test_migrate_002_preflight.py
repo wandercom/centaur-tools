@@ -8,6 +8,8 @@ LIKE-wildcard mis-link, or mutating rows when preflight refuses.
 
 from __future__ import annotations
 
+import pytest
+
 from migrate_support import (
     assert_ledger_versions,
     assert_milestone,
@@ -40,6 +42,8 @@ from legacy_fixtures import (
     insert_user,
     seed_flat_legacy_upgrade,
 )
+
+pytestmark = pytest.mark.a2_migration
 
 
 def _through_001(pg) -> None:

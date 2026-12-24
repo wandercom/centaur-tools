@@ -8,6 +8,7 @@ allowing the app role to CREATE/ALTER the ledger.
 from __future__ import annotations
 
 import asyncpg
+import pytest
 
 from migrate_support import (
     assert_ledger_versions,
@@ -18,6 +19,8 @@ from migrate_support import (
     run_migrate,
     table_exists,
 )
+
+pytestmark = pytest.mark.a2_migration
 
 
 def test_app_role_cannot_ddl_or_write_ledger_but_can_dml_after_grant(pg) -> None:

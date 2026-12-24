@@ -8,6 +8,7 @@ adopting an unledgered schema, or downgrading when --through is below applied.
 from __future__ import annotations
 
 import asyncpg
+import pytest
 
 from migrate_support import (
     apply_sql_file,
@@ -28,6 +29,8 @@ from migrate_support import (
 
 UNKNOWN_VERSION = "005"
 UNKNOWN_DIGEST = "a" * 64
+
+pytestmark = pytest.mark.a2_migration
 
 
 def test_unledgered_existing_schema_is_refused_and_left_unchanged(pg) -> None:

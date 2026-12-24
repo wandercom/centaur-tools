@@ -29,5 +29,5 @@ jobs:
           cache-dependency-path: backend/requirements.txt
       - run: python -m pip install --upgrade pip
       - run: python -m pip install -r backend/requirements.txt pytest pip-audit
-      - run: python -m pytest --import-mode=importlib -q backend/tests
+      - run: python -m pytest --import-mode=importlib -q -m "not a2_migration and not ci_contract" backend/tests
       - run: python -m pip_audit

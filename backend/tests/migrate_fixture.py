@@ -16,22 +16,21 @@ import asyncpg
 
 from migrate_contract import (
     ADMIN_URL_ENV,
+    ADMIN_URL_REFUSAL,
     BACKEND_ROOT,
     SUBPROCESS_TIMEOUT_S,
     migrator_sqlalchemy_url,
     replace_db,
     to_asyncpg_dsn,
+    validate_admin_url,
 )
 
 
 def require_admin_url() -> str:
     url = os.environ.get(ADMIN_URL_ENV)
     if not url:
-        raise RuntimeError(
-            f"{ADMIN_URL_ENV} must be set by the Validator to the disposable "
-            "PostgreSQL 17 admin URL; tests do not read application database env"
-        )
-    return url
+        raise RuntimeError(ADMIN_URL_REFUSAL)
+    return validate_admin_url(url)
 
 
 def run_async(coro: Any) -> Any:
@@ -64,8 +63,8 @@ class Cluster:
 
 class DisposablePostgres:
     def __init__(self, admin_url: str) -> None:
-        self.admin_url = admin_url
-        self.admin_dsn = to_asyncpg_dsn(admin_url)
+        self.admin_url = validate_admin_url(admin_url)
+        self.admin_dsn = to_asyncpg_dsn(self.admin_url)
         self._created: Cluster | None = None
         self._home: tempfile.TemporaryDirectory[str] | None = None
 

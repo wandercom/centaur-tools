@@ -7,6 +7,8 @@ or leaving 002 effects after a later SQL failure.
 
 from __future__ import annotations
 
+import pytest
+
 from migrate_support import (
     assert_ledger_versions,
     assert_milestone,
@@ -22,6 +24,8 @@ from migrate_support import (
     wait_until_lock_wait,
 )
 from legacy_fixtures import COMMENT, seed_flat_legacy_upgrade
+
+pytestmark = pytest.mark.a2_migration
 
 
 def test_failed_later_sql_rolls_back_entire_new_prefix(pg) -> None:
