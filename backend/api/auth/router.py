@@ -43,15 +43,20 @@ async def get_current_user(
     raise HTTPException(status_code=401, detail="Not authenticated")
 
 
-@router.get("/login")
-async def login():
+def _require_oauth() -> None:
+    if settings.synthetic:
+        raise HTTPException(status_code=503, detail="Service unavailable")
+
+
+@router.get("/login", dependencies=[Depends(_require_oauth)])
+async def login() -> RedirectResponse:
     return RedirectResponse(
         f"{GITHUB_AUTHORIZE_URL}?client_id={settings.github_client_id}&scope=read:user user:email"
     )
 
 
-@router.get("/callback")
-async def callback(code: str, db: AsyncSession = Depends(get_db)):
+@router.get("/callback", dependencies=[Depends(_require_oauth)])
+async def callback(code: str, db: AsyncSession = Depends(get_db)) -> RedirectResponse:
     async with httpx.AsyncClient() as client:
         token_resp = await client.post(
             GITHUB_TOKEN_URL,

@@ -2,7 +2,8 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 
 from .config import settings
 
-engine = create_async_engine(settings.database_url, echo=False)
+pool_options = {"pool_size": 2, "max_overflow": 2} if settings.synthetic else {}
+engine = create_async_engine(settings.database_url, echo=False, **pool_options)
 async_session = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
 
 

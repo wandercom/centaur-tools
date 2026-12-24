@@ -1,4 +1,5 @@
 ---
+import { readApi } from '../../read-api';
 export const prerender = false;
 
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -17,7 +18,7 @@ let threads: any[] = [];
 let fetchError = '';
 
 try {
-  const res = await fetch(new URL(`/api/forum/categories/${category}`, Astro.url), { headers });
+  const res = await readApi(Astro.url, `/api/forum/categories/${encodeURIComponent(category ?? '')}`, headers);
   if (res.ok) {
     const data = await res.json();
     categoryData = data.category || {};
