@@ -7,6 +7,8 @@ export const pages = [
   {href:'/chiron/', title:'Chiron', label:'Chiron'},
   {href:'/hylonome/', title:'Hylonome', label:'Hylonome'},
   {href:'/agora/', title:'Agora', label:'Agora'},
+  {href:'/synedrion/', title:'Synedrion', label:'Synedrion'},
+  {href:'/nessus/', title:'Nessus', label:'Nessus'},
   {href:'/writing/', title:'Writing', label:'Essays'}
 ];
 const ln = 'https://www.linkedin.com/pulse/';

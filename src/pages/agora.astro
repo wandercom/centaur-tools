@@ -1,11 +1,11 @@
 ---
 import Layout from '../layouts/CentaurLayout.astro';
 ---
-<Layout title="Agora" description="Agora is attention management for people working with agents. Bring the decisions that need human judgment to one place.">
+<Layout title="Agora" description="Agora directs attention to decisions and evidence of project motion. Progress, velocity, acceleration and jerk make changing work visible.">
   <section class="pagehead">
     <p class="kicker">The Centaur in attention</p>
     <h1>All decisions start here.</h1>
-    <p class="lede">Agora is attention management. It brings the work of people and agents into view and puts the decisions that need human judgment first.</p>
+    <p class="lede">Agora is attention management. The scarce resource is not information; it is attention. Bring the work of people and agents into view, and put the decisions that need human judgment first.</p>
     <p class="byline">Private beta. Intended home: agora.centaur.tools. Not yet publicly available.</p>
     <div class="actions"><a class="primary" href="/practice/">Learn the practice</a><a href="/chiron/">See how Chiron works</a></div>
   </section>
@@ -14,6 +14,29 @@ import Layout from '../layouts/CentaurLayout.astro';
     <div class="section-copy">
       <p>The default Attention view sorts decisions by priority, then by project. A project view narrows the same list without changing that order. The detail view puts the underlying task and evidence within reach.</p>
       <p>The point of a project brief is to carry the intent, constraints, decisions, acceptance criteria, status, tasks and artifacts into the work itself. Agora is evolving toward one living project document that a person and their agents can use, rather than a second tracker to keep in sync.</p>
+    </div>
+  </section>
+  <section class="section worked" aria-labelledby="motion-title">
+    <p class="kicker">Project motion</p>
+    <h2 id="motion-title">Measure motion, not activity.</h2>
+    <p class="motion-intro">A project has a position and a direction. Accepted work against a versioned scope gives us progress. Its first, second and third derivatives help us see whether work is moving, slowing or changing course. Comparable observations, not message counts or the appearance of activity, make these measures useful.</p>
+    <figure class="motion-example">
+      <figcaption><strong>At a glance</strong> <span>Illustrative project · not live telemetry</span></figcaption>
+      <dl class="motion-grid">
+        <div><dt>Progress</dt><dd><strong>75%</strong><span>Accepted scope</span></dd></div>
+        <div><dt>Velocity</dt><dd><strong>+5 <small>pp/h</small></strong><span>Rate of progress</span></dd></div>
+        <div><dt>Acceleration</dt><dd><strong>−2 <small>pp/h²</small></strong><span>Velocity is falling</span></dd></div>
+        <div><dt>Jerk</dt><dd><strong>−1 <small>pp/h³</small></strong><span>Deceleration is increasing</span></dd></div>
+      </dl>
+      <p class="byline">pp = percentage points. Example derivatives refer to a comparable, unchanged scope and time base.</p>
+    </figure>
+    <p class="motion-intro">An opened pull request is not delivery, a heartbeat is not progress, and missing evidence is not zero. A change in scope or a gap in comparable observations can make a derivative unknown. The design is to make those limitations visible, rather than score people on a misleading number.</p>
+  </section>
+  <section class="section case">
+    <div><h2>Attention is policy,<br/>not a feed.</h2></div>
+    <div class="section-copy">
+      <p>See what has been accomplished, what remains, and who or what owns the next step. Know how recently that evidence was observed. Drill down only when the decision demands it.</p>
+      <p>Use the person's priorities, established authority and configurable attention windows to surface the genuine blocker. Keep routine work in motion. A stale observation says we need better evidence; it does not prove that a worker is idle.</p>
     </div>
   </section>
   <section class="section case">
@@ -34,6 +57,18 @@ import Layout from '../layouts/CentaurLayout.astro';
       <p>The design calls for agents to use a shared, scoped Model Context Protocol (MCP) interface to register tasks, report updates and attach evidence. A message in another channel should point back to the same decision record, not create another one.</p>
       <p>The aim is a configurable workspace that can work across companies and different agent tools. The project and its people define who can decide what; connecting another agent or channel does not give it authority to act.</p>
       <p><a href="/chiron/">Explore the engineering workflow</a> · <a href="/hylonome/">Explore the design workflow</a></p>
+      <p>The full measurement and connector experience is a design direction, not a claim that these capabilities are universally available in the current private beta.</p>
+    </div>
+  </section>
+  <section class="section case">
+    <div><p class="kicker">Further reading</p><h2>Attention and evidence</h2></div>
+    <div class="section-copy">
+      <ul class="reading unordered">
+        <li><a href="https://www.microsoft.com/en-us/research/publication/the-space-of-developer-productivity-theres-more-to-it-than-you-think/">The SPACE of Developer Productivity</a><p>Why productivity is more than individual activity or a single metric.</p></li>
+        <li><a href="https://dora.dev/guides/dora-metrics/">DORA metrics</a><p>Software delivery measures, distinct from Agora's proposed project-motion model.</p></li>
+        <li><a href="https://openstax.org/books/calculus-volume-1/pages/3-4-derivatives-as-rates-of-change">Derivatives as rates of change</a><p>The mathematical relationship between progress and its rates of change.</p></li>
+        <li><a href="/writing/">Writing on the Centaur</a><p>Executive function, focus, productivity and engineering judgment.</p></li>
+      </ul>
     </div>
   </section>
 </Layout>

@@ -5,7 +5,9 @@ export const GET: APIRoute = () => new Response([
   '## Practice', 'Define the result, the boundaries, and the acceptance evidence before work starts. Interrupt for material human decisions. Keep status and evidence available without requiring continuous attention.',
   '', '## Chiron', 'A software factory with separate implementation, independent testing, validation, and orchestration roles. Evidence supports acceptance; project release authority remains separate.',
   '', '## Hylonome', 'Reusable, versioned design language grounded in human review. Separate measurements from inferred design roles and check the rendered result.',
-  '', '## Agora', 'Attention management for people working with agents. Priority first, then project; human decisions stay human. Private beta. Intended home: agora.centaur.tools, not yet publicly available.',
+  '', '## Agora', 'Attention management for people working with agents. Progress against versioned scope, velocity, acceleration and jerk are design directions for making changing project motion visible. Missing evidence is unknown, not zero. Priority first, then project; human decisions stay human. Private beta. Intended home: agora.centaur.tools, not yet publicly available.',
+  '', '## Synedrion', 'Research prototype exploring local-first governance, stigmergic discovery and emergence for accountable agent coordination. Early offline fixture validation; no production swarm or measured productivity claim.',
+  '', '## Nessus', 'Early research prototype exploring scoped authorization and decision continuity. Genuine uncertainty is escalated to the accountable owner. Early live validation recognized a confirmation and escalated without proceeding; qualification is ongoing.',
   '', '## Pages', ...pages.map(p=>'- ['+p.title+'](https://centaur.tools'+p.href+')'),
   '', '## Essays by Jeremy McEntire', ...articles.map(a=>'- ['+a.title+']('+a.href+') ('+a.date+'; '+a.source+'): '+a.note), '',
 ].join('\n'), {headers:{'Content-Type':'text/markdown; charset=utf-8','Vary':'Accept'}});
