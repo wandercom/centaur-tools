@@ -1,0 +1,39 @@
+---
+import Layout from '../layouts/CentaurLayout.astro';
+---
+<Layout title="Agora" description="Agora is attention management for people working with agents. Bring the decisions that need human judgment to one place.">
+  <section class="pagehead">
+    <p class="kicker">The Centaur in attention</p>
+    <h1>All decisions start here.</h1>
+    <p class="lede">Agora is attention management. It brings the work of people and agents into view and puts the decisions that need human judgment first.</p>
+    <p class="byline">Private beta. Intended home: agora.centaur.tools. Not yet publicly available.</p>
+    <div class="actions"><a class="primary" href="/practice/">Learn the practice</a><a href="/chiron/">See how Chiron works</a></div>
+  </section>
+  <section class="section case">
+    <div><h2>Start with attention,<br/>not a task list.</h2></div>
+    <div class="section-copy">
+      <p>The default Attention view sorts decisions by priority, then by project. A project view narrows the same list without changing that order. The detail view puts the underlying task and evidence within reach.</p>
+      <p>The point of a project brief is to carry the intent, constraints, decisions, acceptance criteria, status, tasks and artifacts into the work itself. Agora is evolving toward one living project document that a person and their agents can use, rather than a second tracker to keep in sync.</p>
+    </div>
+  </section>
+  <section class="section case">
+    <div><h2>Not everything<br/>is an interruption.</h2></div>
+    <div class="section-copy">
+      <dl class="roles">
+        <div><dt>Red · Needs me now</dt><dd>A real human decision or intervention is outstanding.</dd></div>
+        <div><dt>Orange or yellow · Review</dt><dd>An agent made a decision within its scope; the person can review it.</dd></div>
+        <div><dt>Green · Approved</dt><dd>The decision has received approval.</dd></div>
+        <div><dt>Blue · Information</dt><dd>Useful context that does not call for a decision.</dd></div>
+      </dl>
+      <p>Execution status is separate from attention. Observed active work is not idle work. Accepted work is not necessarily shipped, and shipped work is not necessarily verified in production. Acknowledging or dismissing a notice does not grant approval.</p>
+    </div>
+  </section>
+  <section class="section case">
+    <div><h2>Let agents do the work.<br/>Keep the decisions human.</h2></div>
+    <div class="section-copy">
+      <p>The design calls for agents to use a shared, scoped Model Context Protocol (MCP) interface to register tasks, report updates and attach evidence. A message in another channel should point back to the same decision record, not create another one.</p>
+      <p>The aim is a configurable workspace that can work across companies and different agent tools. The project and its people define who can decide what; connecting another agent or channel does not give it authority to act.</p>
+      <p><a href="/chiron/">Explore the engineering workflow</a> · <a href="/hylonome/">Explore the design workflow</a></p>
+    </div>
+  </section>
+</Layout>
