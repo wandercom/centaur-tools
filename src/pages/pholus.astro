@@ -1,0 +1,64 @@
+---
+import Layout from '../layouts/CentaurLayout.astro';
+---
+<Layout title="Pholus" description="Pholus explores evidence-backed specification discovery, architectural review, drift detection, independently verified repair, and regression prevention.">
+  <section class="pagehead">
+    <p class="kicker">The Centaur in architecture</p>
+    <h1>Make the promise survive the code.</h1>
+    <p class="lede">Pholus is being developed as an autonomous specification synthesis and verification system, often referred to in modern software engineering as AI-driven specification mining, autonomous QA/guardrail generation, or continuous invariant enforcement.</p>
+    <p class="byline">Research and development direction. Not a released production system.</p>
+    <div class="actions"><a class="primary" href="#loop">See the loop</a><a href="/chiron/">Explore Chiron</a></div>
+  </section>
+  <section class="section case">
+    <div><h2>Code is evidence.<br/>It is not intent.</h2></div>
+    <div class="section-copy">
+      <p>Code, tests, documentation, design decisions and runtime observations each tell us a different part of the story. None is automatically right. A test can preserve an accident, a document can be out of date, and a working implementation can cross an ownership boundary.</p>
+      <p>Pholus is intended to reconcile those sources, propose explicit invariants with their provenance, and expose contradictions or missing coverage. The accountable owner settles the promise; an agent's inference remains a hypothesis until evidence and the appropriate decision support it.</p>
+    </div>
+  </section>
+  <section class="section case" id="loop">
+    <div><p class="kicker">A continuous loop</p><h2>Discover. Check. Repair. Remember.</h2></div>
+    <div class="section-copy">
+      <dl class="roles">
+        <div><dt>Mine the specification</dt><dd>Extract candidate behaviors, constraints, contracts and ownership boundaries from authoritative decisions and observed artifacts. Preserve uncertainty and contradictory evidence.</dd></div>
+        <div><dt>Review the architecture</dt><dd>Compare a proposed change with the agreed specification: dependency direction, service responsibilities, data ownership and the promises between components.</dd></div>
+        <div><dt>Detect drift and slop</dt><dd>Look for divergence, duplicated responsibilities, unnecessary complexity, dead code and tests that confirm implementation details rather than behavior. Treat each finding as a falsifiable claim, not a stylistic verdict.</dd></div>
+        <div><dt>Verify the repair</dt><dd>Send a bounded brief to Chiron. Require independent tests of the actual promise, including failure before repair and demonstrated behavior after it where reproducible. Separate verified change from release authority.</dd></div>
+        <div><dt>Prevent recurrence</dt><dd>Turn qualified findings into versioned checks and regression tests when appropriate. Record the evidence and decisions so the next review starts with what has already been learned.</dd></div>
+      </dl>
+      <p>The design calls for feedback on uncertain findings and measured outcomes, not a universal slop score. A heuristic can suggest where to look; it does not establish a defect or authorize a change.</p>
+    </div>
+  </section>
+  <section class="section case">
+    <div><h2>One responsibility.<br/>Several collaborators.</h2></div>
+    <div class="section-copy">
+      <p>Pholus owns the proposed loop from specification discovery through regression prevention. It is not the implementation factory, the product roadmap or the authority to release a change.</p>
+      <dl class="roles">
+        <div><dt><a href="/chiron/">Chiron</a></dt><dd>Receives explicit repair briefs and independently verifies the resulting implementation.</dd></div>
+        <div><dt>Kindex and Kinbase</dt><dd>Preserve versioned architectural knowledge, evidence, decisions and their provenance.</dd></div>
+        <div><dt><a href="/synedrion/">Synedrion</a></dt><dd>Coordinates ownership and dependencies when a finding spans multiple domains.</dd></div>
+        <div><dt><a href="/agora/">Agora</a></dt><dd>Surfaces decisions, outstanding work and evidence of progress without mistaking activity for delivery.</dd></div>
+        <div><dt>Observability</dt><dd>Provides actual runtime evidence for comparison with intended behavior. A metric or healthy dashboard is not itself proof of correctness.</dd></div>
+      </dl>
+      <p>Feature Builder 3000 remains a separate product-intake and prioritization system. Its requests may inform what needs building; Pholus concerns the integrity of the system we build and maintain.</p>
+    </div>
+  </section>
+  <section class="section case">
+    <div><h2>Evidence before claims.</h2></div>
+    <div class="section-copy">
+      <p>The public <a href="https://github.com/wandercom/chiron">Chiron repository</a> contains software-factory foundations for independent verification and architectural analysis. Pholus is the proposed home for a coherent architectural review and improvement loop building on such foundations.</p>
+      <p>Automatic invariant synthesis, calibrated detection, cross-project knowledge integration and regression prevention are development goals. This is not a claim that the full system is shipped, that it can infer business intent autonomously, or that an automated finding has the authority to change production.</p>
+    </div>
+  </section>
+  <section class="section case" id="research">
+    <div><p class="kicker">Research and writing</p><h2>The ideas behind Pholus.</h2></div>
+    <div class="section-copy">
+      <ul class="reading unordered">
+        <li><a href="https://labs.wander.com/blogs/contracts-before-code">Contracts Before Code</a><p>Make the intended behavior and constraints explicit before the implementation is judged.</p></li>
+        <li><a href="https://labs.wander.com/blogs/the-factory-runs-on-bits">The Factory runs on BITs</a><p>Why a repository's current behavior cannot establish all of the intent that produced it.</p></li>
+        <li><a href="https://labs.wander.com/blogs/the-art-of-the-test">The Art of the Test</a><p>Test a durable invariant, not the shape of the current implementation.</p></li>
+        <li><a href="https://www.linkedin.com/pulse/codified-boundaries-ai-jeremy-mcentire-spbec">Codified Boundaries for AI</a><p>Why faster code production makes explicit architectural ownership more consequential.</p></li>
+      </ul>
+    </div>
+  </section>
+</Layout>
