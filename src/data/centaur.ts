@@ -12,6 +12,13 @@ export const pages = [
   {href:'/pholus/', title:'Pholus', label:'Pholus'},
   {href:'/writing/', title:'Writing', label:'Essays'}
 ];
+export const projectRepositories = {
+  chiron: {href:'https://github.com/wandercom/chiron', label:'Chiron repository (public)'},
+  hylonome: {href:'https://github.com/wandercom/hylonome', label:'Hylonome repository (public)'},
+  agora: {href:'https://github.com/wandercom/agora', label:'Agora repository (private; access required)'},
+  synedrion: {href:'https://github.com/wandercom/synedrion', label:'Synedrion repository (private; access required)'},
+  pholus: {href:'https://github.com/wandercom/pholus', label:'Pholus repository (private; access required)'},
+} as const;
 const ln = 'https://www.linkedin.com/pulse/';
 const labs = 'https://labs.wander.com/blogs/';
 export const featuredArticle = {title:'Productivity', date:'2026-12-11', source:'LinkedIn', href:ln+'productivity-jeremy-mcentire-sna1c', note:'When the busy work goes away, executive function is still scarce. Protect the workstreams a person can hold, and judge what ships rather than whether their dot is green.'};

@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/CentaurLayout.astro';
+import {projectRepositories} from '../data/centaur';
 ---
 <Layout title="Pholus" description="Pholus explores evidence-backed specification discovery, architectural review, drift detection, independently verified repair, and regression prevention.">
   <section class="pagehead">
@@ -46,7 +47,7 @@ import Layout from '../layouts/CentaurLayout.astro';
   <section class="section case">
     <div><h2>Evidence before claims.</h2></div>
     <div class="section-copy">
-      <p>The public <a href="https://github.com/wandercom/chiron">Chiron repository</a> contains software-factory foundations for independent verification and architectural analysis. Pholus is the proposed home for a coherent architectural review and improvement loop building on such foundations.</p>
+      <p>The public <a href={projectRepositories.chiron.href}>Chiron repository</a> contains software-factory foundations for independent verification and architectural analysis. Pholus is the proposed home for a coherent architectural review and improvement loop building on such foundations. The dedicated <a href={projectRepositories.pholus.href}>{projectRepositories.pholus.label}</a> is a project scaffold; those existing foundations remain in Chiron.</p>
       <p>Automatic invariant synthesis, calibrated detection, cross-project knowledge integration and regression prevention are development goals. This is not a claim that the full system is shipped, that it can infer business intent autonomously, or that an automated finding has the authority to change production.</p>
     </div>
   </section>

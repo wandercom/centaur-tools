@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/CentaurLayout.astro';
+import {projectRepositories} from '../data/centaur';
 ---
 <Layout title="Synedrion" description="Synedrion explores local initiative, emergent discovery and accountable coordination for human-governed agentic work.">
   <section class="pagehead">
@@ -31,7 +32,7 @@ import Layout from '../layouts/CentaurLayout.astro';
     <div><h2>Research, then qualification.</h2></div>
     <div class="section-copy">
       <p>An early offline prototype has exercised local and cross-domain work using existing engineering and attention components. The research is about making coordination testable before asking people to depend on it.</p>
-      <p>Federation, dispute handling, autonomous discovery and meaningful cost/outcome comparisons remain areas of research and qualification. This is not a claim of production-scale swarm operation or a measured productivity improvement.</p>
+      <p>Federation, dispute handling, autonomous discovery and meaningful cost/outcome comparisons remain areas of research and qualification. This is not a claim of production-scale swarm operation or a measured productivity improvement. The dedicated <a href={projectRepositories.synedrion.href}>{projectRepositories.synedrion.label}</a> is a project scaffold, not a released implementation.</p>
       <p><a href="/chiron/">Explore Chiron</a> · <a href="/agora/">Explore Agora</a></p>
     </div>
   </section>
