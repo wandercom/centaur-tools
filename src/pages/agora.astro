@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/CentaurLayout.astro';
+import {projectRepositories} from '../data/centaur';
 ---
 <Layout title="Agora" description="Agora directs attention to decisions and evidence of project motion. Progress, velocity, acceleration and jerk make changing work visible.">
   <section class="pagehead">
@@ -57,7 +58,7 @@ import Layout from '../layouts/CentaurLayout.astro';
       <p>The design calls for agents to use a shared, scoped Model Context Protocol (MCP) interface to register tasks, report updates and attach evidence. A message in another channel should point back to the same decision record, not create another one.</p>
       <p>The aim is a configurable workspace that can work across companies and different agent tools. The project and its people define who can decide what; connecting another agent or channel does not give it authority to act.</p>
       <p><a href="/chiron/">Explore the engineering workflow</a> · <a href="/hylonome/">Explore the design workflow</a></p>
-      <p>The full measurement and connector experience is a design direction, not a claim that these capabilities are universally available in the current private beta.</p>
+      <p>The full measurement and connector experience is a design direction, not a claim that these capabilities are universally available in the current private beta. See the <a href={projectRepositories.agora.href}>{projectRepositories.agora.label}</a>.</p>
     </div>
   </section>
   <section class="section case">

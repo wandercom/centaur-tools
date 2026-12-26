@@ -1,8 +1,9 @@
 ---
 import Layout from '../layouts/CentaurLayout.astro';
+import {projectRepositories} from '../data/centaur';
 ---
 <Layout title="Chiron" description="Chiron is a software factory that separates implementation, testing, and acceptance around human-owned intent.">
-  <section class="pagehead"><p class="kicker">The Centaur in software</p><h1>Give the builder a brief.<br/>Give the tester the promise.</h1><p class="lede">Chiron is a software factory for turning human-owned intent into independently checked code. It puts engineering judgment before implementation instead of making the PR queue do all the thinking.</p><div class="actions"><a class="primary" href="https://labs.wander.com/tech/chiron">Read the Chiron technical page</a><a href="https://github.com/wandercom/chiron">View the source</a></div></section>
+  <section class="pagehead"><p class="kicker">The Centaur in software</p><h1>Give the builder a brief.<br/>Give the tester the promise.</h1><p class="lede">Chiron is a software factory for turning human-owned intent into independently checked code. It puts engineering judgment before implementation instead of making the PR queue do all the thinking.</p><div class="actions"><a class="primary" href="https://labs.wander.com/tech/chiron">Read the Chiron technical page</a><a href={projectRepositories.chiron.href}>View the source</a></div></section>
   <section class="section case"><div><h2>Four jobs.<br/>Separate authority.</h2></div><div class="section-copy"><dl class="roles">
     <div><dt>Coder</dt><dd>Implements the work from the agreed brief and interfaces.</dd></div>
     <div><dt>Tester</dt><dd>Derives acceptance checks from the promised behavior, without relying on the Coder’s implementation.</dd></div>
