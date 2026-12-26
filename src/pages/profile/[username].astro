@@ -1,4 +1,5 @@
 ---
+import { readApi } from '../../read-api';
 export const prerender = false;
 
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -18,8 +19,8 @@ let fetchError = '';
 
 try {
   const [profileRes, toolsRes] = await Promise.all([
-    fetch(new URL(`/api/users/${username}`, Astro.url), { headers }),
-    fetch(new URL('/api/tools/?per_page=100', Astro.url), { headers }),
+    readApi(Astro.url, `/api/users/${encodeURIComponent(username ?? '')}`, headers),
+    readApi(Astro.url, '/api/tools/?per_page=100', headers),
   ]);
   if (profileRes.ok) {
     profile = await profileRes.json();

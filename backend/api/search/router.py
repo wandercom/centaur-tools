@@ -11,7 +11,7 @@ router = APIRouter(prefix="/api/search", tags=["search"])
 
 
 async def get_embedding(text_input: str) -> list[float] | None:
-    if not settings.gemini_api_key:
+    if settings.synthetic or not settings.gemini_api_key:
         return None
     try:
         from google import genai
