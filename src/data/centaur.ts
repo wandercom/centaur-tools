@@ -8,6 +8,7 @@ export const pages = [
   {href:'/hylonome/', title:'Hylonome', label:'Hylonome'},
   {href:'/agora/', title:'Agora', label:'Agora'},
   {href:'/synedrion/', title:'Synedrion', label:'Synedrion'},
+  {href:'/bianor/', title:'Bianor', label:'Bianor'},
   {href:'/nessus/', title:'Nessus', label:'Nessus'},
   {href:'/pholus/', title:'Pholus', label:'Pholus'},
   {href:'/writing/', title:'Writing', label:'Essays'}

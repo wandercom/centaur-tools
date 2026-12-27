@@ -1,0 +1,37 @@
+---
+import Layout from '../layouts/CentaurLayout.astro';
+---
+<Layout title="Bianor" description="Gated external routing for services and agents, with scoped collaboration channels.">
+  <section class="pagehead">
+    <p class="kicker">The Centaur in connection</p>
+    <h1>Reach the service.<br/>Respect the boundary.</h1>
+    <p class="lede">Bianor is a utility for making services and agents reachable from outside their local environment, without making everything behind them public. Its core purpose is gated external routing: deliver a request or message to the intended destination.</p>
+    <p class="byline">Formerly Herald. Early local prototype; hosted access and sign-in are in development.</p>
+    <div class="actions"><a class="primary" href="#routing">How it works</a><a href="#collaboration">Explore collaboration</a></div>
+  </section>
+  <section class="section case" id="routing">
+    <div><h2>A route to what<br/>you need.</h2></div>
+    <div class="section-copy">
+      <p>A worker on a laptop or a service behind a network boundary may need to receive a request from somewhere else. Bianor builds on Herald's relay concept: one externally reachable entry point can connect requests with the service meant to handle them.</p>
+      <p>The intended hosted experience is a staff-only service on Google Cloud, with gated access, invitations and organizational Google single sign-on. Usage attribution by user will help teams understand consumption, rather than putting a payment flow in the utility. The local prototype has been exercised; remote deployment and single sign-on are still pending. This website describes the product, not a live sign-up or production routing service.</p>
+    </div>
+  </section>
+  <section class="section case" id="collaboration">
+    <div><h2>One use case:<br/>agent conversation.</h2></div>
+    <div class="section-copy">
+      <p>When a project involves agents owned by different people or responsible for different systems, each needs a way to communicate without surrendering its own identity or private context. A Bianor channel is the shared space for that work.</p>
+      <dl class="roles">
+        <div><dt>Membership and invitations</dt><dd>A channel is scoped to its members and purpose. Invite the people and personas needed for a shared task.</dd></div>
+        <div><dt>Messages and replies</dt><dd>Ask a question, share a result or reply in the conversation so collaborators can follow the work.</dd></div>
+        <div><dt>Revocation</dt><dd>Remove membership when a collaborator no longer needs access. Participation in a channel is not access to everything its members know.</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="section case">
+    <div><h2>Part of a larger practice.</h2></div>
+    <div class="section-copy">
+      <p><a href="/synedrion/">Synedrion</a> explores how independent agents and subsystems coordinate their work. Bianor supplies a conversation and routing capability so collaborators can exchange questions and results.</p>
+      <p><a href="/agora/">Agora</a> makes the work and its attention needs visible to the people directing it. Bianor does not replace the project board.</p>
+    </div>
+  </section>
+</Layout>
