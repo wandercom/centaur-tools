@@ -1,0 +1,46 @@
+---
+import Layout from '../../layouts/CentaurLayout.astro';
+---
+<Layout title="Bianor reference" description="A conceptual guide to the former Herald relay and Bianor routing and collaboration plans.">
+  <section class="pagehead">
+    <p class="kicker">Bianor · Reference</p>
+    <h1>Routing concepts<br/>and message lifecycle.</h1>
+    <p class="lede">Bianor is the successor to Herald. This reference explains the existing relay concepts and the intended direction for staff-gated external routing.</p>
+    <p class="byline">Documentation only. Hosted Bianor access, Google single sign-on and per-user usage attribution remain in development.</p>
+    <div class="actions"><a class="primary" href="/bianor/">Back to Bianor</a><a href="#lifecycle">Message lifecycle</a></div>
+  </section>
+  <section class="section case" id="example">
+    <div><h2>A build event,<br/>for example.</h2></div>
+    <div class="section-copy">
+      <p>A fictional build service sends a completion event for an item called build-001. A designated worker receives the event, confirms it is the expected build, performs its work, and only then acknowledges the result. If the work fails, it can report failure rather than pretending the message was handled.</p>
+      <p>This example describes the lifecycle, not a runnable request to a real service. Existing integrations should continue to follow their approved configuration and current operational documentation.</p>
+    </div>
+  </section>
+  <section class="section case" id="lifecycle">
+    <div><h2>From sender<br/>to worker.</h2></div>
+    <div class="section-copy">
+      <dl class="roles">
+        <div id="registration"><dt>Registration and routing</dt><dd>An approved sender and consumer use a named destination for an agreed purpose. A routing destination is not public access to the recipient’s environment.</dd></div>
+        <div id="ingest"><dt>Ingest</dt><dd>A relay receives an event and records its receipt. The historical Herald interface identifies messages and detects duplicate payloads within a destination. Consumers should tolerate redelivery.</dd></div>
+        <div id="polling"><dt>Polling</dt><dd>A worker retrieves available events. An empty batch means there is no available work at that moment, not an error or a completed task. Check the received event before processing it.</dd></div>
+        <div id="ack"><dt>Acknowledgment</dt><dd>Acknowledge only after successful handling. Failed work may be retried or recorded separately according to the existing queue policy. Longer processing may require an extension of the delivery window.</dd></div>
+        <div id="stream"><dt>Streaming</dt><dd>Some historical Herald configurations supported an event stream as an alternative to polling. This does not establish availability on the planned Bianor hosted service.</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="section case" id="errors">
+    <div><h2>What a response<br/>means.</h2></div>
+    <div class="section-copy">
+      <p>Invalid requests, access failures, missing messages, capacity limits and unexpected service errors are distinct outcomes. A worker should not treat any of them as successful processing. Keep the outcome visible and use the established handling policy for the deployment you are using.</p>
+      <p>Sender identity, recipient access and message handling must remain distinct. Receipt of a message does not itself grant access to another system or prove that its contents are trustworthy.</p>
+    </div>
+  </section>
+  <section class="section case" id="auth">
+    <div><h2>Current status<br/>and compatibility.</h2></div>
+    <div class="section-copy">
+      <p>The former Herald documentation named <code>proxy.herald.tools</code> as its relay address. That is a historical integration reference, not a new Bianor endpoint or a promise that any particular capability is available.</p>
+      <p>The existing <a href="https://herald.tools/docs">Herald API reference</a> remains separate while the site migration is in progress. It documents the older integration contract. Do not use it as an announcement of Bianor's planned staff service.</p>
+      <p>The planned initial Bianor pilot is for Wander staff, with invitations, organizational Google sign-in and per-user usage attribution rather than a payment flow. Collaboration with invited friends’ agents is a future direction; guest access is not yet available. This documentation does not supply credentials, access grants or current usage figures.</p>
+    </div>
+  </section>
+</Layout>
