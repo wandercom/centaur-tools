@@ -1,0 +1,79 @@
+name: A2 qualification
+
+on:
+  pull_request:
+    paths:
+      - 'backend/**'
+      - '.github/workflows/backend-tests.yml'
+      - '.github/workflows/a2-oci-qualification.yml'
+      - 'scripts/ci/**'
+      - 'tests/**'
+      - 'pytest.ini'
+      - 'pyproject.toml'
+      - 'Dockerfile'
+      - '.dockerignore'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'astro.config.mjs'
+      - 'tsconfig.json'
+      - 'start.mjs'
+      - 'src/**'
+      - 'public/**'
+  push:
+    branches: [main]
+    paths:
+      - 'backend/**'
+      - '.github/workflows/backend-tests.yml'
+      - '.github/workflows/a2-oci-qualification.yml'
+      - 'scripts/ci/**'
+      - 'tests/**'
+      - 'pytest.ini'
+      - 'pyproject.toml'
+      - 'Dockerfile'
+      - '.dockerignore'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'astro.config.mjs'
+      - 'tsconfig.json'
+      - 'start.mjs'
+      - 'src/**'
+      - 'public/**'
+
+permissions:
+  contents: read
+
+jobs:
+  qualification:
+    name: A2 migration and OCI
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install locked Linux amd64 dependencies
+        run: |
+          test "$(uname -s)" = Linux && test "$(uname -m)" = x86_64 || exit 1
+          venv=$(mktemp -d "$RUNNER_TEMP/centaur-a2.XXXXXXXX")
+          python -I -m venv "$venv"
+          "$venv/bin/python" -I -c 'import sys; sys.exit(sys.prefix == sys.base_prefix or sys.version_info[:2] != (3, 12) or sys.implementation.name != "cpython")'
+          env -i PATH="$venv/bin:$PATH" PIP_CONFIG_FILE=/dev/null "$venv/bin/python" -I -m pip install \
+            --disable-pip-version-check --no-cache-dir --require-hashes --only-binary=:all: \
+            --index-url https://pypi.org/simple -r backend/linux-amd64-cp312.requirements.lock \
+            -r scripts/ci/pytest-cp312.requirements.lock
+          echo "$venv/bin" >> "$GITHUB_PATH"
+          echo "VIRTUAL_ENV=$venv" >> "$GITHUB_ENV"
+      - name: Check CI composition
+        env:
+          PYTEST_DISABLE_PLUGIN_AUTOLOAD: '1'
+          PYTHONPATH: .
+        run: |
+          test "$(command -v python)" = "$VIRTUAL_ENV/bin/python"
+          python -m pytest --import-mode=importlib -q -m ci_contract
+      - name: Qualify disposable PostgreSQL and candidate images
+        run: |
+          test "$(command -v python)" = "$VIRTUAL_ENV/bin/python"
+          env -i PATH="$PATH" HOME="$RUNNER_TEMP" bash scripts/ci/centaur-a2-qualification.sh

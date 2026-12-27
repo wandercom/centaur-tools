@@ -1,6 +1,6 @@
 import type { MiddlewareHandler } from 'astro';
 
-const BACKEND_URL = process.env.CENTAUR_API_URL || 'http://centaur-api.flycast:8000';
+import { backend, synthetic } from './hosting.mjs';
 
 const SECURITY_HEADERS: Record<string, string> = {
   'Strict-Transport-Security': 'max-age=63072000; includeSubDomains; preload',
@@ -29,6 +29,7 @@ function addSecurityHeaders(response: Response): Response {
   for (const [key, value] of Object.entries(SECURITY_HEADERS)) {
     headers.set(key, value);
   }
+  if (synthetic) headers.set('X-Robots-Tag', 'noindex, nofollow');
   return new Response(response.body, {
     status: response.status,
     statusText: response.statusText,
@@ -39,10 +40,18 @@ function addSecurityHeaders(response: Response): Response {
 export const onRequest: MiddlewareHandler = async (context, next) => {
   const url = new URL(context.request.url);
 
+  if (synthetic) {
+    // Public discovery describes the live service and its enabled providers.
+    if (url.pathname.startsWith('/.well-known/') ||
+        /^\/(?:llms(?:-full)?\.txt|registry-api\.txt|sitemap\.xml)\/?$/.test(url.pathname)) {
+      return addSecurityHeaders(new Response(null, { status: 404 }));
+    }
+  }
+
   // Agent-readiness: markdown content negotiation on /.
   // Agents sending Accept: text/markdown get rewritten to /llms-full.txt
   // (which is now a real Astro endpoint returning text/markdown).
-  if (url.pathname === '/') {
+  if (!synthetic && url.pathname === '/') {
     const accept = context.request.headers.get('accept') || '';
     if (/text\/markdown/i.test(accept)) {
       return context.rewrite('/llms-full.txt');
@@ -50,8 +59,15 @@ export const onRequest: MiddlewareHandler = async (context, next) => {
   }
 
   if (url.pathname.startsWith('/api/')) {
-    const target = `${BACKEND_URL}${url.pathname}${url.search}`;
-    const headers = new Headers(context.request.headers);
+    const target = `${backend}${url.pathname}${url.search}`;
+    const headers = synthetic ? new Headers() : new Headers(context.request.headers);
+    if (synthetic) {
+      // Only application headers cross the edge. Fetch sets Host and framing.
+      for (const name of ['accept', 'authorization', 'cookie', 'content-type', 'content-encoding', 'if-match', 'if-none-match']) {
+        const value = context.request.headers.get(name);
+        if (value !== null) headers.set(name, value);
+      }
+    }
     headers.delete('host');
     // Don't request compressed responses — let the outer server handle compression
     headers.delete('accept-encoding');
@@ -92,7 +108,7 @@ export const onRequest: MiddlewareHandler = async (context, next) => {
     headers.set('Content-Type', override);
   }
   // Keep the HTML and Markdown homepage representations separate in caches.
-  if (url.pathname === '/') {
+  if (!synthetic && url.pathname === '/') {
     headers.set('Link', ROOT_LINK_HEADER);
     headers.append('Vary', 'Accept');
   }

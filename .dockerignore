@@ -1,49 +1,62 @@
-# The Dockerfile is multi-stage and installs its own dependencies:
-#   COPY package*.json ./  ->  RUN npm ci  ->  COPY . .
-# so the host's node_modules is never needed in the build context.
-#
-# Shipping it is not just wasted upload on every deploy. `COPY . .` layers the
-# host's macOS arm64 native binaries (lightningcss, @rolldown, @rollup,
-# @tailwindcss/oxide, @img/sharp) on top of the linux ones npm ci just
-# installed. That builds only because the linux binaries survive the overlay —
-# a broken build waiting for one of them to resolve the wrong way, and it would
-# reproduce on no machine but an arm64 Mac.
-node_modules
-
-# Regenerated inside the builder by `npm run build`.
-dist
-.astro
-.output
-build
-
-# Agent scratch. Claude Code worktrees live here with their OWN node_modules —
-# one abandoned worktree was 279 MB. .gitignore already covers this, so git
-# stays clean while Docker uploads it anyway; the two ignore files are not the
-# same fact and must both be told.
-.claude
-
-# Never needs to reach the builder. .kin carries a SQLite code-graph store that
-# has no business inside a site image.
-.kin
-.git
-.github
-.gitignore
-.gitattributes
-.dockerignore
-README.md
-fly.toml
-
-# Local noise.
-.DS_Store
-*.log
-npm-debug.log*
-.env
-.env.*
-.vscode
-.idea
-coverage
-
-# centaur.tools ships a Node runtime image, but tests and generated contracts
-# are build-time artifacts, not runtime ones.
-tests
-contracts
+# Allow only reviewed Astro build inputs. Escape literal route brackets.
+**
+!package.json
+!package-lock.json
+!astro.config.mjs
+!tsconfig.json
+!start.mjs
+!public/centaur-mark.svg
+!public/favicon.svg
+!src/components/Dashboard.tsx
+!src/components/EditForm.tsx
+!src/components/Footer.astro
+!src/components/Nav.astro
+!src/components/ReplyActions.tsx
+!src/components/ReplyForm.tsx
+!src/components/SearchTools.tsx
+!src/components/StarButton.tsx
+!src/components/SubmitForm.tsx
+!src/components/ThreadStarButton.tsx
+!src/components/ToolRow.astro
+!src/components/centaur/Mark.astro
+!src/data/capabilities.yaml
+!src/data/centaur.ts
+!src/data/registry-api.md
+!src/data/robots.txt
+!src/data/sitemap.xml
+!src/data/static-robots.txt
+!src/hosting.mjs
+!src/layouts/BaseLayout.astro
+!src/layouts/CentaurLayout.astro
+!src/middleware.ts
+!src/pages/.well-known/agent-skills/index.json.ts
+!src/pages/.well-known/api-catalog.ts
+!src/pages/.well-known/capabilities.yaml.ts
+!src/pages/.well-known/http-message-signatures-directory.ts
+!src/pages/.well-known/mcp.json.ts
+!src/pages/chiron.astro
+!src/pages/dashboard.astro
+!src/pages/explore.astro
+!src/pages/forum/\[category\].astro
+!src/pages/forum/index.astro
+!src/pages/forum/new.astro
+!src/pages/forum/thread/\[id\].astro
+!src/pages/governance.astro
+!src/pages/hylonome.astro
+!src/pages/index.astro
+!src/pages/llms-full.txt.ts
+!src/pages/llms.txt.ts
+!src/pages/practice.astro
+!src/pages/privacy.astro
+!src/pages/profile/\[username\].astro
+!src/pages/registry-api.txt.ts
+!src/pages/robots.txt.ts
+!src/pages/sitemap.xml.ts
+!src/pages/submit.astro
+!src/pages/terms.astro
+!src/pages/tools/\[slug\]/edit.astro
+!src/pages/tools/\[slug\]/index.astro
+!src/pages/writing.astro
+!src/read-api.ts
+!src/styles/centaur.css
+!src/styles/global.css

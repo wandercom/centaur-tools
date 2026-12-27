@@ -1,4 +1,5 @@
 ---
+import { readApi } from '../../../read-api';
 export const prerender = false;
 
 import BaseLayout from '../../../layouts/BaseLayout.astro';
@@ -22,8 +23,8 @@ let toolDetail: any = null;
 
 try {
   const [threadRes, meRes] = await Promise.all([
-    fetch(new URL(`/api/forum/threads/${id}`, Astro.url), { headers }),
-    fetch(new URL('/api/auth/me', Astro.url), { headers }),
+    readApi(Astro.url, `/api/forum/threads/${encodeURIComponent(id ?? '')}`, headers),
+    readApi(Astro.url, '/api/auth/me', headers),
   ]);
   if (threadRes.ok) {
     thread = await threadRes.json();
@@ -35,7 +36,7 @@ try {
   }
   // If thread has a linked tool, fetch full tool detail (includes user_voted)
   if (thread?.tool?.slug) {
-    const toolRes = await fetch(new URL(`/api/tools/${thread.tool.slug}`, Astro.url), { headers });
+    const toolRes = await readApi(Astro.url, `/api/tools/${encodeURIComponent(thread.tool.slug)}`, headers);
     if (toolRes.ok) {
       toolDetail = await toolRes.json();
     }

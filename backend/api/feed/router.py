@@ -6,6 +6,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
+from ..config import settings
 from ..database import get_db
 from ..models import ForumThread, Tool, User
 
@@ -27,14 +28,15 @@ def _text_el(parent: Element, tag: str, text: str) -> Element:
 
 
 def _build_feed(tools: list, threads: list) -> str:
+    origin = settings.frontend_url if settings.synthetic else "https://centaur.tools"
     feed = Element("feed", xmlns=ATOM_NS)
 
     _text_el(feed, "title", "centaur.tools")
     _text_el(feed, "subtitle", "Community-governed registry for AI tools")
     _text_el(feed, "id", "urn:centaur:feed")
 
-    link = SubElement(feed, "link", href="https://centaur.tools/api/feed/atom.xml", rel="self")
-    link = SubElement(feed, "link", href="https://centaur.tools", rel="alternate")
+    link = SubElement(feed, "link", href=f"{origin}/api/feed/atom.xml", rel="self")
+    link = SubElement(feed, "link", href=origin, rel="alternate")
 
     author = SubElement(feed, "author")
     _text_el(author, "name", "centaur.tools")
@@ -45,7 +47,7 @@ def _build_feed(tools: list, threads: list) -> str:
         entries.append({
             "id": f"urn:centaur:tool:{tool.id}",
             "title": f"New tool: {tool.name}",
-            "link": f"https://centaur.tools/tools/{tool.slug}",
+            "link": f"{origin}/tools/{tool.slug}",
             "updated": tool.created_at,
             "summary": tool.description[:500] if tool.description else "",
             "author": tool.author.display_name or tool.author.username if tool.author else "unknown",
@@ -55,7 +57,7 @@ def _build_feed(tools: list, threads: list) -> str:
         entries.append({
             "id": f"urn:centaur:thread:{thread.id}",
             "title": f"Forum: {thread.title}",
-            "link": f"https://centaur.tools/forum/thread/{thread.id}",
+            "link": f"{origin}/forum/thread/{thread.id}",
             "updated": thread.created_at,
             "summary": thread.body[:500] if thread.body else "",
             "author": thread.author.display_name or thread.author.username if thread.author else "unknown",

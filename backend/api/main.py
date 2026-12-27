@@ -1,4 +1,10 @@
-from fastapi import FastAPI
+import asyncio
+
+from fastapi import FastAPI, HTTPException
+from sqlalchemy import select
+
+from .database import engine
+from .models import Base
 
 from .auth.router import router as auth_router
 from .feed.router import router as feed_router
@@ -34,5 +40,17 @@ app.include_router(notifications_router)
 
 
 @app.get("/api/health")
-async def health():
+async def health() -> dict[str, str]:
+    return {"status": "ok"}
+
+
+@app.get("/api/readyz")
+async def ready() -> dict[str, str]:
+    try:
+        async with asyncio.timeout(3), engine.connect() as connection:
+            # Resolve mapped tables and columns without reading any fixture rows.
+            for table in Base.metadata.tables.values():
+                await connection.execute(select(table).limit(0))
+    except Exception:
+        raise HTTPException(status_code=503, detail="Service unavailable") from None
     return {"status": "ok"}

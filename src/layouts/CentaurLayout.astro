@@ -1,15 +1,17 @@
 ---
+import { frontend, synthetic } from '../hosting.mjs';
 import Mark from '../components/centaur/Mark.astro';
 import {pages, claims} from '../data/centaur';
 import '../styles/centaur.css';
 interface Props { title: string; description: string }
 const {title, description} = Astro.props;
 const path = Astro.url.pathname.replace(/\/?$/, '/');
-const canonical = new URL(path, 'https://centaur.tools');
+const canonical = new URL(frontend + path);
 ---
 <!doctype html>
 <html lang="en">
 <head>
+    {synthetic && <meta name="robots" content="noindex, nofollow" />}
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <link rel="icon" href="/centaur-mark.svg" type="image/svg+xml" />
