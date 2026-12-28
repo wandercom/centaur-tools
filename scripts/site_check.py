@@ -215,7 +215,9 @@ def _read(root: str, rel: str) -> str:
     full = os.path.join(root, rel)
     try:
         with open(full, "rb") as fh:
-            return fh.read().decode("utf-8", errors="replace")
+            text = fh.read().decode("utf-8", errors="replace")
+        # Carriage return + line feed reads as line feed; line numbers stay the same.
+        return text.replace("\r\n", "\n")
     except OSError as exc:  # a link to nothing, no permission, ...
         raise _unreadable(full, exc)
 
