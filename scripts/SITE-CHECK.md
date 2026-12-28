@@ -25,8 +25,8 @@ Tests: `python3.12 -B -m unittest discover -s scripts/tests -p 'test_site_check_
 - `shell`: every page's layout import is the shell file (`other-layout`, `no-layout`); decided by the import alone.
 - `shell-parts`: the shell has header, nav, main, footer, title and a description meta.
 - `nav`: every tool path is a static page and is linked from the nav file.
-- `title`: every page's layout tag has a `title`, and no two fixed titles are equal.
-- `description`: the same for `description`.
+- `title`: every page's layout tag has a `title` with a value (a bare `title` counts as missing), and no two fixed titles are equal.
+- `description`: the same for `description`, which also needs a value.
 - `status`: every tool page has exactly one `data-status="V"` with V in `stages`.
 - `outside-asset`: no script, stylesheet, preconnect, preload, icon etc. from a host outside `allowed_hosts`.
 - `waiver`: every waiver in the config matches at least one failure.

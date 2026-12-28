@@ -531,7 +531,7 @@ def attr_check(site: Site, check: str, attr: str) -> list[Failure]:
     for page in site.pages:
         tag = page.layout_tag
         got = tag.get(attr) if tag else None
-        if got is None:
+        if got is None or got[0] == "none":  # absent, or a bare name with no value
             out.append(fail(check, page.file, tag.line if tag else 0, page.route, "missing"))
         elif got[0] == "fixed":
             fixed.setdefault(got[1], []).append(page)
