@@ -206,7 +206,7 @@ def _read(root: str, rel: str) -> str:
         return fh.read().decode("utf-8", errors="replace")
 
 
-LINK_RE = re.compile(r"""href *[=:] *(?:"([^"]*)"|'([^']*)'|(\{))""")
+LINK_RE = re.compile(r"""href *(?:[=:] *(?:"([^"]*)"|'([^']*)')|= *(\{))""")
 ID_RES = (re.compile(r'id="([^"]*)"'), re.compile(r"id='([^']*)'"))
 
 
@@ -332,7 +332,7 @@ IMPORT_RE = re.compile(r"""\bimport\s+([A-Za-z_$][\w$]*)\s+from\s+(?:"([^"]*)"|'
 
 
 def read_page(root: str, cfg: dict[str, Any], rel: str, text: str) -> Page:
-    inner = rel[len(cfg["pages"]) + 1:-len(".astro")].split("/")
+    inner = posixpath.relpath(rel, cfg["pages"])[:-len(".astro")].split("/")
     if inner[-1] == "index":
         inner.pop()
     route = "/" + "/".join(inner) + "/" if inner else "/"
@@ -356,13 +356,13 @@ def read_page(root: str, cfg: dict[str, Any], rel: str, text: str) -> Page:
 def load_site(root: str, cfg: dict[str, Any]) -> Site:
     pages_dir = cfg["pages"]
     page_paths, endpoints = [], set()
-    for rel in _walk(root, pages_dir, False):
-        under = rel[len(pages_dir) + 1:]
+    for rel in _walk(root, pages_dir, True):
+        under = posixpath.relpath(rel, pages_dir)
         if rel.endswith(".astro"):
             page_paths.append(rel)
         elif rel.endswith((".ts", ".js")):
             endpoints.add("/" + under.rsplit(".", 1)[0])
-    public = {"/" + rel[len(cfg["public"]) + 1:] for rel in _walk(root, cfg["public"], False)}
+    public = {"/" + posixpath.relpath(rel, cfg["public"]) for rel in _walk(root, cfg["public"], False)}
     names = set(page_paths) | {cfg["shell"], cfg["nav"]}
     for d in cfg["scan"]:
         names.update(p for p in _walk(root, d, True) if p.endswith(SCAN_EXTS))

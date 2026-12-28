@@ -19,7 +19,7 @@ Tests: `python3.12 -B -m unittest discover -s scripts/tests -p 'test_site_check_
 
 - `link`: every internal link resolves to a page, endpoint, public file or proxied prefix; no relative links.
 - `anchor`: a `#id` link, or an internal link with a fragment, points at an id in the right file or the shell.
-- `shell`: every page imports and uses the shell layout (`other-layout`, `no-layout`).
+- `shell`: every page's layout import is the shell file (`other-layout`, `no-layout`); decided by the import alone.
 - `shell-parts`: the shell has header, nav, main, footer, title and a description meta.
 - `nav`: every tool path is a static page and is linked from the nav file.
 - `title`: every page's layout tag has a `title`, and no two fixed titles are equal.
@@ -28,10 +28,12 @@ Tests: `python3.12 -B -m unittest discover -s scripts/tests -p 'test_site_check_
 - `outside-asset`: no script, stylesheet, preconnect, preload, icon etc. from a host outside `allowed_hosts`.
 - `waiver`: every waiver in the config matches at least one failure.
 
+`node_modules` directories are skipped under `pages` and every `scan` directory.
+
 ## Real output
 
-Run 1: the first commit (`4a523f3`, the files of `6861940`) unpacked with
-`git archive 4a523f3 | tar -x -C DIR`, checked with a config that has the hub's keys and
+Run 1: commit `6861940` unpacked with
+`git archive 6861940 | tar -x -C DIR`, checked with a config that has the hub's keys and
 no waivers, kept outside DIR:
 
     python3.12 -B scripts/site_check.py --root DIR --config nowaiver.json
