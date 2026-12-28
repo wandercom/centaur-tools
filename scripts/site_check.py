@@ -57,8 +57,11 @@ def parse_args(argv: list[str]) -> tuple[str, str | None]:
         name = argv[i]
         if name not in ("--root", "--config"):
             raise CheckError("usage", f"unknown argument: {name}")
-        if i + 1 >= len(argv):
+        # The next word is the value, unless it is itself one of the two options.
+        if i + 1 >= len(argv) or argv[i + 1] in ("--root", "--config"):
             raise CheckError("usage", f"argument {name} has no value")
+        if name in values:
+            raise CheckError("usage", f"argument {name} is given more than once")
         values[name] = argv[i + 1]
         i += 2
     if "--root" not in values:
@@ -118,6 +121,8 @@ def load_config(root: str, path: str) -> dict[str, Any]:
             raise _bad(f"tools: path must start and end with '/': {tool!r}")
     for key in ("stages", "proxied", "allowed_hosts"):
         cfg[key] = _check_strings(key, data[key])
+    if "" in cfg["proxied"]:  # every path starts with "": nothing would be left to check
+        raise _bad("proxied: a prefix must not be empty")
     if not isinstance(data["waivers"], list):
         raise _bad("waivers: must be a list")
     seen: set[tuple[str, str]] = set()
@@ -131,8 +136,8 @@ def load_config(root: str, path: str) -> dict[str, Any]:
                 raise _bad(f"{where}.{key}: must be a string")
         if w["check"] not in WAIVABLE:
             raise _bad(f"{where}.check: not a waivable check id: {w['check']!r}")
-        if not w["reason"]:
-            raise _bad(f"{where}.reason: must not be empty")
+        if not w["reason"].strip():  # white space alone is no reason
+            raise _bad(f"{where}.reason: must not be empty or only white space")
         rel = _check_rel(root, f"{where}.file", w["file"], False)
         if (w["check"], rel) in seen:
             raise _bad(f"{where}: repeats the check and file of an earlier waiver")
@@ -190,9 +195,19 @@ class Site:
     files: dict[str, SourceFile]  # scanned files by path
 
 
+def _unreadable(path: str, exc: OSError) -> CheckError:
+    return CheckError("unreadable", f"cannot read {path}: {exc.strerror or exc}")
+
+
 def _walk(root: str, rel_dir: str, skip_modules: bool) -> list[str]:
+    top = os.path.join(root, rel_dir)
+
+    def stop(exc: OSError) -> None:
+        # os.walk would leave out a directory it cannot list: no report is better than a short one.
+        raise _unreadable(exc.filename or top, exc)
+
     found: list[str] = []
-    for base, dirs, names in os.walk(os.path.join(root, rel_dir)):
+    for base, dirs, names in os.walk(top, onerror=stop):
         if skip_modules:
             dirs[:] = [d for d in dirs if d != "node_modules"]
         for name in names:
@@ -202,12 +217,19 @@ def _walk(root: str, rel_dir: str, skip_modules: bool) -> list[str]:
 
 
 def _read(root: str, rel: str) -> str:
-    with open(os.path.join(root, rel), "rb") as fh:
-        return fh.read().decode("utf-8", errors="replace")
+    full = os.path.join(root, rel)
+    try:
+        with open(full, "rb") as fh:
+            text = fh.read().decode("utf-8", errors="replace")
+        # Carriage return + line feed reads as line feed; line numbers stay the same.
+        return text.replace("\r\n", "\n")
+    except OSError as exc:  # a link to nothing, no permission, ...
+        raise _unreadable(full, exc)
 
 
 LINK_RE = re.compile(r"""href *(?:[=:] *(?:"([^"]*)"|'([^']*)')|= *(\{))""")
-ID_RES = (re.compile(r'id="([^"]*)"'), re.compile(r"id='([^']*)'"))
+# `id` must be a whole attribute name: not the tail of data-testid, valid, grid, xml:id, ...
+ID_RES = (re.compile(r'(?<![\w:.-])id="([^"]*)"'), re.compile(r"(?<![\w:.-])id='([^']*)'"))
 
 
 def link_kind(text: str) -> str:
@@ -241,20 +263,60 @@ def line_at(text: str, offset: int) -> int:
     return text.count("\n", 0, offset) + 1
 
 
+def _string_end(text: str, i: int) -> int:
+    """Index after the string that the quote at text[i] opens inside braces.
+
+    A backslash keeps the next character from ending the string. A quote that is
+    never closed (before the line ends for " and ', before the text ends for `) is
+    not a string: i + 1 is returned and the quote counts as plain text, so an
+    apostrophe in text inside braces hides nothing after it.
+    """
+    quote, j = text[i], i + 1
+    while j < len(text):
+        c = text[j]
+        if c == "\\":
+            j += 2
+        elif c == quote:
+            return j + 1
+        elif c == "\n" and quote != "`":
+            break
+        else:
+            j += 1
+    return i + 1
+
+
+def brace_end(text: str, i: int) -> int:
+    """Index after the '}' matching the '{' at text[i] (or the end of text).
+
+    Braces nest. Inside a string they, '>' and the other quotes are plain text.
+    The one scanner for a braced value: tag_end and _read_value both use it.
+    """
+    depth, j = 0, i
+    while j < len(text):
+        c = text[j]
+        if c in "\"'`":
+            j = _string_end(text, j)
+            continue
+        depth += (c == "{") - (c == "}")
+        j += 1
+        if depth == 0:
+            break
+    return j
+
+
 def tag_end(text: str, i: int) -> int:
     """Index of the '>' ending the tag, outside quotes and braces (or the end of text)."""
-    depth, quote = 0, ""
+    quote = ""
     while i < len(text):
         c = text[i]
-        if depth:
-            depth += (c == "{") - (c == "}")
-        elif quote:
+        if quote:
             if c == quote:
                 quote = ""
         elif c in "\"'":
             quote = c
         elif c == "{":
-            depth = 1
+            i = brace_end(text, i)
+            continue
         elif c == ">":
             return i
         i += 1
@@ -267,13 +329,7 @@ def _read_value(s: str, i: int) -> tuple[str, str, int]:
         end = len(s) if end < 0 else end
         return "fixed", s[i + 1:end], end + 1
     if i < len(s) and s[i] == "{":
-        depth, j = 0, i
-        while j < len(s):
-            depth += (s[j] == "{") - (s[j] == "}")
-            j += 1
-            if depth == 0:
-                break
-        return "dynamic", "", j
+        return "dynamic", "", brace_end(s, i)
     j = i
     while j < len(s) and not s[j].isspace():
         j += 1
@@ -294,11 +350,12 @@ def parse_attrs(body: str) -> list[tuple[str, str, str]]:
         while j < len(body) and not body[j].isspace() and body[j] not in "=/":
             j += 1
         name = body[i:j]
-        while j < len(body) and body[j] == " ":
+        # Any white space (tabs and line breaks too) may stand around the '='.
+        while j < len(body) and body[j].isspace():
             j += 1
         if j < len(body) and body[j] == "=":
             j += 1
-            while j < len(body) and body[j] == " ":
+            while j < len(body) and body[j].isspace():
                 j += 1
             kind, value, j = _read_value(body, j)
             attrs.append((name, kind, value))
@@ -396,7 +453,8 @@ def resolve(site: Site, path: str) -> tuple[bool, Page | None]:
             return True, page
         rsegs = route.split("/")
         if (page.dynamic and len(rsegs) == len(segs) and dynamic_hit is None
-                and all(r == s or (r.startswith("[") and r.endswith("]"))
+                # a [name] segment stands for one segment that is not empty
+                and all(r == s or (s != "" and r.startswith("[") and r.endswith("]"))
                         for r, s in zip(rsegs, segs))):
             dynamic_hit = page
     if dynamic_hit is not None:
@@ -478,7 +536,7 @@ def attr_check(site: Site, check: str, attr: str) -> list[Failure]:
     for page in site.pages:
         tag = page.layout_tag
         got = tag.get(attr) if tag else None
-        if got is None:
+        if got is None or got[0] == "none":  # absent, or a bare name with no value
             out.append(fail(check, page.file, tag.line if tag else 0, page.route, "missing"))
         elif got[0] == "fixed":
             fixed.setdefault(got[1], []).append(page)
