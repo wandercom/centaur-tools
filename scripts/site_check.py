@@ -190,9 +190,19 @@ class Site:
     files: dict[str, SourceFile]  # scanned files by path
 
 
+def _unreadable(path: str, exc: OSError) -> CheckError:
+    return CheckError("unreadable", f"cannot read {path}: {exc.strerror or exc}")
+
+
 def _walk(root: str, rel_dir: str, skip_modules: bool) -> list[str]:
+    top = os.path.join(root, rel_dir)
+
+    def stop(exc: OSError) -> None:
+        # os.walk would leave out a directory it cannot list: no report is better than a short one.
+        raise _unreadable(exc.filename or top, exc)
+
     found: list[str] = []
-    for base, dirs, names in os.walk(os.path.join(root, rel_dir)):
+    for base, dirs, names in os.walk(top, onerror=stop):
         if skip_modules:
             dirs[:] = [d for d in dirs if d != "node_modules"]
         for name in names:
@@ -202,8 +212,12 @@ def _walk(root: str, rel_dir: str, skip_modules: bool) -> list[str]:
 
 
 def _read(root: str, rel: str) -> str:
-    with open(os.path.join(root, rel), "rb") as fh:
-        return fh.read().decode("utf-8", errors="replace")
+    full = os.path.join(root, rel)
+    try:
+        with open(full, "rb") as fh:
+            return fh.read().decode("utf-8", errors="replace")
+    except OSError as exc:  # a link to nothing, no permission, ...
+        raise _unreadable(full, exc)
 
 
 LINK_RE = re.compile(r"""href *(?:[=:] *(?:"([^"]*)"|'([^']*)')|= *(\{))""")
