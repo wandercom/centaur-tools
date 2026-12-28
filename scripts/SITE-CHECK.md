@@ -9,12 +9,12 @@ library only. Every fact about a site comes from its config file.
     python3.12 scripts/site_check.py --root DIR [--config FILE]
 
 `--root` is the site's repository. `--config` is a path, default `DIR/site-check.json`
-(see the hub's `site-check.json` for every key). Stdout is one JSON object; exit 0 when
-`ok`, 1 when not, 2 for an error (`{"error", "message"}` on stderr, nothing on stdout:
-`usage`, `no-root`, `no-config`, `bad-config`, `unreadable`). `unreadable` means a
-directory under `pages`, `public` or `scan` could not be listed, or a page or other scanned
-file could not be read (no permission, a link to nothing); `message` names the path and no
-report is printed, not even a partial one.
+(see the hub's `site-check.json` for every key). Each is given at most once. Stdout is
+one JSON object; exit 0 when `ok`, 1 when not, 2 for an error (`{"error", "message"}` on
+stderr, nothing on stdout: `usage`, `no-root`, `no-config`, `bad-config`, `unreadable`).
+`unreadable` means a directory under `pages`, `public` or `scan` could not be listed, or
+a page or other scanned file could not be read (no permission, a link to nothing);
+`message` names the path and no report is printed, not even a partial one.
 
 Tests: `python3.12 -B -m unittest discover -s scripts/tests -p 'test_site_check_*.py'`
 

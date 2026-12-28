@@ -57,8 +57,11 @@ def parse_args(argv: list[str]) -> tuple[str, str | None]:
         name = argv[i]
         if name not in ("--root", "--config"):
             raise CheckError("usage", f"unknown argument: {name}")
-        if i + 1 >= len(argv):
+        # The next word is the value, unless it is itself one of the two options.
+        if i + 1 >= len(argv) or argv[i + 1] in ("--root", "--config"):
             raise CheckError("usage", f"argument {name} has no value")
+        if name in values:
+            raise CheckError("usage", f"argument {name} is given more than once")
         values[name] = argv[i + 1]
         i += 2
     if "--root" not in values:
