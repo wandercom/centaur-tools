@@ -255,20 +255,60 @@ def line_at(text: str, offset: int) -> int:
     return text.count("\n", 0, offset) + 1
 
 
+def _string_end(text: str, i: int) -> int:
+    """Index after the string that the quote at text[i] opens inside braces.
+
+    A backslash keeps the next character from ending the string. A quote that is
+    never closed (before the line ends for " and ', before the text ends for `) is
+    not a string: i + 1 is returned and the quote counts as plain text, so an
+    apostrophe in text inside braces hides nothing after it.
+    """
+    quote, j = text[i], i + 1
+    while j < len(text):
+        c = text[j]
+        if c == "\\":
+            j += 2
+        elif c == quote:
+            return j + 1
+        elif c == "\n" and quote != "`":
+            break
+        else:
+            j += 1
+    return i + 1
+
+
+def brace_end(text: str, i: int) -> int:
+    """Index after the '}' matching the '{' at text[i] (or the end of text).
+
+    Braces nest. Inside a string they, '>' and the other quotes are plain text.
+    The one scanner for a braced value: tag_end and _read_value both use it.
+    """
+    depth, j = 0, i
+    while j < len(text):
+        c = text[j]
+        if c in "\"'`":
+            j = _string_end(text, j)
+            continue
+        depth += (c == "{") - (c == "}")
+        j += 1
+        if depth == 0:
+            break
+    return j
+
+
 def tag_end(text: str, i: int) -> int:
     """Index of the '>' ending the tag, outside quotes and braces (or the end of text)."""
-    depth, quote = 0, ""
+    quote = ""
     while i < len(text):
         c = text[i]
-        if depth:
-            depth += (c == "{") - (c == "}")
-        elif quote:
+        if quote:
             if c == quote:
                 quote = ""
         elif c in "\"'":
             quote = c
         elif c == "{":
-            depth = 1
+            i = brace_end(text, i)
+            continue
         elif c == ">":
             return i
         i += 1
@@ -281,13 +321,7 @@ def _read_value(s: str, i: int) -> tuple[str, str, int]:
         end = len(s) if end < 0 else end
         return "fixed", s[i + 1:end], end + 1
     if i < len(s) and s[i] == "{":
-        depth, j = 0, i
-        while j < len(s):
-            depth += (s[j] == "{") - (s[j] == "}")
-            j += 1
-            if depth == 0:
-                break
-        return "dynamic", "", j
+        return "dynamic", "", brace_end(s, i)
     j = i
     while j < len(s) and not s[j].isspace():
         j += 1
