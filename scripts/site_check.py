@@ -118,6 +118,8 @@ def load_config(root: str, path: str) -> dict[str, Any]:
             raise _bad(f"tools: path must start and end with '/': {tool!r}")
     for key in ("stages", "proxied", "allowed_hosts"):
         cfg[key] = _check_strings(key, data[key])
+    if "" in cfg["proxied"]:  # every path starts with "": nothing would be left to check
+        raise _bad("proxied: a prefix must not be empty")
     if not isinstance(data["waivers"], list):
         raise _bad("waivers: must be a list")
     seen: set[tuple[str, str]] = set()
