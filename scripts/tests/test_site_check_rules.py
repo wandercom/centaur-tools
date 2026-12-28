@@ -135,6 +135,7 @@ import Box from '../views/Frame.astro'
     def test_identical_runtime_values_are_present_and_never_duplicate(self):
         # Ruling 12: neither the arrow nor a quoted > closes the layout tag.
         tag = """<Box label="a > b" items={xs.map(x => ({x}))}
+ shown={xs.filter(x => ({a: {b: 1}}).a.b > 0)}
  title={`${category} — Forum`} description={summary}>"""
         self.write(HOME, IMPORT + tag + "</Box>")
         self.write(TOOL, IMPORT + tag + STATUS + "</Box>")
