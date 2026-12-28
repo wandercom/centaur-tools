@@ -448,7 +448,8 @@ def resolve(site: Site, path: str) -> tuple[bool, Page | None]:
             return True, page
         rsegs = route.split("/")
         if (page.dynamic and len(rsegs) == len(segs) and dynamic_hit is None
-                and all(r == s or (r.startswith("[") and r.endswith("]"))
+                # a [name] segment stands for one segment that is not empty
+                and all(r == s or (s != "" and r.startswith("[") and r.endswith("]"))
                         for r, s in zip(rsegs, segs))):
             dynamic_hit = page
     if dynamic_hit is not None:
