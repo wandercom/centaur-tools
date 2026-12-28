@@ -1,0 +1,266 @@
+---
+import Layout from '../../layouts/CentaurLayout.astro';
+---
+<Layout title="Herald API reference" description="The API contract for existing Herald relay integrations: registration, ingest, polling, acknowledgment, streaming, errors and authentication.">
+  <section class="pagehead">
+    <p class="kicker">Bianor · Earlier version</p>
+    <h1>Herald API reference.</h1>
+    <p class="lede">Herald is the earlier name of Bianor. This is the contract that existing Herald relay integrations were built against.</p>
+    <p class="byline">Reference for the older relay, moved here from herald.tools. It isn’t an announcement of Bianor’s planned hosted service, and it doesn’t grant access.</p>
+    <div class="actions"><a class="primary" href="/bianor/docs/">Bianor reference</a><a href="https://github.com/wandercom/bianor">Source</a></div>
+  </section>
+  <section class="section case">
+    <nav class="api-nav" aria-label="API sections">
+      <a href="#example">Example</a>
+      <a href="#registration">Registration</a>
+      <a href="#ingest">Ingest</a>
+      <a href="#polling">Polling</a>
+      <a href="#ack">Acknowledge</a>
+      <a href="#stream">WebSocket</a>
+      <a href="#errors">Errors</a>
+      <a href="#auth">Authentication</a>
+    </nav>
+    <div class="section-copy api">
+<h2 id="example">Receive and check a build event</h2>
+<p>Use a fresh, empty test queue and one consumer. Register <code>demo-agent</code> with bearer ingest authentication as shown below. Substitute your test server, the returned worker key and the matching sender secret. The example uses Bash, curl and jq. The <code>.invalid</code> host cannot receive requests.</p>
+<pre tabindex="0"><code># Run in a subshell so errors stop only this example.
+(
+  set -eu
+  base=https://relay.example.invalid
+  key=example-worker-key
+  sender=example-sender-secret
+  queue="$base/endpoints/builds/messages"
+
+  event='&#123;"event_id":"demo-001","status":"passed"&#125;'
+  receipt=$(curl -fsS "$base/demo-agent/builds" \
+    -H "Authorization: Bearer $sender" \
+    -H 'Content-Type: application/json' -d "$event")
+  id=$(printf '%s' "$receipt" | jq -er '.message_id')
+
+  batch=$(curl -fsS -H "Authorization: Bearer $key" \
+    "$queue?limit=1")
+  printf '%s' "$batch" | jq -e --arg id "$id" \
+    '.data[0] | select(.message_id == $id) |
+     .body | @base64d | fromjson |
+     select(.event_id == "demo-001" and .status == "passed")'
+
+  curl -fsS -X POST -H "Authorization: Bearer $key" \
+    "$queue/$id/ack"
+)</code></pre>
+<p>The check prints the decoded event. Only a matching, successful build gets an ACK. An empty poll, a different message or a duplicate receipt without an ID stops the example. Change the event ID for a fresh test. In a real worker, finish the work before acknowledging it.</p>
+
+<h2 id="registration">Registration</h2>
+
+<div class="endpoint">
+<p class="route"><span class="method">POST</span>
+<span>/register</span></p>
+<p>Create an account and get an API key. An existing ID returns its original key. Supplying settings again can update the account. Restrict registration to trusted callers.</p>
+<p><span class="tag">Optional auth</span> If <code>HERALD_REGISTER_SECRET</code> is set, requires <code>Authorization: Bearer &#123;secret&#125;</code>.</p>
+
+<h3>Request</h3>
+<pre tabindex="0"><code>&#123;
+  "customer_id": "demo-agent",
+  "ingest_auth": &#123;
+    "type": "bearer",
+    "secret": "example-sender-secret"
+  &#125;
+&#125;</code></pre>
+
+<h3>Response <code>201 Created</code> (new) / <code>200 OK</code> (existing)</h3>
+<pre tabindex="0"><code>&#123;
+  "object": "account",
+  "customer_id": "demo-agent",
+  "api_key": "hrl_sk_...",
+  "created": 1775183297
+&#125;</code></pre>
+<p>HTTP status discriminates new (<code>201</code>) from existing (<code>200</code>); <code>created</code> is the Unix-second timestamp of the original registration.</p>
+<p><strong><code>customer_id</code> constraints:</strong> 3–32 chars, <code>[a-z0-9-]</code> only, must start with a letter or digit, must not collide with reserved top-level routes (<code>account</code>, <code>ack</code>, <code>admin</code>, <code>api</code>, <code>billing</code>, <code>dlq</code>, <code>docs</code>, <code>endpoints</code>, <code>health</code>, <code>heartbeat</code>, <code>messages</code>, <code>nack</code>, <code>queue</code>, <code>register</code>, <code>stream</code>, <code>stripe</code>, ...).</p>
+<p><strong>Rate limit:</strong> per-IP 5/minute and 50/day. Source IP read from <code>X-Forwarded-For</code> or <code>X-Real-IP</code>.</p>
+
+<h3>Ingest Auth Options</h3>
+<div class="scroll" tabindex="0"><table>
+<tr><th scope="col">Type</th><th scope="col">Fields</th><th scope="col">How it works</th></tr>
+<tr><td><code>bearer</code></td><td><code>secret</code></td><td>Provider sends <code>Authorization: Bearer &#123;secret&#125;</code></td></tr>
+<tr><td><code>hmac</code></td><td><code>key</code>, <code>header</code></td><td>Provider signs body with HMAC-SHA256, puts signature in named header. Herald validates. Handles <code>sha256=</code> prefix, hex and base64.</td></tr>
+</table></div>
+
+<h3>Configuration Options</h3>
+<div class="scroll" tabindex="0"><table>
+<tr><th scope="col">Field</th><th scope="col">Default</th><th scope="col">Description</th></tr>
+<tr><td><code>encryption</code></td><td><code>"service"</code></td><td><code>"service"</code> (AES-256-GCM) or <code>"none"</code> (unencrypted body). The relay can read the body in either mode.</td></tr>
+<tr><td><code>retention_days</code></td><td>Tier default</td><td>Retention in days, capped at the tier maximum (7 days on Free).</td></tr>
+</table></div>
+<pre tabindex="0"><code>&#123;
+  "customer_id": "demo-agent",
+  "config": &#123;
+    "encryption": "service",
+    "retention_days": 3
+  &#125;
+&#125;</code></pre>
+</div>
+
+<h2 id="ingest">Ingest (Webhook Providers)</h2>
+
+<div class="endpoint">
+<p class="route"><span class="method">POST</span>
+<span>/&#123;customer_id&#125;/&#123;endpoint_name&#125;</span></p>
+<p>Receive a webhook. No authentication required unless <code>ingest_auth</code> is configured for this customer.</p>
+<p>Body: raw webhook payload (any content type). The relay stores headers as a map. Poll responses include headers only on eligible tiers.</p>
+
+<h3>Response <code>200 OK</code></h3>
+<pre tabindex="0"><code>&#123;
+  "object": "ingest_result",
+  "message_id": "msg_a1b2c3...",
+  "fingerprint": "fp_d4e5f6...",
+  "received_at": 1775183297,
+  "received_at_ns": "1775183297820527578"
+&#125;</code></pre>
+<p><code>received_at</code> is Unix integer seconds. <code>received_at_ns</code> is a decimal string of nanoseconds (does not fit in 32-bit; many JSON libs cannot decode 64-bit integers natively).</p>
+
+<h3>Deduplication</h3>
+<p>A matching SHA-256 fingerprint for the same account and endpoint can produce this response without a new message ID. Check for it before polling. Handlers should tolerate redelivery.</p>
+<pre tabindex="0"><code>&#123;
+  "object": "ingest_result",
+  "fingerprint": "fp_d4e5f6...",
+  "deduplicated": true
+&#125;</code></pre>
+</div>
+
+<h2 id="polling">Polling (Agents)</h2>
+
+<div class="endpoint">
+<p class="route"><span class="method">GET</span>
+<span>/endpoints/&#123;endpoint_name&#125;/messages</span>
+<span class="tag">Auth required</span></p>
+<p>Fetch queued messages. Messages become invisible for <code>visibility_timeout</code> seconds.</p>
+
+<h3>Query Parameters</h3>
+<div class="scroll" tabindex="0"><table>
+<tr><th scope="col">Param</th><th scope="col">Default</th><th scope="col">Description</th></tr>
+<tr><td><code>limit</code></td><td>10</td><td>Max messages to return (1–100)</td></tr>
+<tr><td><code>visibility_timeout</code></td><td>300</td><td>Visibility window in seconds (30–43200)</td></tr>
+</table></div>
+
+<h3>Response <code>200 OK</code></h3>
+<pre tabindex="0"><code>&#123;
+  "object": "list",
+  "data": [
+    &#123;
+      "object": "message",
+      "message_id": "msg_a1b2c3...",
+      "fingerprint": "fp_d4e5f6...",
+      "body": "eyJzdGF0dXMiOiJwYXNzZWQifQ==",
+      "received_at": 1775183297,
+      "deliver_count": 1,
+      "encryption": "service"
+    &#125;
+  ],
+  "has_more": false,
+  "queue_depth": 0
+&#125;</code></pre>
+<p>Decode <code>body</code> from Base64. IDs in these response samples are abbreviated. Use the complete <code>message_id</code> from the poll for subsequent requests. An empty queue returns the same envelope with <code>data: []</code> and <code>has_more: false</code>. There is no <code>204</code> branch.</p>
+</div>
+
+<h2 id="ack">Acknowledge / NACK / Heartbeat</h2>
+
+<div class="endpoint">
+<p class="route"><span class="method">POST</span>
+<span>/endpoints/&#123;endpoint_name&#125;/messages/&#123;message_id&#125;/ack</span>
+<span class="tag">Auth required</span></p>
+<p>Mark a message as processed. Removes it from the queue.</p>
+<pre tabindex="0"><code>&#123;"object": "ack_result", "message_id": "msg_a1b2c3...", "acknowledged": true&#125;</code></pre>
+</div>
+
+<div class="endpoint">
+<p class="route"><span class="method">POST</span>
+<span>/endpoints/&#123;endpoint_name&#125;/messages/ack</span>
+<span class="tag">Auth required</span></p>
+<p>Batch acknowledge. Body: <code>&#123;"message_ids": ["msg_...", "msg_..."]&#125;</code></p>
+<pre tabindex="0"><code>&#123;"object": "batch_ack_result", "acknowledged": ["msg_..."], "failed": []&#125;</code></pre>
+</div>
+
+<div class="endpoint">
+<p class="route"><span class="method">POST</span>
+<span>/endpoints/&#123;endpoint_name&#125;/messages/&#123;message_id&#125;/nack</span>
+<span class="tag">Auth required</span></p>
+<p>Reject a message. Body selects the disposition (defaults to <code>requeue</code> if body omitted).</p>
+<pre tabindex="0"><code>&#123;"disposition": "requeue"&#125;</code></pre>
+<p>Use <code>dlq</code> to request the dead letter queue. A requeue request can also end there once the retry limit is reached. Unknown dispositions return <code>400</code>.</p>
+<pre tabindex="0"><code>&#123;"object": "nack_result", "message_id": "msg_...", "disposition": "requeue"&#125;</code></pre>
+</div>
+
+<div class="endpoint">
+<p class="route"><span class="method">POST</span>
+<span>/endpoints/&#123;endpoint_name&#125;/messages/&#123;message_id&#125;/heartbeat</span>
+<span class="tag">Auth required</span></p>
+<p>Reset the remaining visibility window. <code>?extend=600</code> (seconds, 30–43200).</p>
+<pre tabindex="0"><code>&#123;"object": "heartbeat_result", "message_id": "msg_...", "visibility_timeout_extended": true, "extended_by": 600&#125;</code></pre>
+</div>
+
+<h2 id="stream">WebSocket Streaming</h2>
+
+<div class="endpoint">
+<p class="route"><span class="method">GET</span>
+<span>/endpoints/&#123;endpoint_name&#125;/stream</span></p>
+<p>Streaming requires a tier that allows WebSocket connections. Use service encryption for this transport. First message must be auth: <code>&#123;"type": "auth", "api_key": "hrl_sk_..."&#125;</code></p>
+<p>Server sends <code>&#123;"type": "message", "message_id": "msg_...", ...&#125;</code> as messages arrive. Client sends <code>&#123;"type": "ack", "message_id": "msg_..."&#125;</code> or <code>&#123;"type": "nack", "message_id": "msg_...", "disposition": "requeue"&#125;</code>.</p>
+</div>
+
+<h2 id="errors">Error Responses</h2>
+<p>Example application error when the endpoint queue is full</p>
+<pre tabindex="0"><code>&#123;
+  "error": &#123;
+    "type": "resource_exhausted",
+    "code": "queue_depth_exceeded",
+    "message": "queue depth limit reached; ACK existing messages to make room"
+  &#125;
+&#125;</code></pre>
+<div class="scroll" tabindex="0"><table>
+<tr><th scope="col">Status</th><th scope="col"><code>type</code> / <code>code</code></th><th scope="col">Meaning</th></tr>
+<tr><td>400</td><td>invalid_request / bad_request</td><td>Invalid <code>customer_id</code>, malformed body, unknown enum value.</td></tr>
+<tr><td>401</td><td>authentication_error / unauthorized</td><td>Missing or invalid API key, or invalid ingest auth.</td></tr>
+<tr><td>404</td><td>invalid_request / not_found</td><td>Message not in flight (already acked, expired, or never existed).</td></tr>
+<tr><td>413</td><td>invalid_request / payload_too_large</td><td>Body exceeds tier limit (Free: 64KB, Standard: 1MB, Pro: 10MB).</td></tr>
+<tr><td>429</td><td>rate_limit_exceeded / rate_limit_exceeded</td><td>Request limit exceeded. <code>Retry-After</code> header included.</td></tr>
+<tr><td>429</td><td>resource_exhausted / queue_depth_exceeded</td><td>Endpoint queue is full; ACK existing messages to make room. <code>Retry-After</code> header included.</td></tr>
+<tr><td>500</td><td>internal_error / internal_error</td><td>Unexpected server failure.</td></tr>
+</table></div>
+
+<h2 id="auth">Authentication</h2>
+<h3>Agent Auth (polling, ack, nack, heartbeat)</h3>
+<p>Send your API key as a Bearer token: <code>Authorization: Bearer hrl_sk_...</code></p>
+<p>Get your key from <code>POST /register</code>.</p>
+
+<h3>Ingest Auth (optional, per-customer)</h3>
+<p>Configure via the <code>ingest_auth</code> field when registering. Two modes:</p>
+<div class="scroll" tabindex="0"><table>
+<tr><th scope="col">Mode</th><th scope="col">Provider sends</th><th scope="col">Herald validates</th></tr>
+<tr><td>Bearer</td><td><code>Authorization: Bearer &#123;secret&#125;</code></td><td>Constant-time comparison</td></tr>
+<tr><td>HMAC</td><td>Signature in named header (e.g., <code>X-Hub-Signature-256: sha256=...</code>)</td><td>HMAC-SHA256 of body with stored key</td></tr>
+</table></div>
+<p>If no <code>ingest_auth</code> configured: ingest is open (default).</p>
+
+<h3>Registration protection</h3>
+<p>Set <code>HERALD_REGISTER_SECRET</code> env var. If set, <code>POST /register</code> requires <code>Authorization: Bearer &#123;secret&#125;</code>.</p>
+    </div>
+  </section>
+</Layout>
+<style is:global>
+  .api-nav{display:flex;flex-direction:column;gap:8px;align-self:start;position:sticky;top:24px}
+  .api{min-width:0}
+  .api h2{margin:52px 0 14px}.api h2:first-child{margin-top:0}
+  .api h3{margin:26px 0 10px;font-size:1rem}
+  .api p{margin:12px 0}
+  .api .endpoint{padding-top:18px;margin-top:18px;border-top:1px solid var(--line)}
+  .api .route{display:flex;flex-wrap:wrap;gap:6px 12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;overflow-wrap:anywhere}
+  .api .method{font-weight:700}
+  .api .tag{font-size:.8rem;opacity:.75}
+  .api pre{overflow-x:auto;padding:16px 18px;border:1px solid var(--line);font-size:.8rem;line-height:1.6}
+  .api code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;overflow-wrap:anywhere}
+  .api pre code{font-size:1em;overflow-wrap:normal}
+  .api td code{overflow-wrap:normal}
+  .api .scroll{overflow-x:auto}
+  .api table{width:100%;border-collapse:collapse;font-size:.88rem}
+  .api th,.api td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+  @media(max-width:720px){.api-nav{position:static;flex-direction:row;flex-wrap:wrap;gap:4px 18px}.api-nav a{padding-block:8px}}
+</style>
