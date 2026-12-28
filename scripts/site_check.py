@@ -133,8 +133,8 @@ def load_config(root: str, path: str) -> dict[str, Any]:
                 raise _bad(f"{where}.{key}: must be a string")
         if w["check"] not in WAIVABLE:
             raise _bad(f"{where}.check: not a waivable check id: {w['check']!r}")
-        if not w["reason"]:
-            raise _bad(f"{where}.reason: must not be empty")
+        if not w["reason"].strip():  # white space alone is no reason
+            raise _bad(f"{where}.reason: must not be empty or only white space")
         rel = _check_rel(root, f"{where}.file", w["file"], False)
         if (w["check"], rel) in seen:
             raise _bad(f"{where}: repeats the check and file of an earlier waiver")
