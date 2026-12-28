@@ -342,11 +342,12 @@ def parse_attrs(body: str) -> list[tuple[str, str, str]]:
         while j < len(body) and not body[j].isspace() and body[j] not in "=/":
             j += 1
         name = body[i:j]
-        while j < len(body) and body[j] == " ":
+        # Any white space (tabs and line breaks too) may stand around the '='.
+        while j < len(body) and body[j].isspace():
             j += 1
         if j < len(body) and body[j] == "=":
             j += 1
-            while j < len(body) and body[j] == " ":
+            while j < len(body) and body[j].isspace():
                 j += 1
             kind, value, j = _read_value(body, j)
             attrs.append((name, kind, value))
