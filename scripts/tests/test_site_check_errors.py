@@ -38,6 +38,17 @@ class IncompleteScan(SiteCase):
         self.deny_read("routes/hidden")
         self.assert_unreadable("routes/hidden")
 
+    def test_unlistable_scan_directory_cannot_hide_bad_link(self):
+        self.write("data/hidden/bad.js", 'href="/lost"')
+        self.deny_read("data/hidden")
+        self.assert_unreadable("data/hidden")
+
+    def test_unlistable_public_directory_cannot_hide_asset(self):
+        self.write("static/hidden/icon.svg", "<svg/>")
+        self.write("data/icon.ts", 'href="/hidden/icon.svg"')
+        self.deny_read("static/hidden")
+        self.assert_unreadable("static/hidden")
+
     def test_unopenable_source_cannot_hide_bad_link(self):
         name = "data/blocked.ts"
         self.write(name, 'href="/lost"')
