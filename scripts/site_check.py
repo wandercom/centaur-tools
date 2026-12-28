@@ -223,7 +223,8 @@ def _read(root: str, rel: str) -> str:
 
 
 LINK_RE = re.compile(r"""href *(?:[=:] *(?:"([^"]*)"|'([^']*)')|= *(\{))""")
-ID_RES = (re.compile(r'id="([^"]*)"'), re.compile(r"id='([^']*)'"))
+# `id` must be a whole attribute name: not the tail of data-testid, valid, grid, xml:id, ...
+ID_RES = (re.compile(r'(?<![\w:.-])id="([^"]*)"'), re.compile(r"(?<![\w:.-])id='([^']*)'"))
 
 
 def link_kind(text: str) -> str:
