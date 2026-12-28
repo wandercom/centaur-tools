@@ -21,7 +21,7 @@ class Links(SiteCase):
         # Ruling 7: repeated, empty and case-mismatched relative links all fail.
         self.write(HOME, """---
 import Box from '../views/Frame.astro'
-const data = {href  :  '/x', href:'/bad'}
+const data = {href  :  '/x', href:'/bad', href: {a: 1}}
 ---
 <Box title="Home" description="Welcome">
 href="http://a" href='https://b' href="//c" href="mailto:d" href="tel:e"
