@@ -21,7 +21,7 @@ const preselectedCat = categories.find(c => c.slug === preselectedCategory);
 const pageTitle = preselectedCat ? `New post in ${preselectedCat.name}` : 'New Topic';
 ---
 
-<BaseLayout title={`${pageTitle} — Forum — Centaur`}>
+<BaseLayout title={`${pageTitle} — Forum — Centaur`} description="Start a new forum topic on centaur.tools.">
   <Nav active="forum" />
 
   <main class="max-w-3xl mx-auto px-6 pt-8 pb-20">
