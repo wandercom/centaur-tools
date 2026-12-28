@@ -6,7 +6,7 @@ import Layout from '../../layouts/CentaurLayout.astro';
     <p class="kicker">Bianor · Earlier version</p>
     <h1>Herald API reference.</h1>
     <p class="lede">Herald is the earlier name of Bianor. This is the contract that existing Herald relay integrations were built against.</p>
-    <p class="byline">Reference for the older relay, moved here from herald.tools. It isn’t an announcement of Bianor’s planned hosted service, and it doesn’t grant access.</p>
+    <p class="byline">Reference for the older relay, moved here from herald.tools. It isn’t an announcement of Bianor’s planned hosted service, and it doesn’t grant access. Existing integrations used the base URL <code>https://proxy.herald.tools</code>.</p>
     <div class="actions"><a class="primary" href="/bianor/docs/">Bianor reference</a><a href="https://github.com/wandercom/bianor">Source</a></div>
   </section>
   <section class="section case">
@@ -175,8 +175,8 @@ import Layout from '../../layouts/CentaurLayout.astro';
 <p class="route"><span class="method">POST</span>
 <span>/endpoints/&#123;endpoint_name&#125;/messages/ack</span>
 <span class="tag">Auth required</span></p>
-<p>Batch acknowledge. Body: <code>&#123;"message_ids": ["msg_...", "msg_..."]&#125;</code></p>
-<pre tabindex="0"><code>&#123;"object": "batch_ack_result", "acknowledged": ["msg_..."], "failed": []&#125;</code></pre>
+<p>Batch acknowledge. Body: <code>&#123;"message_ids": ["msg_a1...", "msg_b2..."]&#125;</code></p>
+<pre tabindex="0"><code>&#123;"object": "batch_ack_result", "acknowledged": ["msg_a1...", "msg_b2..."], "failed": []&#125;</code></pre>
 </div>
 
 <div class="endpoint">
