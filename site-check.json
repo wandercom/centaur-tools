@@ -1,0 +1,99 @@
+{
+  "schema": "site-check-config/1",
+  "site": "centaur.tools",
+  "pages": "src/pages",
+  "public": "public",
+  "scan": [
+    "src"
+  ],
+  "shell": "src/layouts/CentaurLayout.astro",
+  "nav": "src/data/centaur.ts",
+  "tools": [
+    "/chiron/",
+    "/hylonome/",
+    "/agora/",
+    "/synedrion/",
+    "/bianor/",
+    "/nessus/",
+    "/pholus/"
+  ],
+  "stages": [
+    "concept",
+    "research",
+    "prototype",
+    "private-beta",
+    "public-source",
+    "released"
+  ],
+  "proxied": [
+    "/api/"
+  ],
+  "allowed_hosts": [],
+  "waivers": [
+    {
+      "check": "shell",
+      "file": "src/pages/dashboard.astro",
+      "reason": "registry page, not yet moved to the shared layout"
+    },
+    {
+      "check": "shell",
+      "file": "src/pages/explore.astro",
+      "reason": "registry page, not yet moved to the shared layout"
+    },
+    {
+      "check": "shell",
+      "file": "src/pages/forum/[category].astro",
+      "reason": "registry page, not yet moved to the shared layout"
+    },
+    {
+      "check": "shell",
+      "file": "src/pages/forum/index.astro",
+      "reason": "registry page, not yet moved to the shared layout"
+    },
+    {
+      "check": "shell",
+      "file": "src/pages/forum/new.astro",
+      "reason": "registry page, not yet moved to the shared layout"
+    },
+    {
+      "check": "shell",
+      "file": "src/pages/forum/thread/[id].astro",
+      "reason": "registry page, not yet moved to the shared layout"
+    },
+    {
+      "check": "shell",
+      "file": "src/pages/governance.astro",
+      "reason": "registry page, not yet moved to the shared layout"
+    },
+    {
+      "check": "shell",
+      "file": "src/pages/privacy.astro",
+      "reason": "registry page, not yet moved to the shared layout"
+    },
+    {
+      "check": "shell",
+      "file": "src/pages/profile/[username].astro",
+      "reason": "registry page, not yet moved to the shared layout"
+    },
+    {
+      "check": "shell",
+      "file": "src/pages/submit.astro",
+      "reason": "registry page, not yet moved to the shared layout"
+    },
+    {
+      "check": "shell",
+      "file": "src/pages/terms.astro",
+      "reason": "registry page, not yet moved to the shared layout"
+    },
+    {
+      "check": "shell",
+      "file": "src/pages/tools/[slug]/edit.astro",
+      "reason": "registry page, not yet moved to the shared layout"
+    },
+    {
+      "check": "shell",
+      "file": "src/pages/tools/[slug]/index.astro",
+      "reason": "registry page, not yet moved to the shared layout"
+    }
+  ]
+}
