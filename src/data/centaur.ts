@@ -10,6 +10,7 @@ export const pages = [
   {href:'/synedrion/', title:'Synedrion', label:'Synedrion'},
   {href:'/bianor/', title:'Bianor', label:'Bianor'},
   {href:'/nessus/', title:'Nessus', label:'Nessus'},
+  {href:'/thesmos/', title:'Thesmos', label:'Thesmos'},
   {href:'/pholus/', title:'Pholus', label:'Pholus'},
   {href:'/writing/', title:'Writing', label:'Essays'}
 ];
@@ -19,6 +20,7 @@ export const projectRepositories = {
   agora: {href:'https://github.com/wandercom/agora', label:'Agora repository (private; access required)'},
   synedrion: {href:'https://github.com/wandercom/synedrion', label:'Synedrion repository (private; access required)'},
   pholus: {href:'https://github.com/wandercom/pholus', label:'Pholus repository (private; access required)'},
+  thesmos: {href:'https://github.com/wandercom/thesmos', label:'Thesmos repository (private; access required)'},
 } as const;
 const ln = 'https://www.linkedin.com/pulse/';
 const labs = 'https://labs.wander.com/blogs/';
