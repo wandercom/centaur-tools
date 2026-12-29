@@ -4,8 +4,8 @@ import Layout from '../layouts/CentaurLayout.astro';
 <Layout title="Thesmos" description="Thesmos keeps the laws a team's agents work under: each one written once, with its reason, its cases and what to do instead.">
   <section class="pagehead">
     <p class="kicker">The Centaur in law</p>
-    <h1>Say it once.<br/>Every agent keeps it.</h1>
-    <p class="lede">A person decides a rule and gives the reason. Thesmos writes it down once, loads it into every agent, and tells an agent that breaks it why it stopped and what to do instead.</p>
+    <h1>Say it once,<br/>with the reason.</h1>
+    <p class="lede">A person decides a rule and gives the reason. Thesmos writes it down once and loads it into Claude and Codex wherever its hooks are set up. An edit that breaks it is stopped, with the reason and what to do instead.</p>
     <p class="byline" data-status="prototype">Early prototype. This version judges file edits, by code only.</p>
     <div class="actions"><a class="primary" href="#laws">See what a law holds</a><a href="/nessus/">See how consent works</a></div>
   </section>
@@ -17,28 +17,28 @@ import Layout from '../layouts/CentaurLayout.astro';
         <div><dt>The law and its reason</dt><dd>What must hold, why it matters, who said so and when.</dd></div>
         <div><dt>What to do instead</dt><dd>Every law has to say how to keep it. A rule that can only say no isn't accepted.</dd></div>
         <div><dt>The cases</dt><dd>Where it applies, where work may carry on, and what to do in each.</dd></div>
-        <div><dt>The versions</dt><dd>A change is a new version. The old one stays, and past work is judged by the law that stood at the time.</dd></div>
+        <div><dt>The versions</dt><dd>A change is a new version. The old one stays, so a report on merged work uses the laws in force on its commit date, or at a time you name.</dd></div>
       </dl>
     </div>
   </section>
   <section class="section case">
     <div><h2>A stop says<br/>what to do next.</h2></div>
     <div class="section-copy">
-      <p>When one action keeps the law, the agent takes it and says so in a line. When there are several, the engineer sees the choices. When no case fits, the question goes up to the person who can answer it, with what is at stake, what is missing and what the agent is unsure of.</p>
-      <p>The answer can become the next case, so the same question doesn't come back. Everything the law doesn't touch keeps moving.</p>
+      <p>A stop recommends the action that keeps the law, or lists the choices when there are several. Thesmos doesn't take the action itself. When no case fits, the agent can send the question to the person who can answer it, with what is at stake, what is missing and what it is unsure of. The question is passed on once the company sets up a way to deliver it.</p>
+      <p>The answer can become the next case, so the same question needn't come back. Everything the law doesn't touch keeps moving.</p>
     </div>
   </section>
   <section class="section case">
     <div><h2>One set of laws,<br/>three places.</h2></div>
     <div class="section-copy">
-      <p>Thesmos holds the laws. <a href="/nessus/">Nessus</a> is where they apply, as an agent tries a step. <a href="/pholus/">Pholus</a> is meant to check merged work against the same laws, and the report it needs is ready.</p>
+      <p>Thesmos holds the laws. <a href="/nessus/">Nessus</a> can apply them as an agent tries an edit, once it is set up to ask. <a href="/pholus/">Pholus</a> is meant to check merged work against the same laws, and the report it needs is ready.</p>
       <p>Thesmos has no laws of its own. A company's laws, people and names stay in that company's folder, and any company can run the same code.</p>
     </div>
   </section>
   <section class="section case">
     <div><h2>What isn't here yet.</h2></div>
     <div class="section-copy">
-      <p>Today a law is checked by looking for listed words in the lines an edit adds. A law that needs judgment is held until something can judge it, never assumed to be fine. Changes made through shell commands aren't seen, and Thesmos can't yet prove that the person named on an answer is the one who gave it.</p>
+      <p>Today a law is checked by looking for listed words in the lines an edit adds and in the paths of new or moved files. A law that needs judgment can't be checked yet: if it is marked to apply before the work, it holds the edit, and otherwise it is reported as not judged. Changes made through shell commands aren't seen, and Thesmos can't yet prove that the person named on an answer is the one who gave it.</p>
     </div>
   </section>
   <section class="section case">
