@@ -14,6 +14,28 @@ export const pages = [
   {href:'/pholus/', title:'Pholus', label:'Pholus'},
   {href:'/writing/', title:'Writing', label:'Essays'}
 ];
+/* The herd: every tool with its job title. The home page and the Markdown versions both read this list.
+   A tool with its own page here links to it; one with a site or public source elsewhere links there; the rest have no link. */
+export const herd: {name: string; title: string; kind: string; line: string; href?: string; more: string}[] = [
+  {name:'Chiron', title:'The builder', kind:'Software', href:'/chiron/', more:'How Chiron works', line:'Move engineering judgment out of the review queue and into intent, contracts, and independent acceptance.'},
+  {name:'Hylonome', title:'The design workbench', kind:'Design', href:'/hylonome/', more:'How Hylonome works', line:'Record why a design works so the next change can preserve it without asking someone to redesign the whole product.'},
+  {name:'Agora', title:'The control room', kind:'Attention', href:'/agora/', more:'How Agora works', line:'Put human decisions first and make progress, velocity and changing project motion visible.'},
+  {name:'Synedrion', title:'The job queue', kind:'Coordination', href:'/synedrion/', more:'Explore the research', line:'Let local initiative and emergent discovery work together without losing accountable ownership.'},
+  {name:'Nessus', title:'The permission guard', kind:'Consent', href:'/nessus/', more:'Explore the prototype', line:'Make consequential requests legible, carry decisions forward and preserve the owner\'s authority.'},
+  {name:'Pholus', title:'The architecture reviewer', kind:'Architecture', href:'/pholus/', more:'Explore the research', line:'Recover the architectural promise, detect drift and turn independently verified repairs into lasting safeguards.'},
+  {name:'Thesmos', title:'The rulebook', kind:'Law', href:'/thesmos/', more:'Explore the prototype', line:'Write a rule down once, with its reason and what to do instead, and check agents\' edits against it.'},
+  {name:'Bianor', title:'The agents\' mail', kind:'Connection', href:'/bianor/', more:'Explore Bianor', line:'Make services and agents externally reachable through gated routing, with scoped channels for collaboration.'},
+  {name:'Kindex', title:'Your memory', kind:'Memory', href:'https://kindex.tools/', more:'Visit Kindex', line:'Keep what you know and decide on your own machine, and let connected agents read it and add to it.'},
+  {name:'Kinbase', title:'The company\'s memory', kind:'Direction', href:'https://kinbase.tools/', more:'Visit Kinbase', line:'Give coding sessions the company\'s direction, architecture, standards and history. In development.'},
+  {name:'Signet', title:'Proof you said yes', kind:'Authority', href:'https://signet.tools/', more:'Visit Signet', line:'Set what your agent may do and approve the exceptions one at a time. A research prototype, now paused.'},
+  {name:'Kinsec', title:'The key safe', kind:'Secrets', more:'Early prototype', line:'A first try at letting an agent use a named secret without handing it the value. Not ready for real secrets.'},
+  {name:'Pact', title:'The contract checker', kind:'Contracts', href:'https://exemplar.tools/pact/', more:'Visit Pact', line:'Agree what each part must do, and write its tests, before any agent writes the code.'},
+  {name:'FB3k', title:'The front desk', kind:'Requests', more:'Early prototype', line:'Take an order for a software change in plain words, show the plan, and wait for a person\'s yes.'},
+  {name:'Nephele', title:'The machine lender', kind:'Machines', more:'Early prototype', line:'Lend a cloud machine to one person, for one piece of work, until a set time. Then end it.'},
+  {name:'Cyllarus', title:'The ticket keeper', kind:'Tickets', more:'Early prototype', line:'Move a ticket only when there is proof, ask a person about the rest, and write down why.'},
+  {name:'Apprentice', title:'The model trainer', kind:'Models', href:'https://github.com/wandercom/apprentice', more:'See the source', line:'Train a small model on a large one\'s answers, and hand it more work as it proves itself.'},
+  {name:'Ascend', title:'The manager\'s assistant', kind:'Management', href:'https://github.com/wandercom/ascend', more:'See the source', line:'Prepare for one-to-ones, keep track of goals and write team reports from the terminal.'},
+];
 export const projectRepositories = {
   chiron: {href:'https://github.com/wandercom/chiron', label:'Chiron repository (public)'},
   hylonome: {href:'https://github.com/wandercom/hylonome', label:'Hylonome repository (public)'},
