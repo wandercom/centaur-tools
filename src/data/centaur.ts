@@ -16,14 +16,14 @@ export const pages = [
 ];
 /* The herd: every tool with its job title. The home page and the Markdown versions both read this list.
    A tool with its own page here links to it; one with a site or public source elsewhere links there; the rest have no link. */
-export const herd: {name: string; title: string; kind: string; line: string; href?: string; more: string}[] = [
+export const herd: {name: string; title: string; kind: string; line: string; href?: string; more: string; markdownTitle?: string}[] = [
   {name:'Chiron', title:'The Software Builder', kind:'Software', href:'/chiron/', more:'How Chiron works', line:'Move engineering judgment out of the review queue and into intent, contracts, and independent acceptance.'},
   {name:'Hylonome', title:'The Design Keeper', kind:'Design', href:'/hylonome/', more:'How Hylonome works', line:'Record why a design works so the next change can preserve it without asking someone to redesign the whole product.'},
   {name:'Agora', title:'The Attention Manager', kind:'Attention', href:'/agora/', more:'How Agora works', line:'Put human decisions first and make progress, velocity and changing project motion visible.'},
   {name:'Synedrion', title:'The Work Planner', kind:'Coordination', href:'/synedrion/', more:'Explore the research', line:'Let local initiative and emergent discovery work together without losing accountable ownership.'},
   {name:'Nessus', title:'The Permission Guard', kind:'Consent', href:'/nessus/', more:'Explore the prototype', line:'Make consequential requests legible, carry decisions forward and preserve the owner\'s authority.'},
   {name:'Pholus', title:'The Drift Watcher', kind:'Architecture', href:'/pholus/', more:'Explore the research', line:'Recover the architectural promise, detect drift and turn independently verified repairs into lasting safeguards.'},
-  {name:'Thesmos', title:'The rulebook', kind:'Law', href:'/thesmos/', more:'Explore the prototype', line:'Write a rule down once, with its reason and what to do instead, and check agents\' edits against it.'},
+  {name:'Thesmos', title:'The rulebook', markdownTitle:'the rulebook', kind:'Law', href:'/thesmos/', more:'Explore the prototype', line:'Write a rule down once, with its reason and what to do instead, and check agents\' edits against it.'},
   {name:'Bianor', title:'The Message Carrier', kind:'Connection', href:'/bianor/', more:'Explore Bianor', line:'Make services and agents externally reachable through gated routing, with scoped channels for collaboration.'},
   {name:'Aphros', title:'The Local Knowledge Keeper', kind:'Personal Memory', href:'https://kindex.tools/', more:'Visit project site', line:'Keep what you know and decide on your own machine, and let connected agents read it and add to it.'},
   {name:'Bythos', title:'The Shared Knowledge Keeper', kind:'Company Memory', href:'https://kinbase.tools/', more:'Visit project site', line:'Give coding sessions the company\'s direction, architecture, standards and history. In development.'},
@@ -31,7 +31,7 @@ export const herd: {name: string; title: string; kind: string; line: string; hre
   {name:'Petraeus', title:'The Credential Custodian', kind:'Secrets', more:'Early prototype', line:'A first try at letting an agent use a named secret without handing it the value. Not ready for real secrets.'},
   {name:'Amphithemis', title:'The Contract Architect', kind:'Contracts', href:'https://exemplar.tools/pact/', more:'Visit project site', line:'Agree what each part must do, and write its tests, before any agent writes the code.'},
   {name:'Teleboas', title:'The Feature Desk', kind:'Requests', more:'Early prototype', line:'Take an order for a software change in plain words, show the plan, and wait for a person\'s yes.'},
-  {name:'Nephele', title:'The machine lender', kind:'Machines', more:'Early prototype', line:'Lend a cloud machine to one person, for one piece of work, until a set time. Then end it.'},
+  {name:'Nephele', title:'The machine lender', markdownTitle:'the machine lender', kind:'Machines', more:'Early prototype', line:'Lend a cloud machine to one person, for one piece of work, until a set time. Then end it.'},
   {name:'Cyllarus', title:'The Ticket Keeper', kind:'Tickets', more:'Early prototype', line:'Move a ticket only when there is proof, ask a person about the rest, and write down why.'},
   {name:'Ocyrrhoe', title:'The Model Trainer', kind:'Learning', href:'https://github.com/wandercom/apprentice', more:'See the source', line:'Train a small model on a large one\'s answers, and hand it more work as it proves itself.'},
   {name:'Asbolus', title:'The Engineering Analyst', kind:'Performance', href:'https://github.com/wandercom/ascend', more:'See the source', line:'Prepare for one-to-ones, keep track of goals and write team reports from the terminal.'},

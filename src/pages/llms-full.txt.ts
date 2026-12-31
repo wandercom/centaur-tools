@@ -3,7 +3,7 @@ import {claims, pages, articles, herd, projectRepositories} from '../data/centau
 export const GET: APIRoute = () => new Response([
   '# Centaur: '+claims.headline, '', claims.summary, '',
   '## Practice', 'Define the result, the boundaries, and the acceptance evidence before work starts. Interrupt for material human decisions. Keep status and evidence available without requiring continuous attention.',
-  '', '## The herd', ...herd.map(t=>'- '+t.name+', '+t.title+': '+t.line+(t.href ? '' : ' '+t.more+'.')),
+  '', '## The herd', ...herd.map(t=>'- '+t.name+', '+(t.markdownTitle ?? t.title)+': '+t.line+(t.href ? '' : ' '+t.more+'.')),
   '', '## Chiron', 'A software factory with separate implementation, independent testing, validation, and orchestration roles. Evidence supports acceptance; project release authority remains separate.',
   '', '## Hylonome', 'Reusable, versioned design language grounded in human review. Separate measurements from inferred design roles and check the rendered result.',
   '', '## Agora', 'Attention management for people working with agents. Progress against versioned scope, velocity, acceleration and jerk are design directions for making changing project motion visible. Missing evidence is unknown, not zero. Priority first, then project; human decisions stay human. Private beta. Intended home: agora.centaur.tools, not yet publicly available.',
