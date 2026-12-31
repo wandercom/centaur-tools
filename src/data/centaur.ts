@@ -21,7 +21,7 @@ export const herd: {name: string; title: string; kind: string; line: string; hre
   {name:'Teleboas', title:'The Feature Desk', kind:'Requests', href:'/teleboas/', more:'See the prototype', line:'Take an order for a software change in plain words, show the plan, and wait for a person\'s yes.'},
   {name:'Nephele', title:'The machine lender', markdownTitle:'the machine lender', kind:'Machines', href:'/nephele/', more:'How Nephele works', line:'Lend a cloud machine to one person, for one piece of work, until a set time. Then end it.'},
   {name:'Cyllarus', title:'The Ticket Keeper', kind:'Tickets', href:'/cyllarus/', more:'How Cyllarus works', line:'Move a ticket only when there is proof, ask a person about the rest, and write down why.'},
-  {name:'Ocyrrhoe', title:'The Model Trainer', kind:'Learning', href:'/ocyrrhoe/', more:'How Ocyrrhoe works', line:'Train a small model on a large one\'s answers, and test it before it takes over any of the work.'},
+  {name:'Ocyrrhoe', title:'The Model Trainer', kind:'Learning', href:'/ocyrrhoe/', more:'How Ocyrrhoe works', line:'Train a small model on a large one\'s answers, with an option to require proof before it answers.'},
   {name:'Asbolus', title:'The Engineering Analyst', kind:'Performance', href:'/asbolus/', more:'How Asbolus works', line:'Prepare for one-to-ones, keep track of goals and write team reports from the terminal.'},
 ];
 const practice = {href:'/practice/', title:'Human in the loop', label:'The practice'};
