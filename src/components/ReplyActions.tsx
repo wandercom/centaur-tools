@@ -55,7 +55,7 @@ export default function ReplyActions({
         <div className="flex gap-2">
           <button
             onClick={handleSave}
-            className="px-3 py-1.5 bg-emphasis text-on-emphasis text-sm rounded-md hover:opacity-90 transition-opacity"
+            className="px-3 py-1.5 bg-emphasis text-on-emphasis text-sm rounded-full hover:opacity-90 transition-opacity"
           >
             Save
           </button>

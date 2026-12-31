@@ -103,13 +103,13 @@ export default function SubmitForm() {
             <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
           </svg>
         </div>
-        <h2 className="text-2xl font-bold text-primary mb-3">Tool submitted</h2>
+        <h2 className="text-2xl font-medium text-primary mb-3">Tool submitted</h2>
         <p className="text-secondary text-sm mb-8">
           Your tool has been registered in the centaur registry. The proximity engine will find your neighbors.
         </p>
         <a
           href={`/tools/${success}`}
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-emphasis font-medium text-sm rounded-md hover:opacity-90 transition-opacity no-underline"
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-emphasis font-medium text-sm rounded-full hover:opacity-90 transition-opacity no-underline"
           style={{ color: '#ffffff' }}
         >
           View your tool
@@ -136,7 +136,7 @@ export default function SubmitForm() {
             />
           </svg>
           <div>
-            <h3 className="font-semibold text-primary text-sm mb-1">MIT License Required</h3>
+            <h3 className="font-medium text-primary text-sm mb-1">MIT License Required</h3>
             <p className="text-secondary text-xs leading-relaxed">
               All tools on centaur.tools must be MIT licensed. Full stop. No exceptions. Everything here is forkable, stealable, buildable-upon. By submitting, you confirm your tool uses the MIT license.
             </p>
@@ -262,7 +262,7 @@ export default function SubmitForm() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full px-5 py-2.5 bg-emphasis text-on-emphasis font-medium text-sm rounded-md hover:opacity-90 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
+            className="w-full px-5 py-2.5 bg-emphasis text-on-emphasis font-medium text-sm rounded-full hover:opacity-90 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
           >
             {submitting ? 'Submitting...' : 'Register Tool'}
           </button>

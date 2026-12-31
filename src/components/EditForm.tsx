@@ -94,7 +94,7 @@ export default function EditForm({ slug }: { slug: string }) {
     <form onSubmit={handleSubmit} className="space-y-6">
       <div>
         <label className="block text-[13px] text-secondary mb-1">Name</label>
-        <p className="text-primary font-semibold">{tool.name}</p>
+        <p className="text-primary font-medium">{tool.name}</p>
         <p className="text-[13px] text-quiet mt-1">Tool names cannot be changed after registration.</p>
       </div>
 
@@ -165,7 +165,7 @@ export default function EditForm({ slug }: { slug: string }) {
         <button
           type="submit"
           disabled={saving}
-          className="px-5 py-2.5 bg-emphasis text-on-emphasis font-medium text-sm rounded-md hover:opacity-90 transition-opacity disabled:opacity-40"
+          className="px-5 py-2.5 bg-emphasis text-on-emphasis font-medium text-sm rounded-full hover:opacity-90 transition-opacity disabled:opacity-40"
         >
           {saving ? 'Saving...' : 'Save changes'}
         </button>

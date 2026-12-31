@@ -100,7 +100,7 @@ function ToolRow({ tool, showEdit }: { tool: Tool; showEdit: boolean }) {
 
       {/* Col 1: content */}
       <div className="min-w-0">
-        <h3 className="text-xl font-semibold text-primary leading-snug group-hover:text-emphasis transition-colors">
+        <h3 className="text-xl font-medium text-primary leading-snug group-hover:text-emphasis transition-colors">
           {tool.name}
         </h3>
         <p className="text-body mt-1 line-clamp-1">{tool.description}</p>
@@ -219,7 +219,7 @@ export default function Dashboard() {
   if (!user) {
     return (
       <div className="max-w-5xl mx-auto px-6 py-20 text-center">
-        <h2 className="text-xl font-semibold text-primary mb-2">Sign in required</h2>
+        <h2 className="text-xl font-medium text-primary mb-2">Sign in required</h2>
         <p className="text-secondary text-sm mb-6">You need to be signed in to view your dashboard.</p>
         <a
           href="/api/auth/login"
@@ -245,7 +245,7 @@ export default function Dashboard() {
       {/* User header */}
       <div className="flex items-center justify-between mb-10">
         <div>
-          <h1 className="text-3xl font-bold text-primary tracking-tight">{user.display_name}</h1>
+          <h1 className="text-3xl font-medium text-primary tracking-tight">{user.display_name}</h1>
           <p className="text-secondary text-sm mt-1">@{user.username}</p>
         </div>
         <a
@@ -291,7 +291,7 @@ export default function Dashboard() {
         >
           Notifications
           {unreadCount > 0 && (
-            <span className="ml-2 inline-flex items-center justify-center w-5 h-5 text-[10px] font-bold bg-primary text-canvas rounded-full">
+            <span className="ml-2 inline-flex items-center justify-center w-5 h-5 text-[10px] font-medium bg-primary text-canvas rounded-full">
               {unreadCount}
             </span>
           )}
@@ -410,7 +410,7 @@ export default function Dashboard() {
 
       {/* Account management */}
       <div className="mt-16 pt-8 border-t border-rule">
-        <h2 className="text-base font-semibold text-primary mb-4">Account</h2>
+        <h2 className="text-base font-medium text-primary mb-4">Account</h2>
         <div className="flex items-center gap-6">
           <a href="/api/users/me/data" className="text-sm text-secondary hover:text-primary transition-colors">
             Download my data

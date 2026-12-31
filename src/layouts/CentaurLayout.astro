@@ -1,5 +1,6 @@
 ---
 import Mark from '../components/centaur/Mark.astro';
+import FamilyBar from '../components/FamilyBar.astro';
 import {menu, herd, claims} from '../data/centaur';
 import '../styles/centaur.css';
 interface Props { title: string; description: string }
@@ -22,11 +23,12 @@ const canonical = new URL(path, 'https://centaur.tools');
   <meta property="og:title" content={title}/>
   <meta property="og:description" content={description}/>
   <meta property="og:url" content={canonical}/>
-  <meta name="theme-color" content="#f5f7fe" />
+  <meta name="theme-color" content="#ffffff" />
 </head>
 <body class="centaur">
   <a href="#main" class="skiplink">Skip to content</a>
   <div class="shell">
+    <FamilyBar current="Centaur" />
     <header class="topbar">
       <a href="/" class="brand" aria-label="Centaur home"><Mark/>Centaur</a>
       <nav aria-label="Main navigation">

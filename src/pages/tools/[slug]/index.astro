@@ -75,7 +75,7 @@ const pageDesc = tool ? tool.description : `View details for ${slug} on centaur.
 
     {fetchError && (
       <div class="max-w-5xl mx-auto px-6 py-20 text-center">
-        <h2 class="text-xl font-semibold text-primary mb-2">Tool not found</h2>
+        <h2 class="text-xl font-medium text-primary mb-2">Tool not found</h2>
         <p class="text-secondary text-sm mb-6">{fetchError}</p>
         <a href="/explore" class="text-sm text-emphasis hover:opacity-70 transition-opacity">Browse all tools</a>
       </div>
@@ -107,7 +107,7 @@ const pageDesc = tool ? tool.description : `View details for ${slug} on centaur.
                 )}
               </div>
 
-              <h1 class="text-3xl font-bold text-primary tracking-tight mb-2">{tool.name}</h1>
+              <h1 class="text-3xl font-medium text-primary tracking-tight mb-2">{tool.name}</h1>
               <p class="text-secondary text-lg">{tool.description}</p>
 
               <div class="flex items-center gap-4 mt-4">

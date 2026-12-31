@@ -13,7 +13,7 @@ const { slug } = Astro.params;
   <Nav />
 
   <main class="max-w-3xl mx-auto px-6 pt-8 pb-20">
-    <h1 class="text-3xl font-bold text-primary tracking-tight mb-8">Edit tool</h1>
+    <h1 class="text-3xl font-medium text-primary tracking-tight mb-8">Edit tool</h1>
     <EditForm slug={slug!} client:load />
   </main>
 

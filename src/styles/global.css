@@ -1,21 +1,23 @@
 @import "tailwindcss";
+@import "./family.css";
 
 @theme {
-  --color-canvas: #fafaf8;
-  --color-surface: #f2f1ed;
-  --color-rule: #e2e0dc;
-  --color-rule-strong: #cccac4;
-  --color-primary: #1a1a1a;
-  --color-body: #404040;
-  --color-secondary: #737373;
-  --color-quiet: #a3a3a3;
-  --color-emphasis: #1c3553;
+  --font-weight-medium: 550;
+  --color-canvas: #ffffff;
+  --color-surface: #f7f7f7;
+  --color-rule: #eaeaea;
+  --color-rule-strong: #d4d4d4;
+  --color-primary: #202020;
+  --color-body: #202020;
+  --color-secondary: #323232;
+  --color-quiet: #4a4a4a;
+  --color-emphasis: #000000;
   --color-on-emphasis: #ffffff;
-  --color-link: #1c3553;
+  --color-link: #000000;
   --color-error: #c53030;
   --color-success: #2f855a;
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 html { scroll-behavior: smooth; }
@@ -26,7 +28,8 @@ body {
   color: var(--color-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  line-height: 1.6;
+  font-weight: 450;
+  line-height: 1.5;
   font-size: 16px;
 }
 

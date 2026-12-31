@@ -142,12 +142,12 @@ export default function SearchTools() {
             {languages.length > 1 && (
               <>
                 <button onClick={() => setLangFilter(null)}
-                  className={!langFilter ? 'font-semibold text-primary' : 'text-secondary hover:text-primary transition-colors'}>
+                  className={!langFilter ? 'font-medium text-primary' : 'text-secondary hover:text-primary transition-colors'}>
                   All
                 </button>
                 {languages.map(lang => (
                   <button key={lang} onClick={() => setLangFilter(langFilter === lang ? null : lang)}
-                    className={'flex items-center gap-1.5 ' + (langFilter === lang ? 'font-semibold text-primary' : 'text-secondary hover:text-primary transition-colors')}>
+                    className={'flex items-center gap-1.5 ' + (langFilter === lang ? 'font-medium text-primary' : 'text-secondary hover:text-primary transition-colors')}>
                     <span className="w-2 h-2 rounded-full" style={{ backgroundColor: LANG_DOT[lang] || '#a3a3a3' }} />
                     {lang}
                   </button>
@@ -158,7 +158,7 @@ export default function SearchTools() {
           <div className="flex items-baseline gap-4 text-[13px]">
             {(['newest', 'votes', 'name'] as SortKey[]).map(k => (
               <button key={k} onClick={() => setSort(k)}
-                className={sort === k ? 'font-semibold text-primary' : 'text-secondary hover:text-primary transition-colors'}>
+                className={sort === k ? 'font-medium text-primary' : 'text-secondary hover:text-primary transition-colors'}>
                 {k === 'newest' ? 'New' : k === 'votes' ? 'Top' : 'A–Z'}
               </button>
             ))}
@@ -195,7 +195,7 @@ export default function SearchTools() {
 
               {/* Col 1: content */}
               <div className="min-w-0">
-                <h3 className="text-xl font-semibold text-primary leading-snug group-hover:text-emphasis transition-colors">
+                <h3 className="text-xl font-medium text-primary leading-snug group-hover:text-emphasis transition-colors">
                   {tool.name}
                 </h3>
                 <p className="text-body mt-1 line-clamp-1">{tool.description}</p>

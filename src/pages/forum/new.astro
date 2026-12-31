@@ -37,7 +37,7 @@ const pageTitle = preselectedCat ? `New post in ${preselectedCat.name}` : 'New T
       <span class="text-primary">New</span>
     </div>
 
-    <h1 class="text-3xl font-bold text-primary tracking-tight mb-8">{pageTitle}</h1>
+    <h1 class="text-3xl font-medium text-primary tracking-tight mb-8">{pageTitle}</h1>
 
     <form id="new-thread-form" class="space-y-6">
       {preselectedCat ? (
@@ -70,7 +70,7 @@ const pageTitle = preselectedCat ? `New post in ${preselectedCat.name}` : 'New T
       <div id="thread-error" class="text-error text-sm hidden"></div>
 
       <button type="submit" id="thread-submit"
-        class="px-5 py-2.5 bg-emphasis font-medium text-sm rounded-md hover:opacity-90 transition-opacity disabled:opacity-40" style="color: #ffffff;">
+        class="px-5 py-2.5 bg-emphasis font-medium text-sm rounded-full hover:opacity-90 transition-opacity disabled:opacity-40" style="color: #ffffff;">
         Post Topic
       </button>
     </form>

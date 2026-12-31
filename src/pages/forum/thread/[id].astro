@@ -83,7 +83,7 @@ const pageTitle = thread ? `${thread.title} — Forum — Centaur` : 'Thread —
             <div class="flex items-start justify-between mb-1">
               <a href={`/tools/${thread.tool.slug}`} class="group">
                 <div class="flex items-baseline gap-2">
-                  <h2 class="text-xl font-semibold text-primary group-hover:text-emphasis transition-colors">
+                  <h2 class="text-xl font-medium text-primary group-hover:text-emphasis transition-colors">
                     {thread.tool.name}
                   </h2>
                   {thread.tool.language && (
@@ -112,7 +112,7 @@ const pageTitle = thread ? `${thread.title} — Forum — Centaur` : 'Thread —
         )}
 
         {/* Thread header */}
-        <h1 class="text-3xl font-bold text-primary tracking-tight mb-3">{thread.title}</h1>
+        <h1 class="text-3xl font-medium text-primary tracking-tight mb-3">{thread.title}</h1>
         <div class="flex items-center gap-3 mb-8">
           <a
             href={`/profile/${thread.author.username}`}

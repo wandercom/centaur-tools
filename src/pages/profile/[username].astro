@@ -57,13 +57,13 @@ const displayName = profile?.display_name || profile?.username || username;
             <img src={profile.avatar_url} alt="" class="w-16 h-16 rounded-full shrink-0" />
           ) : (
             <div class="w-16 h-16 rounded-full bg-surface flex items-center justify-center shrink-0">
-              <span class="text-xl text-primary font-bold">
+              <span class="text-xl text-primary font-medium">
                 {(profile.display_name || profile.username)[0].toUpperCase()}
               </span>
             </div>
           )}
           <div>
-            <h1 class="text-3xl font-bold text-primary tracking-tight">
+            <h1 class="text-3xl font-medium text-primary tracking-tight">
               {profile.display_name || profile.username}
             </h1>
             <p class="text-secondary text-sm mt-1">@{profile.username}</p>

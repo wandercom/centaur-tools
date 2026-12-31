@@ -12,22 +12,21 @@ const links = [
 ];
 ---
 
-<nav class="max-w-5xl mx-auto px-6 pt-8 pb-6">
-  <div class="flex items-baseline justify-between">
-    <a href="/explore" class="text-xl font-bold text-primary tracking-tight hover:text-emphasis transition-colors">Centaur Registry</a>
-    <div class="flex items-baseline gap-6">
+<nav class="max-w-5xl mx-auto px-6 pt-4 pb-6">
+  <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+    <a href="/explore" class="text-xl font-medium text-primary tracking-tight hover:text-emphasis transition-colors">Centaur Registry</a>
+    <div class="flex flex-wrap items-baseline gap-x-5">
       {links.map(link => (
         <a
           href={link.href}
           class={active === link.key
-            ? 'text-sm font-medium text-emphasis'
-            : 'text-sm text-secondary hover:text-primary transition-colors'}
+            ? 'inline-flex items-center min-h-11 text-sm font-medium text-emphasis'
+            : 'inline-flex items-center min-h-11 text-sm text-secondary hover:text-primary transition-colors'}
         >
           {link.label}
         </a>
       ))}
-      <span class="text-rule-strong">|</span>
-      <a href="/dashboard" class="text-sm text-secondary hover:text-primary transition-colors">Account</a>
+      <a href="/dashboard" class="inline-flex items-center min-h-11 text-sm text-secondary hover:text-primary transition-colors">Account</a>
     </div>
   </div>
 </nav>

@@ -42,7 +42,7 @@ export default function ReplyForm({ threadId }: { threadId: string }) {
       <button
         type="submit"
         disabled={submitting || !body.trim()}
-        className="px-5 py-2.5 bg-emphasis text-on-emphasis font-medium text-sm rounded-md hover:opacity-90 transition-opacity disabled:opacity-40"
+        className="px-5 py-2.5 bg-emphasis text-on-emphasis font-medium text-sm rounded-full hover:opacity-90 transition-opacity disabled:opacity-40"
       >
         {submitting ? 'Posting...' : 'Reply'}
       </button>
