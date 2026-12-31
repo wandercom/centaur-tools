@@ -1,0 +1,46 @@
+---
+import Layout from '../layouts/CentaurLayout.astro';
+---
+<Layout title="Petraeus" description="Petraeus is a first try at letting an agent use a named secret without ever being handed its value.">
+  <section class="pagehead">
+    <p class="kicker">The Centaur in secrets</p>
+    <h1>Use the secret.<br/>Never see it.</h1>
+    <p class="lede">An agent needs a token to do its job, and anything it can read it can repeat. Petraeus lets the agent use a secret by name while a separate program holds the value.</p>
+    <p class="byline" data-status="prototype">Early prototype. Nobody outside the project has reviewed it. Not ready for real secrets.</p>
+    <div class="actions"><a class="primary" href="#works">See how it works</a><a href="/nessus/">See how consent works</a></div>
+  </section>
+  <section class="section case" id="works">
+    <div><h2>Four steps,<br/>one secret.</h2></div>
+    <div class="section-copy">
+      <dl class="roles">
+        <div><dt>The agent gives the name</dt><dd>It writes the name of the secret where the value would go.</dd></div>
+        <div><dt>A person has set the limits</dt><dd>A grant says where the secret may be sent, how many times and until when. It can also fix the kind of request.</dd></div>
+        <div><dt>A separate program sends it</dt><dd>It checks the grant, puts the value in and makes the request itself.</dd></div>
+        <div><dt>The reply is cleaned</dt><dd>If the value comes back in the answer, it is swapped for the name before the agent reads it.</dd></div>
+      </dl>
+      <p>It keeps a log for the person who owns the secret, which says what each refused request was.</p>
+    </div>
+  </section>
+  <section class="section case">
+    <div><h2>One place<br/>to say yes.</h2></div>
+    <div class="section-copy">
+      <p>If something else already decides what your agents may do, Petraeus can ask it about each use instead of keeping grants of its own. It speaks a public standard for that, called AuthZEN, so any service that speaks it will do.</p>
+    </div>
+  </section>
+  <section class="section case">
+    <div><h2>What isn't here yet.</h2></div>
+    <div class="section-copy">
+      <p>This is a small first slice, built to show that one secret can be used without an agent seeing it. It runs on Linux only.</p>
+      <p>It can't sign something for an agent, pass a smaller part of a grant to a helper, or prove which person made a grant. The source is private.</p>
+    </div>
+  </section>
+  <section class="section case">
+    <div><p class="kicker">Further reading</p><h2>Less to give away.</h2></div>
+    <div class="section-copy">
+      <ul class="reading unordered">
+        <li><a href="https://csrc.nist.gov/glossary/term/least_privilege">Least privilege</a><p>Give each part only the access that it needs.</p></li>
+        <li><a href="/elatus/">Elatus, the rules engine</a><p>Checks an agent's tool calls against rules you wrote.</p></li>
+      </ul>
+    </div>
+  </section>
+</Layout>

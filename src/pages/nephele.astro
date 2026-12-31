@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/CentaurLayout.astro';
+---
+<Layout title="Nephele" description="Nephele lends a cloud machine to one person for one piece of work, and ends it at a set time.">
+  <section class="pagehead">
+    <p class="kicker">The Centaur in machines</p>
+    <h1>A machine on loan,<br/>with an end.</h1>
+    <p class="lede">A cloud machine that is switched on costs money, whether or not anyone works on it. Nephele lends one to one person, for one piece of work, until a set time. Then it is ended.</p>
+    <p class="byline" data-status="prototype">Early prototype. The source is private.</p>
+    <div class="actions"><a class="primary" href="#rules">Read the rules</a><a href="/chiron/">See what runs on it</a></div>
+  </section>
+  <section class="section case" id="rules">
+    <div><h2>On is not<br/>working.</h2></div>
+    <div class="section-copy">
+      <p>A machine can say that it is running, and cost money, while nobody works on it. These rules are there so that nobody has to find out from the bill.</p>
+      <dl class="roles">
+        <div><dt>Every machine has an end</dt><dd>The cloud keeps the end time by itself. If Nephele stops, the machines still end on time.</dd></div>
+        <div><dt>Only recent work counts</dt><dd>A machine counts as working only when its own work is recent. When it has gone quiet, the list says that it is not known.</dd></div>
+        <div><dt>No answer changes nothing</dt><dd>A failed or empty answer is never read as idle, finished or zero.</dd></div>
+        <div><dt>No quiet replacements</dt><dd>It never starts a second machine for the same loan. A new kind of machine goes one at a time until one has done real work.</dd></div>
+        <div><dt>Limits look ahead</dt><dd>A limit counts what the running loans could still cost, and not only what they've cost so far.</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="section case">
+    <div><h2>Who used what.</h2></div>
+    <div class="section-copy">
+      <p>Each loan has a person and a piece of work against it. Nephele compares its own count with the bill from the cloud provider, and shows what it can't match under nobody's name.</p>
+      <p>Work on somebody's own computer can be put in the same list. A machine that Nephele didn't make is reported and left alone.</p>
+    </div>
+  </section>
+  <section class="section case">
+    <div><h2>What isn't here yet.</h2></div>
+    <div class="section-copy">
+      <p>Google's cloud is built in. Any other cloud needs a small program of your own to connect it.</p>
+      <p>Nephele doesn't plan work, give permission, hold secrets or judge the result. What a machine says about its own work is its own word, so the end time and the limits are what keep the cost down.</p>
+    </div>
+  </section>
+  <section class="section case">
+    <div><p class="kicker">Further reading</p><h2>Counting what is real.</h2></div>
+    <div class="section-copy">
+      <ul class="reading unordered">
+        <li><a href="/practice/">The Centaur practice</a><p>Keep the status and the evidence close, without watching them all day.</p></li>
+        <li><a href="/chiron/">Chiron, the software builder</a><p>The kind of work these machines are lent for.</p></li>
+      </ul>
+    </div>
+  </section>
+</Layout>

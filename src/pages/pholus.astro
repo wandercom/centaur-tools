@@ -2,24 +2,37 @@
 import Layout from '../layouts/CentaurLayout.astro';
 import {projectRepositories} from '../data/centaur';
 ---
-<Layout title="Pholus" description="Pholus explores evidence-backed specification discovery, architectural review, drift detection, independently verified repair, and regression prevention.">
+<Layout title="Pholus" description="Pholus checks whether code still matches what was agreed, reports where they have drifted apart, and can tidy one kind of leftover code.">
   <section class="pagehead">
     <p class="kicker">The Centaur in architecture</p>
     <h1>Make the promise survive the code.</h1>
-    <p class="lede">Pholus is being developed as an autonomous specification synthesis and verification system, often referred to in modern software engineering as AI-driven specification mining, autonomous QA/guardrail generation, or continuous invariant enforcement.</p>
-    <p class="byline" data-status="research">Research and development direction. Not a released production system.</p>
-    <div class="actions"><a class="primary" href="#loop">See the loop</a><a href="/chiron/">Explore Chiron</a></div>
+    <p class="lede">Pholus looks at merged code and asks whether it still keeps the promises written down for it. It reports what has drifted. It doesn't approve or merge anything.</p>
+    <p class="byline" data-status="prototype">Working prototype for checks and reports. The full loop below is still a goal.</p>
+    <div class="actions"><a class="primary" href="#today">See what works today</a><a href="#loop">See where it's going</a><a href="/chiron/">Explore Chiron</a></div>
   </section>
   <section class="section case">
     <div><h2>Code is evidence.<br/>It is not intent.</h2></div>
     <div class="section-copy">
       <p>Code, tests, documentation, design decisions and runtime observations each tell us a different part of the story. None is automatically right. A test can preserve an accident, a document can be out of date, and a working implementation can cross an ownership boundary.</p>
-      <p>Pholus is intended to reconcile those sources, propose explicit invariants with their provenance, and expose contradictions or missing coverage. The accountable owner settles the promise; an agent's inference remains a hypothesis until evidence and the appropriate decision support it.</p>
+      <p>So Pholus treats what it finds as a claim to check, with the evidence beside it. The owner settles what the promise is.</p>
+    </div>
+  </section>
+  <section class="section case" id="today">
+    <div><h2>What works today.</h2></div>
+    <div class="section-copy">
+      <dl class="roles">
+        <div><dt>Find drift</dt><dd>Compare two commits, or the documents with the code, and report what no longer agrees and what a change touches.</dd></div>
+        <div><dt>Remember what went wrong</dt><dd>Keep a record of past regressions and run the checks a company has written for itself.</dd></div>
+        <div><dt>Say where to look next</dt><dd>List the parts that are due for another pass, and point out long functions, repeated code and unused imports.</dd></div>
+        <div><dt>Tidy one small thing</dt><dd>Remove an unused Python import and commit that on a branch of its own. It does so only when a check that you chose passes, and takes the edit back when it fails.</dd></div>
+        <div><dt>Pass work on</dt><dd>Hand its findings to a work queue such as <a href="/synedrion/">Synedrion</a>, where a person decides.</dd></div>
+      </dl>
     </div>
   </section>
   <section class="section case" id="loop">
-    <div><p class="kicker">A continuous loop</p><h2>Discover. Check. Repair. Remember.</h2></div>
+    <div><p class="kicker">Where it's going</p><h2>Discover. Check. Repair. Remember.</h2></div>
     <div class="section-copy">
+      <p>This is the goal. Finding drift is the only step that works by itself today, and only in part.</p>
       <dl class="roles">
         <div><dt>Mine the specification</dt><dd>Extract candidate behaviors, constraints, contracts and ownership boundaries from authoritative decisions and observed artifacts. Preserve uncertainty and contradictory evidence.</dd></div>
         <div><dt>Review the architecture</dt><dd>Compare a proposed change with the agreed specification: dependency direction, service responsibilities, data ownership and the promises between components.</dd></div>
@@ -27,28 +40,28 @@ import {projectRepositories} from '../data/centaur';
         <div><dt>Verify the repair</dt><dd>Send a bounded brief to Chiron. Require independent tests of the actual promise, including failure before repair and demonstrated behavior after it where reproducible. Separate verified change from release authority.</dd></div>
         <div><dt>Prevent recurrence</dt><dd>Turn qualified findings into versioned checks and regression tests when appropriate. Record the evidence and decisions so the next review starts with what has already been learned.</dd></div>
       </dl>
-      <p>The design calls for feedback on uncertain findings and measured outcomes, not a universal slop score. A heuristic can suggest where to look; it does not establish a defect or authorize a change.</p>
+      <p>A hint can say where to look. It doesn't prove a defect or authorize a change.</p>
     </div>
   </section>
   <section class="section case">
     <div><h2>One responsibility.<br/>Several collaborators.</h2></div>
     <div class="section-copy">
-      <p>Pholus owns the proposed loop from specification discovery through regression prevention. It is not the implementation factory, the product roadmap or the authority to release a change.</p>
+      <p>Pholus would own the loop from finding the specification to preventing a repeat. It is not the implementation factory, the product roadmap or the authority to release a change.</p>
       <dl class="roles">
-        <div><dt><a href="/chiron/">Chiron</a></dt><dd>Receives explicit repair briefs and independently verifies the resulting implementation.</dd></div>
-        <div><dt><a href="https://kindex.tools/">Kindex</a> and <a href="https://kinbase.tools/">Kinbase</a></dt><dd>Preserve versioned architectural knowledge, evidence, decisions and their provenance.</dd></div>
-        <div><dt><a href="/synedrion/">Synedrion</a></dt><dd>Coordinates ownership and dependencies when a finding spans multiple domains.</dd></div>
-        <div><dt><a href="/agora/">Agora</a></dt><dd>Surfaces decisions, outstanding work and evidence of progress without mistaking activity for delivery.</dd></div>
-        <div><dt>Observability</dt><dd>Provides actual runtime evidence for comparison with intended behavior. A metric or healthy dashboard is not itself proof of correctness.</dd></div>
+        <div><dt><a href="/chiron/">Chiron</a></dt><dd>Would receive explicit repair briefs and check the result independently.</dd></div>
+        <div><dt><a href="/aphros/">Aphros</a> and <a href="/bythos/">Bythos</a></dt><dd>Would keep the decisions that a finding is compared with, and who made them.</dd></div>
+        <div><dt><a href="/synedrion/">Synedrion</a></dt><dd>Takes findings as proposed work and says who has it.</dd></div>
+        <div><dt><a href="/agora/">Agora</a></dt><dd>Shows a person the decisions that are left.</dd></div>
+        <div><dt>Observability</dt><dd>Pholus can read what a company measures. A healthy dashboard isn't proof that the code is right.</dd></div>
       </dl>
-      <p>Feature Builder 3000 remains a separate product-intake and prioritization system. Its requests may inform what needs building; Pholus concerns the integrity of the system we build and maintain.</p>
+      <p><a href="/teleboas/">Teleboas</a> is separate: it takes requests for something new. Pholus looks after what is already built.</p>
     </div>
   </section>
   <section class="section case">
-    <div><h2>Evidence before claims.</h2></div>
+    <div><h2>What isn't here yet.</h2></div>
     <div class="section-copy">
-      <p>The public <a href={projectRepositories.chiron.href}>Chiron repository</a> contains software-factory foundations for independent verification and architectural analysis. Pholus is the proposed home for a coherent architectural review and improvement loop building on such foundations. The dedicated <a href={projectRepositories.pholus.href}>{projectRepositories.pholus.label}</a> now provides a local, report-only prototype for explicitly supplied evidence. It does not execute or approve changes. The existing implementation and verification foundations remain in Chiron.</p>
-      <p>Automatic invariant synthesis, calibrated detection, cross-project knowledge integration and regression prevention are development goals. This is not a claim that the full system is shipped, that it can infer business intent autonomously, or that an automated finding has the authority to change production.</p>
+      <p>Pholus can't work out a specification by itself, understand what code is meant to do or review an architecture. It doesn't yet send repairs to Chiron, or turn a finding into a lasting check without a person.</p>
+      <p>See the <a href={projectRepositories.pholus.href}>{projectRepositories.pholus.label}</a>.</p>
     </div>
   </section>
   <section class="section case" id="research">

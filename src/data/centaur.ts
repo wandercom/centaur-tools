@@ -2,43 +2,46 @@ export const claims = {
   headline: "Spend judgment where it counts.",
   summary: "The Centaur is a way to work with AI. A person decides what is worth doing, what must hold, and what would count as success. Agents do the work. Independent evidence tells you whether it worked.",
 };
-export const pages = [
-  {href:'/practice/', title:'Human in the loop', label:'The practice'},
-  {href:'/chiron/', title:'Chiron', label:'Chiron'},
-  {href:'/hylonome/', title:'Hylonome', label:'Hylonome'},
-  {href:'/agora/', title:'Agora', label:'Agora'},
-  {href:'/synedrion/', title:'Synedrion', label:'Synedrion'},
-  {href:'/bianor/', title:'Bianor', label:'Bianor'},
-  {href:'/nessus/', title:'Nessus', label:'Nessus'},
-  {href:'/thesmos/', title:'Thesmos', label:'Thesmos'},
-  {href:'/pholus/', title:'Pholus', label:'Pholus'},
-  {href:'/writing/', title:'Writing', label:'Essays'}
-];
 /* The herd: every tool with its job title. The home page and the Markdown versions both read this list.
-   A tool with its own page here links to it; one with a site or public source elsewhere links there; the rest have no link. */
-export const herd: {name: string; title: string; kind: string; line: string; href?: string; more: string; markdownTitle?: string}[] = [
+   Every tool has a page here. A tool's own site or public source is linked from its page. */
+export const herd: {name: string; title: string; kind: string; line: string; href: string; more: string; markdownTitle?: string}[] = [
   {name:'Chiron', title:'The Software Builder', kind:'Software', href:'/chiron/', more:'How Chiron works', line:'Move engineering judgment out of the review queue and into intent, contracts, and independent acceptance.'},
   {name:'Hylonome', title:'The Design Keeper', kind:'Design', href:'/hylonome/', more:'How Hylonome works', line:'Record why a design works so the next change can preserve it without asking someone to redesign the whole product.'},
-  {name:'Agora', title:'The Attention Manager', kind:'Attention', href:'/agora/', more:'How Agora works', line:'Put human decisions first and make progress, velocity and changing project motion visible.'},
-  {name:'Synedrion', title:'The Work Planner', kind:'Coordination', href:'/synedrion/', more:'Explore the research', line:'Let local initiative and emergent discovery work together without losing accountable ownership.'},
-  {name:'Nessus', title:'The Permission Guard', kind:'Consent', href:'/nessus/', more:'Explore the prototype', line:'Make consequential requests legible, carry decisions forward and preserve the owner\'s authority.'},
-  {name:'Pholus', title:'The Drift Watcher', kind:'Architecture', href:'/pholus/', more:'Explore the research', line:'Recover the architectural promise, detect drift and turn independently verified repairs into lasting safeguards.'},
+  {name:'Agora', title:'The Attention Manager', kind:'Attention', href:'/agora/', more:'How Agora works', line:'Put human decisions first, and show how fast finished work is arriving.'},
+  {name:'Synedrion', title:'The Work Planner', kind:'Coordination', href:'/synedrion/', more:'See what works today', line:'Turn a request into a plan, wait for a person\'s yes, then give each task to one worker until it is proven done.'},
+  {name:'Nessus', title:'The Permission Guard', kind:'Consent', href:'/nessus/', more:'See what works today', line:'Answer an agent\'s request from its owner\'s own rules, and ask the owner when no rule settles it.'},
+  {name:'Pholus', title:'The Drift Watcher', kind:'Architecture', href:'/pholus/', more:'See what works today', line:'Report where merged code has drifted from what was agreed. Repairing it independently is still a goal.'},
   {name:'Thesmos', title:'The rulebook', markdownTitle:'the rulebook', kind:'Law', href:'/thesmos/', more:'Explore the prototype', line:'Write a rule down once, with its reason and what to do instead, and check agents\' edits against it.'},
-  {name:'Bianor', title:'The Message Carrier', kind:'Connection', href:'/bianor/', more:'Explore Bianor', line:'Make services and agents externally reachable through gated routing, with scoped channels for collaboration.'},
-  {name:'Aphros', title:'The Local Knowledge Keeper', kind:'Personal Memory', href:'https://kindex.tools/', more:'Visit project site', line:'Keep what you know and decide on your own machine, and let connected agents read it and add to it.'},
-  {name:'Bythos', title:'The Shared Knowledge Keeper', kind:'Company Memory', href:'https://kinbase.tools/', more:'Visit project site', line:'Give coding sessions the company\'s direction, architecture, standards and history. In development.'},
-  {name:'Elatus', title:'The Rules Engine', kind:'Authority', href:'https://signet.tools/', more:'Visit project site', line:'Set what your agent may do and approve the exceptions one at a time. A research prototype, now paused.'},
-  {name:'Petraeus', title:'The Credential Custodian', kind:'Secrets', more:'Early prototype', line:'A first try at letting an agent use a named secret without handing it the value. Not ready for real secrets.'},
-  {name:'Amphithemis', title:'The Contract Architect', kind:'Contracts', href:'https://exemplar.tools/pact/', more:'Visit project site', line:'Agree what each part must do, and write its tests, before any agent writes the code.'},
-  {name:'Teleboas', title:'The Feature Desk', kind:'Requests', more:'Early prototype', line:'Take an order for a software change in plain words, show the plan, and wait for a person\'s yes.'},
-  {name:'Nephele', title:'The machine lender', markdownTitle:'the machine lender', kind:'Machines', more:'Early prototype', line:'Lend a cloud machine to one person, for one piece of work, until a set time. Then end it.'},
-  {name:'Cyllarus', title:'The Ticket Keeper', kind:'Tickets', more:'Early prototype', line:'Move a ticket only when there is proof, ask a person about the rest, and write down why.'},
-  {name:'Ocyrrhoe', title:'The Model Trainer', kind:'Learning', href:'https://github.com/wandercom/apprentice', more:'See the source', line:'Train a small model on a large one\'s answers, and hand it more work as it proves itself.'},
-  {name:'Asbolus', title:'The Engineering Analyst', kind:'Performance', href:'https://github.com/wandercom/ascend', more:'See the source', line:'Prepare for one-to-ones, keep track of goals and write team reports from the terminal.'},
+  {name:'Bianor', title:'The Message Carrier', kind:'Connection', href:'/bianor/', more:'Explore Bianor', line:'Hold messages for a service or agent behind a network boundary until it collects them.'},
+  {name:'Aphros', title:'The Local Knowledge Keeper', kind:'Personal Memory', href:'/aphros/', more:'How Aphros works', line:'Keep what you know and decide on your own machine, and let connected agents read it and add to it.'},
+  {name:'Bythos', title:'The Shared Knowledge Keeper', kind:'Company Memory', href:'/bythos/', more:'See where it stands', line:'Give coding sessions the company\'s direction, architecture, standards and history. In development.'},
+  {name:'Elatus', title:'The Rules Engine', kind:'Authority', href:'/elatus/', more:'How Elatus works', line:'Check each thing an agent tries against rules you wrote. A wider plan, one authority across services, is paused.'},
+  {name:'Petraeus', title:'The Credential Custodian', kind:'Secrets', href:'/petraeus/', more:'See the first slice', line:'A first try at letting an agent use a named secret without handing it the value. Not ready for real secrets.'},
+  {name:'Amphithemis', title:'The Contract Architect', kind:'Contracts', href:'/amphithemis/', more:'How Amphithemis works', line:'Agree what each part must do, and write its tests, before any agent writes the code.'},
+  {name:'Teleboas', title:'The Feature Desk', kind:'Requests', href:'/teleboas/', more:'See the prototype', line:'Take an order for a software change in plain words, show the plan, and wait for a person\'s yes.'},
+  {name:'Nephele', title:'The machine lender', markdownTitle:'the machine lender', kind:'Machines', href:'/nephele/', more:'How Nephele works', line:'Lend a cloud machine to one person, for one piece of work, until a set time. Then end it.'},
+  {name:'Cyllarus', title:'The Ticket Keeper', kind:'Tickets', href:'/cyllarus/', more:'How Cyllarus works', line:'Move a ticket only when there is proof, ask a person about the rest, and write down why.'},
+  {name:'Ocyrrhoe', title:'The Model Trainer', kind:'Learning', href:'/ocyrrhoe/', more:'How Ocyrrhoe works', line:'Train a small model on a large one\'s answers, and test it before it takes over any of the work.'},
+  {name:'Asbolus', title:'The Engineering Analyst', kind:'Performance', href:'/asbolus/', more:'How Asbolus works', line:'Prepare for one-to-ones, keep track of goals and write team reports from the terminal.'},
 ];
+const practice = {href:'/practice/', title:'Human in the loop', label:'The practice'};
+const essays = {href:'/writing/', title:'Writing', label:'Essays'};
+/* The top menu. The tools are listed at the foot of every page, because all their names don't fit in the menu. */
+export const menu = [practice, {href:'/#herd', title:'The herd', label:'The herd'}, essays];
+export const startPages = [practice, essays];
+/* Every page, in reading order: the sitemap and the Markdown versions read this list. */
+export const pages = [practice, ...herd.map(t => ({href:t.href, title:t.name, label:t.name})), essays];
 export const projectRepositories = {
   chiron: {href:'https://github.com/wandercom/chiron', label:'Chiron repository (public)'},
   hylonome: {href:'https://github.com/wandercom/hylonome', label:'Hylonome repository (public)'},
+  bianor: {href:'https://github.com/wandercom/bianor', label:'Bianor repository (public)'},
+  aphros: {href:'https://github.com/wandercom/kindex', label:'Aphros repository, named Kindex (public)'},
+  bythos: {href:'https://github.com/wandercom/kinbase', label:'Bythos repository, named Kinbase (public)'},
+  elatus: {href:'https://github.com/wandercom/signet-eval', label:'Elatus repository, named signet-eval (public)'},
+  elatusPrototype: {href:'https://github.com/wandercom/signet', label:'Signet prototype repository (public; paused)'},
+  amphithemis: {href:'https://github.com/wandercom/pact', label:'Amphithemis repository, named Pact (public)'},
+  ocyrrhoe: {href:'https://github.com/wandercom/apprentice', label:'Ocyrrhoe repository, named Apprentice (public)'},
+  asbolus: {href:'https://github.com/wandercom/ascend', label:'Asbolus repository, named Ascend (public)'},
   agora: {href:'https://github.com/wandercom/agora', label:'Agora repository (private; access required)'},
   synedrion: {href:'https://github.com/wandercom/synedrion', label:'Synedrion repository (private; access required)'},
   pholus: {href:'https://github.com/wandercom/pholus', label:'Pholus repository (private; access required)'},

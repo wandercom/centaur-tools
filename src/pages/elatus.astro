@@ -1,0 +1,53 @@
+---
+import Layout from '../layouts/CentaurLayout.astro';
+import {projectRepositories} from '../data/centaur';
+---
+<Layout title="Elatus" description="Elatus checks each thing an AI agent tries to do against rules you wrote, without asking a model.">
+  <section class="pagehead">
+    <p class="kicker">The Centaur in authority</p>
+    <h1>Write the rule.<br/>Keep the last word.</h1>
+    <p class="lede">Elatus checks each thing an agent tries to do against rules you wrote, before it happens. The answer comes from the rules and never from a model.</p>
+    <p class="byline" data-status="public-source">The rule checker can be installed today, as signet-eval. The wider prototype, Signet, is paused.</p>
+    <div class="actions"><a class="primary" href="#today">See what works today</a><a href={projectRepositories.elatus.href}>View the source</a></div>
+  </section>
+  <section class="section case" id="today">
+    <div><h2>What works today.</h2></div>
+    <div class="section-copy">
+      <dl class="roles">
+        <div><dt>Rules in a file</dt><dd>A rule says which tool calls it covers and whether to allow them, refuse them or ask you.</dd></div>
+        <div><dt>Checked before the step</dt><dd>It has hooks for Claude Code, Codex, Antigravity, Cursor and Muse. The agent tries something, and the rules answer first.</dd></div>
+        <div><dt>Rules that guard the rules</dt><dd>The rules that protect the checker itself are locked, so an agent can't change them by asking.</dd></div>
+        <div><dt>Changed in conversation</dt><dd>You can ask an agent to add or change one of the other rules, instead of editing the file yourself.</dd></div>
+      </dl>
+      <p>It sees only the tool calls that are sent to it. It isn't a sandbox, and it doesn't replace one.</p>
+    </div>
+  </section>
+  <section class="section case">
+    <div><h2>What is paused.</h2></div>
+    <div class="section-copy">
+      <p>Signet was the larger idea: one place that holds what your agent may do, know and spend, across every service you use. You would approve an exception once, for one exact thing.</p>
+      <p>Parts of that were built and are public to read, but they were never joined into a product. Work on it was paused in October 2026. It can't buy anything, and it isn't a service to sign up for.</p>
+    </div>
+  </section>
+  <section class="section case">
+    <div><h2>Three tools,<br/>three questions.</h2></div>
+    <div class="section-copy">
+      <dl class="roles">
+        <div><dt>Elatus</dt><dd>May this tool call run, under the rules on this machine?</dd></div>
+        <div><dt><a href="/nessus/">Nessus</a></dt><dd>Has the owner allowed this, and if nobody knows, who asks them?</dd></div>
+        <div><dt><a href="/thesmos/">Thesmos</a></dt><dd>Does this edit keep the company's laws?</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="section case">
+    <div><p class="kicker">Further reading</p><h2>Rules and authority.</h2></div>
+    <div class="section-copy">
+      <ul class="reading unordered">
+        <li><a href={projectRepositories.elatus.href}>{projectRepositories.elatus.label}</a><p>The checker, with setup for each agent.</p></li>
+        <li><a href="https://signet.tools/">Signet</a><p>The site for the wider idea, now paused.</p></li>
+        <li><a href={projectRepositories.elatusPrototype.href}>{projectRepositories.elatusPrototype.label}</a><p>The parts that were built, and what each one does.</p></li>
+        <li><a href="https://www.linkedin.com/pulse/codified-boundaries-ai-jeremy-mcentire-spbec">Codified Boundaries for AI</a><p>Why ownership boundaries matter when code is cheap to produce.</p></li>
+      </ul>
+    </div>
+  </section>
+</Layout>

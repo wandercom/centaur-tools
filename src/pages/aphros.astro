@@ -1,0 +1,50 @@
+---
+import Layout from '../layouts/CentaurLayout.astro';
+import {projectRepositories} from '../data/centaur';
+---
+<Layout title="Aphros" description="Aphros keeps what you know and decide on your own machine, where every agent you connect can read it and add to it.">
+  <section class="pagehead">
+    <p class="kicker">The Centaur in personal memory</p>
+    <h1>Decide it once.<br/>Every agent can read it.</h1>
+    <p class="lede">Each AI agent remembers for itself, and none can read another's notes. Aphros is one store on your own machine that they all share, so a decision you made with one is there for the next.</p>
+    <p class="byline" data-status="released">Released, under its first name, Kindex. The source is public.</p>
+    <div class="actions"><a class="primary" href="https://kindex.tools/">Install it from kindex.tools</a><a href="#works">See how it works</a></div>
+  </section>
+  <section class="section case" id="works">
+    <div><h2>More than<br/>a transcript.</h2></div>
+    <div class="section-copy">
+      <p>Aphros doesn't only save what was said. It keeps separate entries for a decision, a rule, a person or a project, and the links between them.</p>
+      <dl class="roles">
+        <div><dt>Where it came from</dt><dd>An entry keeps its source, so you can tell what you decided from what an agent picked up.</dd></div>
+        <div><dt>What matters now</dt><dd>What goes unused fades. An agent gets the entries that fit its task, within the space it has.</dd></div>
+        <div><dt>Work in progress</dt><dd>An agent can leave off in one session and another can pick up there. Several can work at once and see who has what.</dd></div>
+        <div><dt>Notes that travel with the code</dt><dd>A repository can hold its own entries in Git, so everyone who has the code has them too.</dd></div>
+        <div><dt>Tidying</dt><dd>A background pass merges strong duplicates and leaves weaker matches for you to look at.</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="section case">
+    <div><h2>The agents<br/>it works with.</h2></div>
+    <div class="section-copy">
+      <p>It connects to Claude Code, Codex, Gemini CLI, Antigravity, Muse, OpenCode, Cursor and Grok Build, and to other agents that speak the Model Context Protocol (MCP). It also has a command line of its own.</p>
+    </div>
+  </section>
+  <section class="section case">
+    <div><h2>What to know first.</h2></div>
+    <div class="section-copy">
+      <p>The store is on your machine. If you turn on the optional extraction by a model, the text it reads goes to that model's provider.</p>
+      <p>An entry is a note, not a proof. It can be out of date, so an agent should check what matters at its source.</p>
+      <p>Aphros is for one person and their code. <a href="/bythos/">Bythos</a> is the company version, and it is still being tested.</p>
+    </div>
+  </section>
+  <section class="section case">
+    <div><p class="kicker">Further reading</p><h2>Memory you own.</h2></div>
+    <div class="section-copy">
+      <ul class="reading unordered">
+        <li><a href="https://kindex.tools/">Kindex</a><p>The project site, with setup for people and for agents.</p></li>
+        <li><a href={projectRepositories.aphros.href}>{projectRepositories.aphros.label}</a><p>The code, its license and the full guide.</p></li>
+        <li><a href="/practice/">The Centaur practice</a><p>Why a decision should be written down once.</p></li>
+      </ul>
+    </div>
+  </section>
+</Layout>
