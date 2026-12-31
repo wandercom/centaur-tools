@@ -50,12 +50,12 @@ export default function ReplyActions({
           value={editBody}
           onChange={(e) => setEditBody(e.target.value)}
           rows={3}
-          className="w-full px-4 py-2.5 bg-surface border border-rule rounded text-primary text-base focus:outline-none focus:border-emphasis transition-colors resize-none"
+          className="w-full px-4 py-2.5 bg-surface border border-rule rounded text-primary text-base focus:border-emphasis transition-colors resize-none"
         />
         <div className="flex gap-2">
           <button
             onClick={handleSave}
-            className="px-3 py-1.5 bg-emphasis text-on-emphasis text-sm rounded-md hover:opacity-90 transition-opacity"
+            className="px-3 py-1.5 bg-emphasis text-on-emphasis text-sm rounded-full hover:opacity-90 transition-opacity"
           >
             Save
           </button>

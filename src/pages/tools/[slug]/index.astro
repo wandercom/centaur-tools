@@ -64,7 +64,7 @@ const pageDesc = tool ? tool.description : `View details for ${slug} on centaur.
 <BaseLayout title={pageTitle} description={pageDesc}>
   <Nav active="explore" />
 
-  <main class="pt-8 pb-20 min-h-screen">
+  <main id="main" tabindex="-1" class="pt-8 pb-20 min-h-screen">
     <div class="max-w-5xl mx-auto px-6 mb-8">
       <div class="flex items-center gap-2 mb-6">
         <a href="/explore" class="text-[13px] text-secondary hover:text-primary transition-colors">Explore</a>
@@ -75,7 +75,7 @@ const pageDesc = tool ? tool.description : `View details for ${slug} on centaur.
 
     {fetchError && (
       <div class="max-w-5xl mx-auto px-6 py-20 text-center">
-        <h2 class="text-xl font-semibold text-primary mb-2">Tool not found</h2>
+        <h2 class="text-xl font-medium text-primary mb-2">Tool not found</h2>
         <p class="text-secondary text-sm mb-6">{fetchError}</p>
         <a href="/explore" class="text-sm text-emphasis hover:opacity-70 transition-opacity">Browse all tools</a>
       </div>
@@ -90,12 +90,12 @@ const pageDesc = tool ? tool.description : `View details for ${slug} on centaur.
             <div>
               <div class="flex items-center gap-3 mb-4">
                 {tool.prior_art && (
-                  <span class="text-[10px] px-2 py-0.5 rounded border border-rule text-secondary">
+                  <span class="text-xs px-2 py-0.5 rounded border border-rule text-secondary">
                     Prior Art
                   </span>
                 )}
                 {forkParents.length > 0 && (
-                  <span class="text-[10px] text-quiet">
+                  <span class="text-xs text-quiet">
                     related to{' '}
                     <a
                       href={`/tools/${forkParents[0].slug}`}
@@ -107,7 +107,7 @@ const pageDesc = tool ? tool.description : `View details for ${slug} on centaur.
                 )}
               </div>
 
-              <h1 class="text-3xl font-bold text-primary tracking-tight mb-2">{tool.name}</h1>
+              <h1 class="text-3xl font-medium text-primary tracking-tight mb-2">{tool.name}</h1>
               <p class="text-secondary text-lg">{tool.description}</p>
 
               <div class="flex items-center gap-4 mt-4">
@@ -168,7 +168,7 @@ const pageDesc = tool ? tool.description : `View details for ${slug} on centaur.
               {(tool.tags || []).map((tag: string) => (
                 <a
                   href={`/explore?tag=${encodeURIComponent(tag)}`}
-                  class="text-[10px] px-2.5 py-1 rounded bg-surface border border-rule text-secondary hover:text-primary hover:border-rule-strong transition-colors"
+                  class="text-xs px-2.5 py-1 rounded bg-surface border border-rule text-secondary hover:text-primary hover:border-rule-strong transition-colors"
                 >
                   {tag}
                 </a>
@@ -281,7 +281,7 @@ const pageDesc = tool ? tool.description : `View details for ${slug} on centaur.
                   >
                     <div class="flex items-center justify-between mb-1">
                       <span class="text-sm text-primary">{n.name}</span>
-                      <span class="text-[10px] text-secondary">
+                      <span class="text-xs text-secondary">
                         {Math.round(n.similarity * 100)}%
                       </span>
                     </div>

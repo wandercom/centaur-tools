@@ -96,27 +96,27 @@ function StarButton({ slug, count, initialVoted = false, size = 16 }: { slug: st
 function ToolRow({ tool, showEdit }: { tool: Tool; showEdit: boolean }) {
   return (
     <a key={tool.slug} href={`/tools/${tool.slug}`}
-      className="group grid grid-cols-[1fr_140px_100px] gap-6 py-5 border-b border-rule hover:bg-surface transition-colors -mx-4 px-4 rounded no-underline [&_*]:no-underline">
+      className="group grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,1fr)_140px_100px] gap-x-6 gap-y-2 py-5 border-b border-rule hover:bg-surface transition-colors -mx-4 px-4 rounded no-underline [&_*]:no-underline">
 
       {/* Col 1: content */}
-      <div className="min-w-0">
-        <h3 className="text-xl font-semibold text-primary leading-snug group-hover:text-emphasis transition-colors">
+      <div className="min-w-0 col-span-2 sm:col-span-1">
+        <h3 className="text-xl font-medium text-primary leading-snug group-hover:text-emphasis transition-colors">
           {tool.name}
         </h3>
         <p className="text-body mt-1 line-clamp-1">{tool.description}</p>
-        <div className="flex items-center gap-2 mt-2">
+        <div className="flex flex-wrap items-center gap-2 mt-2">
           {(tool.tags || []).slice(0, 4).map(tag => (
             <span key={tag}
-              className="font-mono text-[11px] font-medium text-secondary px-1.5 py-0.5 border border-rule rounded">{tag}</span>
+              className="font-mono text-xs font-medium text-secondary px-1.5 py-0.5 border border-rule rounded">{tag}</span>
           ))}
-          {(tool.tags || []).length > 4 && <span className="text-[11px] text-quiet">+{tool.tags.length - 4}</span>}
+          {(tool.tags || []).length > 4 && <span className="text-xs text-quiet">+{tool.tags.length - 4}</span>}
         </div>
       </div>
 
       {/* Col 2: language + author */}
-      <div className="text-right self-center">
+      <div className="sm:text-right self-center">
         {tool.language && (
-          <div className="flex items-center justify-end gap-1.5 mb-0.5">
+          <div className="flex items-center sm:justify-end gap-1.5 mb-0.5">
             <span className="w-2 h-2 rounded-full" style={{ backgroundColor: LANG_DOT[tool.language] || '#a3a3a3' }} />
             <span className="text-[13px] text-secondary">{tool.language}</span>
           </div>
@@ -219,7 +219,7 @@ export default function Dashboard() {
   if (!user) {
     return (
       <div className="max-w-5xl mx-auto px-6 py-20 text-center">
-        <h2 className="text-xl font-semibold text-primary mb-2">Sign in required</h2>
+        <h2 className="text-xl font-medium text-primary mb-2">Sign in required</h2>
         <p className="text-secondary text-sm mb-6">You need to be signed in to view your dashboard.</p>
         <a
           href="/api/auth/login"
@@ -245,7 +245,7 @@ export default function Dashboard() {
       {/* User header */}
       <div className="flex items-center justify-between mb-10">
         <div>
-          <h1 className="text-3xl font-bold text-primary tracking-tight">{user.display_name}</h1>
+          <h1 className="text-3xl font-medium text-primary tracking-tight">{user.display_name}</h1>
           <p className="text-secondary text-sm mt-1">@{user.username}</p>
         </div>
         <a
@@ -291,7 +291,7 @@ export default function Dashboard() {
         >
           Notifications
           {unreadCount > 0 && (
-            <span className="ml-2 inline-flex items-center justify-center w-5 h-5 text-[10px] font-bold bg-primary text-canvas rounded-full">
+            <span className="ml-2 inline-flex items-center justify-center w-5 h-5 text-xs font-medium bg-primary text-canvas rounded-full">
               {unreadCount}
             </span>
           )}
@@ -410,7 +410,7 @@ export default function Dashboard() {
 
       {/* Account management */}
       <div className="mt-16 pt-8 border-t border-rule">
-        <h2 className="text-base font-semibold text-primary mb-4">Account</h2>
+        <h2 className="text-base font-medium text-primary mb-4">Account</h2>
         <div className="flex items-center gap-6">
           <a href="/api/users/me/data" className="text-sm text-secondary hover:text-primary transition-colors">
             Download my data

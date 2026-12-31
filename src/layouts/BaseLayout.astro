@@ -1,4 +1,5 @@
 ---
+import FamilyBar from '../components/FamilyBar.astro';
 interface Props {
   title?: string;
   description?: string;
@@ -17,7 +18,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/centaur-mark.svg" />
     <link rel="canonical" href={canonicalURL} />
 
     <title>{title}</title>
@@ -33,7 +34,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
 
-    <meta name="theme-color" content="#fafaf8" />
+    <meta name="theme-color" content="#ffffff" />
 
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
@@ -76,6 +77,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     </script>
   </head>
   <body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed! focus:top-2 focus:left-2 focus:z-50 focus:bg-canvas focus:px-4! focus:py-3! focus:text-primary">Skip to main content</a>
+    <FamilyBar current="Centaur" class="max-w-5xl mx-auto px-6 pt-2" />
     <slot />
   </body>
 </html>
