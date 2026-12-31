@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/CentaurLayout.astro';
+---
+<Layout title="Cyllarus" description="Cyllarus moves a ticket only when there is proof that the work is done, and asks a person about the rest.">
+  <section class="pagehead">
+    <p class="kicker">The Centaur in tickets</p>
+    <h1>Move the ticket<br/>when there is proof.</h1>
+    <p class="lede">A ticket board goes out of date because updating it is nobody's favorite job. Cyllarus moves a ticket when the code shows that the work is done, asks a person once about the rest, and writes down why.</p>
+    <p class="byline" data-status="prototype">Early prototype. It reads tickets from Linear and code changes from GitHub. The source is private.</p>
+    <div class="actions"><a class="primary" href="#rules">See what it looks for</a><a href="/agora/">See where it asks</a></div>
+  </section>
+  <section class="section case" id="rules">
+    <div><h2>What it looks for.</h2></div>
+    <div class="section-copy">
+      <dl class="roles">
+        <div><dt>Finished</dt><dd>Every change that closes the ticket is merged and released. It can move this one by itself.</dd></div>
+        <div><dt>Marked as a duplicate</dt><dd>Someone marked it, but it is still open. It can move this one too.</dd></div>
+        <div><dt>Given up</dt><dd>The ticket says it is in review, but every change was closed without merging. It asks.</dd></div>
+        <div><dt>All its parts are finished</dt><dd>The smaller tickets under it are closed. It asks.</dd></div>
+        <div><dt>The same title twice</dt><dd>An older open ticket has the same name. It asks before joining the two.</dd></div>
+      </dl>
+      <p>You choose for each rule whether it is off, only watches, asks or makes the change. The last three can only ever ask.</p>
+    </div>
+  </section>
+  <section class="section case">
+    <div><h2>A person's word<br/>stands.</h2></div>
+    <div class="section-copy">
+      <p>When someone moves a ticket back, Cyllarus doesn't move it again. When a note on the ticket says that something is still open, it asks first.</p>
+      <p>It asks <a href="/nessus/">Nessus</a> before every change and puts its questions on an <a href="/agora/">Agora</a> board. It keeps a list of what it changed and why, and can put a ticket back.</p>
+    </div>
+  </section>
+  <section class="section case">
+    <div><h2>What it doesn't do.</h2></div>
+    <div class="section-copy">
+      <p>It never deletes a ticket, assigns people, sets priorities or changes what someone wrote. It doesn't judge whether the finished work is good.</p>
+      <p>It works with Linear and GitHub only. What it can't read counts as not known, and never as done.</p>
+    </div>
+  </section>
+  <section class="section case">
+    <div><p class="kicker">Further reading</p><h2>Proof before status.</h2></div>
+    <div class="section-copy">
+      <ul class="reading unordered">
+        <li><a href="/practice/">The Centaur practice</a><p>Keep the routine work and its evidence on the board.</p></li>
+        <li><a href="https://labs.wander.com/blogs/the-most-expensive-place-to-put-an-engineer">The Most Expensive Place to Put an Engineer</a><p>Spend judgment where it changes the outcome.</p></li>
+      </ul>
+    </div>
+  </section>
+</Layout>

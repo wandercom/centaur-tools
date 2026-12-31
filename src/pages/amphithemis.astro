@@ -1,0 +1,50 @@
+---
+import Layout from '../layouts/CentaurLayout.astro';
+import {projectRepositories} from '../data/centaur';
+---
+<Layout title="Amphithemis" description="Amphithemis splits a task into parts and writes a contract and tests for each one before any agent writes the code.">
+  <section class="pagehead">
+    <p class="kicker">The Centaur in contracts</p>
+    <h1>Agree the promise<br/>before the code.</h1>
+    <p class="lede">Several agents can each build a part that works and still end up with a whole that does not. Amphithemis settles what each part must do, and how that will be tested, before anyone builds it.</p>
+    <p class="byline" data-status="public-source">Source is public, under its first name, Pact.</p>
+    <div class="actions"><a class="primary" href="#works">See how it works</a><a href="https://exemplar.tools/pact/">Visit the Pact site</a></div>
+  </section>
+  <section class="section case" id="works">
+    <div><h2>Contracts first,<br/>then stop.</h2></div>
+    <div class="section-copy">
+      <dl class="roles">
+        <div><dt>Split the work</dt><dd>Describe the task and your standards. It asks about what is unclear and divides the work into parts.</dd></div>
+        <div><dt>Write the contract</dt><dd>Each part gets an exact statement of what goes in, what comes out and what can go wrong.</dd></div>
+        <div><dt>Write the tests</dt><dd>The tests come from the contract, before there is any code for them to agree with.</dd></div>
+        <div><dt>Hand it over</dt><dd>It stops there by default, and your own agent builds each part against its tests. It can also do the building if you ask.</dd></div>
+      </dl>
+      <p>It writes contracts and tests for Python, TypeScript and JavaScript.</p>
+    </div>
+  </section>
+  <section class="section case">
+    <div><h2>When something breaks.</h2></div>
+    <div class="section-copy">
+      <p>Add a test that shows the failure to the contract, then have the part built again. The next version has to pass that test as well.</p>
+      <p>The code is cheap to replace. The contract keeps what you learned.</p>
+    </div>
+  </section>
+  <section class="section case">
+    <div><h2>When not to use it.</h2></div>
+    <div class="section-copy">
+      <p>Don't use it for a bug fix, a small feature or anything that one agent can finish in one sitting. Writing the contracts would cost more than it saves.</p>
+      <p>It suits work with several parts that have to fit together. Passing tests show that a part keeps its contract, and not that the contract was the right one.</p>
+    </div>
+  </section>
+  <section class="section case">
+    <div><p class="kicker">Further reading</p><h2>Contracts before code.</h2></div>
+    <div class="section-copy">
+      <ul class="reading unordered">
+        <li><a href="https://exemplar.tools/pact/">Pact</a><p>The project site.</p></li>
+        <li><a href={projectRepositories.amphithemis.href}>{projectRepositories.amphithemis.label}</a><p>The code, the commands and an example.</p></li>
+        <li><a href="https://labs.wander.com/blogs/contracts-before-code">Contracts Before Code</a><p>Teams move faster when the promises between their services are settled first.</p></li>
+        <li><a href="/chiron/">Chiron, the software builder</a><p>Keeps the one who builds apart from the one who tests.</p></li>
+      </ul>
+    </div>
+  </section>
+</Layout>

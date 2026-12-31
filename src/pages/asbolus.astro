@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/CentaurLayout.astro';
+import {projectRepositories} from '../data/centaur';
+---
+<Layout title="Asbolus" description="Asbolus helps an engineering manager prepare for one-to-ones, keep track of goals and write team reports from the terminal.">
+  <section class="pagehead">
+    <p class="kicker">The Centaur in performance</p>
+    <h1>Come to the one-to-one<br/>prepared.</h1>
+    <p class="lede">A manager's notes, goals and the team's work sit in five different places. Asbolus brings them together in the terminal, so the hour with a person can go to the person.</p>
+    <p class="byline" data-status="public-source">Source is public, under its first name, Ascend.</p>
+    <div class="actions"><a class="primary" href="#works">See what it does</a><a href={projectRepositories.asbolus.href}>View the source</a></div>
+  </section>
+  <section class="section case" id="works">
+    <div><h2>What it does today.</h2></div>
+    <div class="section-copy">
+      <dl class="roles">
+        <div><dt>Keeps the team in one place</dt><dd>People, teams, goals and career plans, kept in a database on your machine.</dd></div>
+        <div><dt>Reads what happened</dt><dd>It collects activity from GitHub, Linear and Slack once you connect them. If a source was only partly read, it says so.</dd></div>
+        <div><dt>Takes in meeting notes</dt><dd>Give it a transcript and it can write a summary and list what was promised.</dd></div>
+        <div><dt>Prepares the conversation</dt><dd>It drafts a plan for the next one-to-one from all of that.</dd></div>
+        <div><dt>Writes the report</dt><dd>For a person, a team or the whole group, and on a schedule if you use a Mac.</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="section case">
+    <div><h2>A signal is not<br/>a verdict.</h2></div>
+    <div class="section-copy">
+      <p>Commits, tickets and messages show activity. They don't show how good the work was, or what kind of month someone had. Asbolus can flag a possible problem from those numbers. Treat a flag as a reason to talk to the person, never as a finding about them.</p>
+    </div>
+  </section>
+  <section class="section case">
+    <div><h2>What to know first.</h2></div>
+    <div class="section-copy">
+      <p>The summaries, coaching notes and free-form reports use a model, so they need a key from Anthropic, and what they read is sent there. The rest works without one.</p>
+      <p>It is made for one manager at a terminal. It has no web page for a team to share.</p>
+    </div>
+  </section>
+  <section class="section case">
+    <div><p class="kicker">Further reading</p><h2>Measuring with care.</h2></div>
+    <div class="section-copy">
+      <ul class="reading unordered">
+        <li><a href={projectRepositories.asbolus.href}>{projectRepositories.asbolus.label}</a><p>The code and the full list of commands.</p></li>
+        <li><a href="https://www.microsoft.com/en-us/research/publication/the-space-of-developer-productivity-theres-more-to-it-than-you-think/">The SPACE of Developer Productivity</a><p>Why productivity is more than activity or a single number.</p></li>
+        <li><a href="https://www.linkedin.com/pulse/productivity-jeremy-mcentire-sna1c">Productivity</a><p>Judge what ships, and not whether someone looks busy.</p></li>
+      </ul>
+    </div>
+  </section>
+</Layout>

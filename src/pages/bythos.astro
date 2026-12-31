@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/CentaurLayout.astro';
+import {projectRepositories} from '../data/centaur';
+---
+<Layout title="Bythos" description="Bythos is a test of whether a company's direction, architecture and standards can reach every coding session.">
+  <section class="pagehead">
+    <p class="kicker">The Centaur in company memory</p>
+    <h1>What the company knows,<br/>where the work happens.</h1>
+    <p class="lede">An agent new to a codebase doesn't know what an engineer of ten years knows. Bythos collects a company's direction, architecture, standards and history, and gives a coding session the part it needs.</p>
+    <p class="byline" data-status="prototype">A working test, under its first name, Kinbase. We don't know yet whether it helps.</p>
+    <div class="actions"><a class="primary" href="#stands">See where it stands</a><a href="https://kinbase.tools/">Visit kinbase.tools</a></div>
+  </section>
+  <section class="section case" id="works">
+    <div><h2>Three kinds of memory,<br/>kept apart.</h2></div>
+    <div class="section-copy">
+      <dl class="roles">
+        <div><dt>Personal</dt><dd>Your own conversations and notes. They aren't copied into the other two.</dd></div>
+        <div><dt>Company</dt><dd>Direction, architecture, standards, ownership and history. Named people have the say over each part.</dd></div>
+        <div><dt>Codebase</dt><dd>What belongs to one repository, kept in Git beside the code.</dd></div>
+      </dl>
+      <p>It gathers from conversations, code, Git, tests and operations. When what it found is not enough to settle a question, it asks the person who has the say.</p>
+    </div>
+  </section>
+  <section class="section case" id="stands">
+    <div><h2>Where it stands.</h2></div>
+    <div class="section-copy">
+      <p>The program does what its specification says: its fixed set of acceptance checks passed in full in September 2026.</p>
+      <p>That isn't the question that matters. The experiment that would show whether agents write better changes with it <strong>hasn't been run</strong>. Until it has, the idea is unproven.</p>
+    </div>
+  </section>
+  <section class="section case">
+    <div><h2>Built on Aphros.</h2></div>
+    <div class="section-copy">
+      <p><a href="/aphros/">Aphros</a> is the memory for one person and one codebase, and you can use it today. Bythos is the company layer above it, with stores of its own.</p>
+    </div>
+  </section>
+  <section class="section case">
+    <div><p class="kicker">Further reading</p><h2>Knowing before building.</h2></div>
+    <div class="section-copy">
+      <ul class="reading unordered">
+        <li><a href="https://kinbase.tools/">Kinbase</a><p>The project site.</p></li>
+        <li><a href={projectRepositories.bythos.href}>{projectRepositories.bythos.label}</a><p>The code, the specification and the results so far.</p></li>
+        <li><a href="https://labs.wander.com/blogs/the-factory-runs-on-bits">The Factory runs on BITs</a><p>Why code can't tell an agent which behavior was intended.</p></li>
+      </ul>
+    </div>
+  </section>
+</Layout>

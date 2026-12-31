@@ -41,13 +41,12 @@ import {featuredArticle as feature, claims, formatDate, herd} from '../data/cent
       <li><h3>Interrupt for judgment.</h3><p>Escalate a decision the agent cannot make. Keep the routine work and its evidence on the board.</p></li>
     </ol>
   </section>
-  <section class="section applications" aria-labelledby="tools-title">
+  <section class="section applications" id="herd" aria-labelledby="tools-title">
     <h2 id="tools-title">The same idea, eighteen kinds of work.</h2>
     <div class="tile-grid">
-      {herd.map((tool, i) => {
-        const Tile = tool.href ? 'a' : 'div';
-        return <Tile href={tool.href} class:list={['tile', i % 2 && 'alt']}><span>{tool.kind}</span><h3 class:list={tool.name.length >= 11 && "long-name"}>{tool.name}</h3><p class="role">{tool.title}</p><p>{tool.line}</p><span class="read">{tool.more}</span></Tile>;
-      })}
+      {herd.map((tool, i) =>
+        <a href={tool.href} class:list={['tile', i % 2 && 'alt']}><span>{tool.kind}</span><h3 class:list={tool.name.length >= 11 && "long-name"}>{tool.name}</h3><p class="role">{tool.title}</p><p>{tool.line}</p><span class="read">{tool.more}</span></a>
+      )}
     </div>
   </section>
   <section class="section latest" aria-labelledby="latest-title">

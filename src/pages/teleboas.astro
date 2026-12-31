@@ -1,0 +1,45 @@
+---
+import Layout from '../layouts/CentaurLayout.astro';
+---
+<Layout title="Teleboas" description="Teleboas takes an order for a software change in Slack, shows the plan and waits for a person to say yes.">
+  <section class="pagehead">
+    <p class="kicker">The Centaur in requests</p>
+    <h1>Ask in plain words.<br/>See the plan first.</h1>
+    <p class="lede">Anyone can say what they wish the software did. Teleboas writes that down as an order, shows what would be built, and waits for a person to say yes before the work starts.</p>
+    <p class="byline" data-status="prototype">Early prototype. It has been tested with made-up people and orders, and isn't running anywhere yet.</p>
+    <div class="actions"><a class="primary" href="#works">See how an order goes</a><a href="/synedrion/">See how work is planned</a></div>
+  </section>
+  <section class="section case" id="works">
+    <div><h2>One thread<br/>is one order.</h2></div>
+    <div class="section-copy">
+      <dl class="roles">
+        <div><dt>Say what should be different</dt><dd>Mention it in a Slack thread, in your own words. It answers with the order as it understood it. If your words could mean two things, it asks which.</dd></div>
+        <div><dt>See the plan</dt><dd><a href="/synedrion/">Synedrion</a> turns the order into a plan. The plan appears in the same thread, for the people who may approve it.</dd></div>
+        <div><dt>Say yes</dt><dd>A person on that list types yes under the plan. A changed order gets a new plan and needs a new yes.</dd></div>
+        <div><dt>Follow it</dt><dd>The same thread says when each part is being built, when a draft is ready and when it is merged.</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="section case">
+    <div><h2>What it leaves<br/>to others.</h2></div>
+    <div class="section-copy">
+      <p>Teleboas doesn't plan, build, merge or release anything. It can't approve an order either: it only passes on a yes that a person typed.</p>
+      <p>It takes orders from full members of the workspace, and never from guests or other bots.</p>
+    </div>
+  </section>
+  <section class="section case">
+    <div><h2>What isn't here yet.</h2></div>
+    <div class="section-copy">
+      <p>No team uses it yet, so we can't say how well it reads real orders. It works in Slack and nowhere else. The source is private for now.</p>
+    </div>
+  </section>
+  <section class="section case">
+    <div><p class="kicker">Further reading</p><h2>From a wish to a plan.</h2></div>
+    <div class="section-copy">
+      <ul class="reading unordered">
+        <li><a href="/practice/">The Centaur practice</a><p>Define the result, the boundaries and the evidence before work starts.</p></li>
+        <li><a href="https://www.linkedin.com/pulse/bright-idea-where-put-jeremy-mcentire-t4ugc">A Bright Idea (and where to put it)</a><p>A good idea should find its place without derailing the work in progress.</p></li>
+      </ul>
+    </div>
+  </section>
+</Layout>

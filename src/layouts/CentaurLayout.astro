@@ -1,6 +1,6 @@
 ---
 import Mark from '../components/centaur/Mark.astro';
-import {pages, claims} from '../data/centaur';
+import {menu, herd, claims} from '../data/centaur';
 import '../styles/centaur.css';
 interface Props { title: string; description: string }
 const {title, description} = Astro.props;
@@ -30,13 +30,17 @@ const canonical = new URL(path, 'https://centaur.tools');
     <header class="topbar">
       <a href="/" class="brand" aria-label="Centaur home"><Mark/>Centaur</a>
       <nav aria-label="Main navigation">
-        {pages.map(page => <a href={page.href} aria-current={path===page.href ? 'page': undefined}>{page.label}</a>)}
+        {menu.map(page => <a href={page.href} aria-current={path===page.href ? 'page': undefined}>{page.label}</a>)}
       </nav>
     </header>
     <main id="main" tabindex="-1"><slot/></main>
     <footer>
       <a href="/" class="brand" aria-label="Centaur home"><Mark/>Centaur</a>
       <p>Human judgment. Machine execution. Evidence you can inspect.</p>
+      <nav class="herd-list" aria-label="The herd">
+        <p>The herd</p>
+        <ul>{herd.map(tool => <li><a href={tool.href} aria-current={path===tool.href ? 'page': undefined}>{tool.name}</a></li>)}</ul>
+      </nav>
       <nav class="elsewhere" aria-label="Related sites">
         <a href="https://exemplar.tools/">Exemplar</a>
         <a href="https://kindex.tools/">Kindex</a>

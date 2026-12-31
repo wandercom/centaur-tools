@@ -1,0 +1,51 @@
+---
+import Layout from '../layouts/CentaurLayout.astro';
+import {projectRepositories} from '../data/centaur';
+---
+<Layout title="Ocyrrhoe" description="Ocyrrhoe trains a small model on a large model's answers, with an option to require proof before the small one answers.">
+  <section class="pagehead">
+    <p class="kicker">The Centaur in learning</p>
+    <h1>A small model<br/>learns from a large one.</h1>
+    <p class="lede">Many jobs ask a large model the same kind of question thousands of times. Ocyrrhoe keeps the answers so that a small model of your own can be trained on them, with an option to require proof before it answers.</p>
+    <p class="byline" data-status="public-source">Source is public, under its first name, Apprentice. You install it from the source.</p>
+    <div class="actions"><a class="primary" href="#works">See how it learns</a><a href={projectRepositories.ocyrrhoe.href}>View the source</a></div>
+  </section>
+  <section class="section case" id="works">
+    <div><h2>From copying<br/>to standing in.</h2></div>
+    <div class="section-copy">
+      <dl class="roles">
+        <div><dt>Watch</dt><dd>At first the large model answers everything, and Ocyrrhoe collects the answers.</dd></div>
+        <div><dt>Train</dt><dd>Once there are enough, it can train a small model on them, one that runs on your own machine.</dd></div>
+        <div><dt>Compare</dt><dd>It gives both the same questions and keeps track of how often they agree.</dd></div>
+        <div><dt>Examine</dt><dd>Agreeing is not the same as being right. With the exam turned on, the small model has to pass on cases that a person or an outside record has settled, one kind of question at a time.</dd></div>
+        <div><dt>Take back</dt><dd>With the exam on, one settled mistake sends that kind of question back to the large model.</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="section case">
+    <div><h2>Three settings<br/>to choose first.</h2></div>
+    <div class="section-copy">
+      <dl class="roles">
+        <div><dt>Training needs machines of your own</dt><dd>Real training runs on a Kubernetes cluster with graphics processors and a Google storage bucket. Every other training setting <strong>only writes a record of a run</strong> and trains nothing.</dd></div>
+        <div><dt>The exam is off until you turn it on</dt><dd>Without it, the large model keeps answering however often the two agree.</dd></div>
+        <div><dt>Decide what happens when the money runs out</dt><dd>With the exam on, a kind of question that the small model has not passed is refused once the budget is spent. With the exam off, the small model answers it, <strong>even though it has not passed anything</strong>, unless you set it to stop.</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="section case">
+    <div><h2>Where it fits.</h2></div>
+    <div class="section-copy">
+      <p>It fits work with many similar questions and answers you can check: sorting, pulling out facts, routing and summarizing. For rare questions or hard reasoning, running it can cost more than it saves.</p>
+      <p>It hides common kinds of personal details before they reach a model or a log. Names need an add-on, and no filter catches everything.</p>
+    </div>
+  </section>
+  <section class="section case">
+    <div><p class="kicker">Further reading</p><h2>Learning with a check.</h2></div>
+    <div class="section-copy">
+      <ul class="reading unordered">
+        <li><a href={projectRepositories.ocyrrhoe.href}>{projectRepositories.ocyrrhoe.label}</a><p>The code, the settings and how the exam works.</p></li>
+        <li><a href="https://labs.wander.com/blogs/the-art-of-the-test">The Art of the Test</a><p>A test should fail when a promise is broken.</p></li>
+      </ul>
+    </div>
+  </section>
+</Layout>
