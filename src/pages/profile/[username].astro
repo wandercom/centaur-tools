@@ -42,7 +42,7 @@ const displayName = profile?.display_name || profile?.username || username;
 <BaseLayout title={`${displayName} — Centaur`} description="A builder's profile and registered tools on centaur.tools.">
   <Nav />
 
-  <main class="max-w-5xl mx-auto px-6 pt-8 pb-20">
+  <main id="main" tabindex="-1" class="max-w-5xl mx-auto px-6 pt-8 pb-20">
     {fetchError && (
       <div class="py-16 text-center">
         <p class="text-body mb-3">{fetchError}</p>

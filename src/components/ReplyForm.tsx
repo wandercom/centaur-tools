@@ -36,7 +36,7 @@ export default function ReplyForm({ threadId }: { threadId: string }) {
         onChange={(e) => setBody(e.target.value)}
         placeholder="Write a reply..."
         rows={4}
-        className="w-full px-4 py-2.5 bg-surface border border-rule rounded text-primary text-base focus:outline-none focus:border-emphasis transition-colors placeholder:text-quiet resize-none"
+        className="w-full px-4 py-2.5 bg-surface border border-rule rounded text-primary text-base focus:border-emphasis transition-colors placeholder:text-quiet resize-none"
       />
       {error && <p className="text-error text-sm">{error}</p>}
       <button

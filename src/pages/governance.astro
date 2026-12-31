@@ -7,7 +7,7 @@ import Footer from '../components/Footer.astro';
 <BaseLayout title="About — Centaur" description="What centaur.tools is and how it works.">
   <Nav active="governance" />
 
-  <main class="max-w-3xl mx-auto px-6 pt-8 pb-20">
+  <main id="main" tabindex="-1" class="max-w-3xl mx-auto px-6 pt-8 pb-20">
     <h1 class="text-3xl font-medium text-primary tracking-tight mb-6">About</h1>
 
     <div class="space-y-5 text-body leading-relaxed mb-12">
@@ -38,7 +38,7 @@ import Footer from '../components/Footer.astro';
 
       <div>
         <h3 class="text-base font-medium text-primary mb-2">How do I register a tool?</h3>
-        <p class="text-body leading-relaxed">Sign in with GitHub and go to <a href="/submit" class="text-emphasis hover:opacity-70 transition-opacity">Submit</a>. You'll need a name, description, problem statement, and repository URL. The problem statement is the key field — that's what the proximity engine matches on.</p>
+        <p class="text-body leading-relaxed">Sign in with GitHub and go to <a href="/submit" class="text-emphasis underline! underline-offset-4 hover:opacity-70 transition-opacity">Submit</a>. You'll need a name, description, problem statement, and repository URL. The problem statement is the key field — that's what the proximity engine matches on.</p>
       </div>
 
       <div>

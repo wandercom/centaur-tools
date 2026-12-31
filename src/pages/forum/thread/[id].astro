@@ -58,7 +58,7 @@ const pageTitle = thread ? `${thread.title} — Forum — Centaur` : 'Thread —
 <BaseLayout title={pageTitle} description="Forum discussion thread on centaur.tools">
   <Nav active="forum" />
 
-  <main class="max-w-3xl mx-auto px-6 pt-8 pb-20 min-h-screen">
+  <main id="main" tabindex="-1" class="max-w-3xl mx-auto px-6 pt-8 pb-20 min-h-screen">
     {fetchError && (
       <div class="py-16 text-center">
         <p class="text-body mb-3">{fetchError}</p>
@@ -102,7 +102,7 @@ const pageTitle = thread ? `${thread.title} — Forum — Centaur` : 'Thread —
             {thread.tool.tags && thread.tool.tags.length > 0 && (
               <div class="flex items-center gap-2 mt-2">
                 {thread.tool.tags.slice(0, 4).map((tag: string) => (
-                  <span class="font-mono text-[11px] font-medium text-secondary px-1.5 py-0.5 border border-rule rounded">
+                  <span class="font-mono text-xs font-medium text-secondary px-1.5 py-0.5 border border-rule rounded">
                     {tag}
                   </span>
                 ))}

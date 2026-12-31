@@ -156,7 +156,7 @@ export default function SubmitForm() {
             onChange={update('name')}
             placeholder="e.g., kindex"
             required
-            className="w-full px-4 py-2.5 bg-surface border border-rule rounded text-primary text-base focus:outline-none focus:border-emphasis transition-colors placeholder:text-quiet"
+            className="w-full px-4 py-2.5 bg-surface border border-rule rounded text-primary text-base focus:border-emphasis transition-colors placeholder:text-quiet"
           />
         </div>
 
@@ -171,7 +171,7 @@ export default function SubmitForm() {
             onChange={update('description')}
             placeholder="One-liner about what it does"
             required
-            className="w-full px-4 py-2.5 bg-surface border border-rule rounded text-primary text-base focus:outline-none focus:border-emphasis transition-colors placeholder:text-quiet"
+            className="w-full px-4 py-2.5 bg-surface border border-rule rounded text-primary text-base focus:border-emphasis transition-colors placeholder:text-quiet"
           />
         </div>
 
@@ -189,7 +189,7 @@ export default function SubmitForm() {
             placeholder="Describe the problem your tool addresses..."
             rows={4}
             required
-            className="w-full px-4 py-2.5 bg-surface border border-rule rounded text-primary text-base focus:outline-none focus:border-emphasis transition-colors placeholder:text-quiet resize-none"
+            className="w-full px-4 py-2.5 bg-surface border border-rule rounded text-primary text-base focus:border-emphasis transition-colors placeholder:text-quiet resize-none"
           />
         </div>
 
@@ -204,7 +204,7 @@ export default function SubmitForm() {
             onChange={update('repo_url')}
             placeholder="https://github.com/..."
             required
-            className="w-full px-4 py-2.5 bg-surface border border-rule rounded text-primary text-base focus:outline-none focus:border-emphasis transition-colors placeholder:text-quiet"
+            className="w-full px-4 py-2.5 bg-surface border border-rule rounded text-primary text-base focus:border-emphasis transition-colors placeholder:text-quiet"
           />
         </div>
 
@@ -216,7 +216,7 @@ export default function SubmitForm() {
             value={form.language}
             onChange={update('language')}
             placeholder="e.g., Python, TypeScript, Rust"
-            className="w-full px-4 py-2.5 bg-surface border border-rule rounded text-primary text-base focus:outline-none focus:border-emphasis transition-colors placeholder:text-quiet"
+            className="w-full px-4 py-2.5 bg-surface border border-rule rounded text-primary text-base focus:border-emphasis transition-colors placeholder:text-quiet"
           />
         </div>
 
@@ -229,7 +229,7 @@ export default function SubmitForm() {
             value={form.tags}
             onChange={update('tags')}
             placeholder="knowledge-graph, mcp, memory, ai-tools"
-            className="w-full px-4 py-2.5 bg-surface border border-rule rounded text-primary text-base focus:outline-none focus:border-emphasis transition-colors placeholder:text-quiet"
+            className="w-full px-4 py-2.5 bg-surface border border-rule rounded text-primary text-base focus:border-emphasis transition-colors placeholder:text-quiet"
           />
         </div>
 
@@ -246,7 +246,7 @@ export default function SubmitForm() {
             value={form.fork_parent_slug}
             onChange={update('fork_parent_slug')}
             placeholder="kindex, signet"
-            className="w-full px-4 py-2.5 bg-surface border border-rule rounded text-primary text-base focus:outline-none focus:border-emphasis transition-colors placeholder:text-quiet"
+            className="w-full px-4 py-2.5 bg-surface border border-rule rounded text-primary text-base focus:border-emphasis transition-colors placeholder:text-quiet"
           />
         </div>
 

@@ -131,23 +131,23 @@ export default function SearchTools() {
         placeholder="Search..."
         value={query}
         onChange={e => handleSearch(e.target.value)}
-        className="w-full px-4 py-2.5 bg-surface border border-rule rounded text-primary text-base focus:outline-none focus:border-emphasis transition-colors placeholder:text-quiet"
+        className="w-full px-4 py-2.5 bg-surface border border-rule rounded text-primary text-base focus:border-emphasis transition-colors placeholder:text-quiet"
       />
 
       {/* Controls — secondary text, emphasis weight on active */}
       {!loading && !error && tools.length > 0 && (
-        <div className="flex items-baseline justify-between mt-6 mb-2">
-          <div className="flex items-baseline gap-4 text-[13px]">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3 mt-6 mb-2">
+          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2 text-[13px]">
             <span className="text-secondary tabular-nums">{filtered.length} tools</span>
             {languages.length > 1 && (
               <>
-                <button onClick={() => setLangFilter(null)}
-                  className={!langFilter ? 'font-medium text-primary' : 'text-secondary hover:text-primary transition-colors'}>
+                <button onClick={() => setLangFilter(null)} aria-pressed={!langFilter}
+                  className={!langFilter ? 'font-medium text-primary underline underline-offset-4 decoration-2' : 'text-secondary hover:text-primary transition-colors'}>
                   All
                 </button>
                 {languages.map(lang => (
-                  <button key={lang} onClick={() => setLangFilter(langFilter === lang ? null : lang)}
-                    className={'flex items-center gap-1.5 ' + (langFilter === lang ? 'font-medium text-primary' : 'text-secondary hover:text-primary transition-colors')}>
+                  <button key={lang} aria-pressed={langFilter === lang} onClick={() => setLangFilter(langFilter === lang ? null : lang)}
+                    className={'flex items-center gap-1.5 ' + (langFilter === lang ? 'font-medium text-primary underline underline-offset-4 decoration-2' : 'text-secondary hover:text-primary transition-colors')}>
                     <span className="w-2 h-2 rounded-full" style={{ backgroundColor: LANG_DOT[lang] || '#a3a3a3' }} />
                     {lang}
                   </button>
@@ -155,10 +155,10 @@ export default function SearchTools() {
               </>
             )}
           </div>
-          <div className="flex items-baseline gap-4 text-[13px]">
+          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2 text-[13px]">
             {(['newest', 'votes', 'name'] as SortKey[]).map(k => (
-              <button key={k} onClick={() => setSort(k)}
-                className={sort === k ? 'font-medium text-primary' : 'text-secondary hover:text-primary transition-colors'}>
+              <button key={k} onClick={() => setSort(k)} aria-pressed={sort === k}
+                className={sort === k ? 'font-medium text-primary underline underline-offset-4 decoration-2' : 'text-secondary hover:text-primary transition-colors'}>
                 {k === 'newest' ? 'New' : k === 'votes' ? 'Top' : 'A–Z'}
               </button>
             ))}
@@ -191,28 +191,28 @@ export default function SearchTools() {
         <div>
           {filtered.map(tool => (
             <a key={tool.slug} href={`/tools/${tool.slug}`}
-              className="group grid grid-cols-[1fr_140px_100px] gap-6 py-5 border-b border-rule hover:bg-surface transition-colors -mx-4 px-4 rounded no-underline [&_*]:no-underline">
+              className="group grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,1fr)_140px_100px] gap-x-6 gap-y-2 py-5 border-b border-rule hover:bg-surface transition-colors -mx-4 px-4 rounded no-underline [&_*]:no-underline">
 
               {/* Col 1: content */}
-              <div className="min-w-0">
+              <div className="min-w-0 col-span-2 sm:col-span-1">
                 <h3 className="text-xl font-medium text-primary leading-snug group-hover:text-emphasis transition-colors">
                   {tool.name}
                 </h3>
                 <p className="text-body mt-1 line-clamp-1">{tool.description}</p>
-                <div className="flex items-center gap-2 mt-2">
+                <div className="flex flex-wrap items-center gap-2 mt-2">
                   {(tool.tags || []).slice(0, 4).map(tag => (
                     <span key={tag}
                       onClick={(e) => { e.preventDefault(); handleSearch(tag); }}
-                      className="font-mono text-[11px] font-medium text-secondary px-1.5 py-0.5 border border-rule rounded cursor-pointer hover:border-rule-strong hover:text-primary transition-colors">{tag}</span>
+                      className="font-mono text-xs font-medium text-secondary px-1.5 py-0.5 border border-rule rounded cursor-pointer hover:border-rule-strong hover:text-primary transition-colors">{tag}</span>
                   ))}
-                  {(tool.tags || []).length > 4 && <span className="text-[11px] text-quiet">+{tool.tags.length - 4}</span>}
+                  {(tool.tags || []).length > 4 && <span className="text-xs text-quiet">+{tool.tags.length - 4}</span>}
                 </div>
               </div>
 
               {/* Col 2: language + author */}
-              <div className="text-right self-center">
+              <div className="sm:text-right self-center">
                 {tool.language && (
-                  <div className="flex items-center justify-end gap-1.5 mb-0.5">
+                  <div className="flex items-center sm:justify-end gap-1.5 mb-0.5">
                     <span className="w-2 h-2 rounded-full" style={{ backgroundColor: LANG_DOT[tool.language] || '#a3a3a3' }} />
                     <span className="text-[13px] text-secondary">{tool.language}</span>
                   </div>

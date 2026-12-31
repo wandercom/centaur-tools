@@ -50,28 +50,28 @@ const extraTags = (tags || []).length > 4 ? tags.length - 4 : 0;
 
 <a
   href={`/tools/${slug}`}
-  class="group grid grid-cols-[1fr_140px_100px] gap-6 py-5 border-b border-rule hover:bg-surface transition-colors -mx-4 px-4 rounded"
+  class="group grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,1fr)_140px_100px] gap-x-6 gap-y-2 py-5 border-b border-rule hover:bg-surface transition-colors -mx-4 px-4 rounded"
 >
   <!-- Col 1: content -->
-  <div class="min-w-0">
+  <div class="min-w-0 col-span-2 sm:col-span-1">
     <h3 class="text-xl font-medium text-primary leading-snug group-hover:text-emphasis transition-colors">
       {name}
     </h3>
     <p class="text-body mt-1 line-clamp-1">{description}</p>
-    <div class="flex items-center gap-2 mt-2">
+    <div class="flex flex-wrap items-center gap-2 mt-2">
       {displayTags.map((tag) => (
-        <span class="font-mono text-[11px] font-medium text-secondary px-1.5 py-0.5 border border-rule rounded">
+        <span class="font-mono text-xs font-medium text-secondary px-1.5 py-0.5 border border-rule rounded">
           {tag}
         </span>
       ))}
-      {extraTags > 0 && <span class="text-[11px] text-quiet">+{extraTags}</span>}
+      {extraTags > 0 && <span class="text-xs text-quiet">+{extraTags}</span>}
     </div>
   </div>
 
   <!-- Col 2: language + author -->
-  <div class="text-right self-center">
+  <div class="sm:text-right self-center">
     {language && (
-      <div class="flex items-center justify-end gap-1.5 mb-0.5">
+      <div class="flex items-center sm:justify-end gap-1.5 mb-0.5">
         <span class="w-2 h-2 rounded-full" style={`background-color: ${dotColor}`} />
         <span class="text-[13px] text-secondary">{language}</span>
       </div>
@@ -86,7 +86,7 @@ const extraTags = (tags || []).length > 4 ? tags.length - 4 : 0;
     {showEdit && (
       <a
         href={`/tools/${slug}/edit`}
-        class="text-[11px] text-secondary hover:text-primary transition-colors"
+        class="text-xs text-secondary hover:text-primary transition-colors"
         onclick="event.stopPropagation();"
       >
         Edit

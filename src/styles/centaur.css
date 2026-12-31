@@ -77,7 +77,7 @@ footer p{font-size:.875rem;color:var(--muted);align-self:center}
 .herd-list a{display:inline-block;padding-block:6px;text-decoration:none}
 .herd-list a:is(:hover,[aria-current]){text-decoration:underline;text-underline-offset:4px}
 @media(max-width:1000px){.hero{gap:30px}.widebreak{display:none}.case,.latest{gap:28px 45px}}
-@media(max-width:720px){h1{font-size:var(--kd-fontSize-display);line-height:var(--kd-lineHeight-display)}.pagehead h1{font-size:var(--kd-fontSize-display_hsm);line-height:var(--kd-lineHeight-display_hsm)}.topbar{gap:4px;align-items:flex-start;flex-direction:column;padding:8px 0 12px}.topbar nav{gap:4px 20px}.hero,.case,.latest,.steps,.tile-grid{grid-template-columns:minmax(0,1fr)}.hero{padding:48px 0;gap:32px}.hero-figure{max-width:390px;width:100%}.hero-figure svg{aspect-ratio:4/3}.section{padding:40px 0}.case,.latest{gap:21px}.lede{margin-top:20px}.pagehead{padding:48px 0 40px}footer{grid-template-columns:1fr;gap:12px}.elsewhere{grid-column:1}}
+@media(max-width:720px){h1{font-size:var(--kd-fontSize-display);line-height:var(--kd-lineHeight-display)}.pagehead h1{font-size:var(--kd-fontSize-display_hsm);line-height:var(--kd-lineHeight-display_hsm)}.topbar{gap:4px;align-items:flex-start;flex-direction:column;padding:8px 0 12px}.topbar nav{gap:4px 20px}.hero,.case,.latest,.steps,.tile-grid{grid-template-columns:minmax(0,1fr)}.hero{padding:48px 0;gap:32px}.hero-figure{max-width:390px;width:100%}.hero-figure text{font-size:20px}.section{padding:40px 0}.case,.latest{gap:21px}.lede{margin-top:20px}.pagehead{padding:48px 0 40px}footer{grid-template-columns:1fr;gap:12px}.elsewhere{grid-column:1}}
 @media(max-width:365px){.topbar nav{gap:3px 14px}.steps li{padding-right:0}summary span{display:block;margin-left:20px}}
 .motion-intro{max-width:70ch;color:var(--muted)}
 .motion-example{margin:24px 0;padding:22px;border-radius:var(--f-radius);background:var(--f-panel)}
@@ -91,3 +91,4 @@ footer p{font-size:.875rem;color:var(--muted);align-self:center}
 .motion-grid dd small{font-size:.55em;white-space:nowrap}
 .motion-grid dd span{font-size:.88rem}
 @media(max-width:365px){.motion-example{padding:16px}.motion-grid{grid-template-columns:1fr}}
+@media(forced-colors:active){.hero-figure svg [stroke]{stroke:CanvasText}.hero-figure svg [fill="#000"],.hero-figure svg [fill="#202020"]{fill:CanvasText}.hero-figure svg [fill="#f7f7f7"]{fill:Canvas}}

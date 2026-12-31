@@ -104,7 +104,7 @@ export default function EditForm({ slug }: { slug: string }) {
           type="text"
           value={description}
           onChange={e => setDescription(e.target.value)}
-          className="w-full px-4 py-2.5 bg-surface border border-rule rounded text-primary text-base focus:outline-none focus:border-emphasis transition-colors"
+          className="w-full px-4 py-2.5 bg-surface border border-rule rounded text-primary text-base focus:border-emphasis transition-colors"
         />
       </div>
 
@@ -114,7 +114,7 @@ export default function EditForm({ slug }: { slug: string }) {
           value={problemStatement}
           onChange={e => setProblemStatement(e.target.value)}
           rows={5}
-          className="w-full px-4 py-2.5 bg-surface border border-rule rounded text-primary text-base focus:outline-none focus:border-emphasis transition-colors resize-none"
+          className="w-full px-4 py-2.5 bg-surface border border-rule rounded text-primary text-base focus:border-emphasis transition-colors resize-none"
         />
       </div>
 
@@ -124,7 +124,7 @@ export default function EditForm({ slug }: { slug: string }) {
           type="url"
           value={repoUrl}
           onChange={e => setRepoUrl(e.target.value)}
-          className="w-full px-4 py-2.5 bg-surface border border-rule rounded text-primary text-base focus:outline-none focus:border-emphasis transition-colors"
+          className="w-full px-4 py-2.5 bg-surface border border-rule rounded text-primary text-base focus:border-emphasis transition-colors"
         />
       </div>
 
@@ -134,7 +134,7 @@ export default function EditForm({ slug }: { slug: string }) {
           type="text"
           value={language}
           onChange={e => setLanguage(e.target.value)}
-          className="w-full px-4 py-2.5 bg-surface border border-rule rounded text-primary text-base focus:outline-none focus:border-emphasis transition-colors"
+          className="w-full px-4 py-2.5 bg-surface border border-rule rounded text-primary text-base focus:border-emphasis transition-colors"
         />
       </div>
 
@@ -144,7 +144,7 @@ export default function EditForm({ slug }: { slug: string }) {
           type="text"
           value={tags}
           onChange={e => setTags(e.target.value)}
-          className="w-full px-4 py-2.5 bg-surface border border-rule rounded text-primary text-base focus:outline-none focus:border-emphasis transition-colors"
+          className="w-full px-4 py-2.5 bg-surface border border-rule rounded text-primary text-base focus:border-emphasis transition-colors"
         />
       </div>
 
@@ -153,7 +153,7 @@ export default function EditForm({ slug }: { slug: string }) {
         <input
           type="text"
           placeholder="kindex, signet"
-          className="w-full px-4 py-2.5 bg-surface border border-rule rounded text-primary text-base focus:outline-none focus:border-emphasis transition-colors placeholder:text-quiet"
+          className="w-full px-4 py-2.5 bg-surface border border-rule rounded text-primary text-base focus:border-emphasis transition-colors placeholder:text-quiet"
         />
         <p className="text-quiet text-xs mt-1">Slugs of related tools on centaur.tools</p>
       </div>

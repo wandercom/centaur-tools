@@ -7,7 +7,7 @@ import Footer from '../components/Footer.astro';
 <BaseLayout title="Privacy Policy — Centaur" description="How centaur.tools handles your data.">
   <Nav />
 
-  <main class="max-w-3xl mx-auto px-6 pt-8 pb-20">
+  <main id="main" tabindex="-1" class="max-w-3xl mx-auto px-6 pt-8 pb-20">
     <h1 class="text-3xl font-medium text-primary tracking-tight mb-6">Privacy Policy</h1>
 
     <p class="text-body leading-relaxed mb-10">Last updated: March 2026</p>
@@ -35,7 +35,7 @@ import Footer from '../components/Footer.astro';
       <section>
         <h2 class="text-xl font-medium text-primary mb-3">Third parties</h2>
         <ul class="list-disc list-inside space-y-2 text-body leading-relaxed">
-          <li><strong>GitHub</strong> — OAuth authentication. Their <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" class="text-emphasis hover:opacity-70 transition-opacity">privacy policy</a> applies to their service.</li>
+          <li><strong>GitHub</strong> — OAuth authentication. Their <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" class="text-emphasis underline! underline-offset-4 hover:opacity-70 transition-opacity">privacy policy</a> applies to their service.</li>
           <li><strong>Fly.io</strong> — Application hosting.</li>
           <li><strong>Google Gemini API</strong> — We send tool problem statements to generate embeddings for proximity matching. No user profile data is sent.</li>
         </ul>
@@ -43,7 +43,7 @@ import Footer from '../components/Footer.astro';
 
       <section>
         <h2 class="text-xl font-medium text-primary mb-3">Your rights</h2>
-        <p class="text-body leading-relaxed">You can <strong>download all your data</strong> and <strong>delete your account</strong> from your <a href="/dashboard" class="text-emphasis hover:opacity-70 transition-opacity">Account settings</a>. These are available to all users, regardless of jurisdiction.</p>
+        <p class="text-body leading-relaxed">You can <strong>download all your data</strong> and <strong>delete your account</strong> from your <a href="/dashboard" class="text-emphasis underline! underline-offset-4 hover:opacity-70 transition-opacity">Account settings</a>. These are available to all users, regardless of jurisdiction.</p>
       </section>
 
       <section>
@@ -53,7 +53,7 @@ import Footer from '../components/Footer.astro';
 
       <section>
         <h2 class="text-xl font-medium text-primary mb-3">Contact</h2>
-        <p class="text-body leading-relaxed">Questions? Post in the <a href="/forum" class="text-emphasis hover:opacity-70 transition-opacity">forum</a>.</p>
+        <p class="text-body leading-relaxed">Questions? Post in the <a href="/forum" class="text-emphasis underline! underline-offset-4 hover:opacity-70 transition-opacity">forum</a>.</p>
       </section>
     </div>
   </main>
