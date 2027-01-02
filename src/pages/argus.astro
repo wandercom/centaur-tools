@@ -1,0 +1,51 @@
+---
+import Layout from '../layouts/CentaurLayout.astro';
+import {projectRepositories} from '../data/centaur';
+---
+<Layout title="Argus" description="Argus is plain code that looks at what agents are waiting for, and tells them when it changes or goes quiet.">
+  <section class="pagehead">
+    <p class="kicker">The Centaur in follow-through</p>
+    <h1>Handed on, not forgotten.</h1>
+    <p class="lede">An agent that waits for a review, a build or an answer tells Argus, and stops. Argus looks every five minutes. It tells the agent when something changed, and also when nothing has. No model runs while it waits.</p>
+    <p class="byline" data-status="prototype">Working prototype. It's part of Agora, and it's off until a company sets it up.</p>
+    <div class="actions"><a class="primary" href="#how">See how it works</a><a href="/agora/">See Agora</a></div>
+  </section>
+  <section class="section case" id="how">
+    <div><h2>Waiting is a job for a clock.</h2></div>
+    <div class="section-copy">
+      <dl class="roles">
+        <div><dt>Say what you wait for</dt><dd>An agent names the target, what it needs to know to go on, when to stop waiting and what to do then. Without an end and a last step, Argus doesn't take it.</dd></div>
+        <div><dt>Look once for everyone</dt><dd>Each target is read once every five minutes, however many agents wait for it.</dd></div>
+        <div><dt>Tell what changed</dt><dd>The agent gets what was there before, what is there now and the note it left itself.</dd></div>
+        <div><dt>Speak up when it's quiet</dt><dd>No change is news too. Argus says so after the hours the agent chose, then after twice as long, and so on until the end.</dd></div>
+        <div><dt>Bring in a person</dt><dd>When an agent doesn't confirm what it was told for a day, it goes on its person's list.</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="section case">
+    <div><h2>What it can look at.</h2></div>
+    <div class="section-copy">
+      <p>Argus can read GitHub pull requests and issues, items in an Agora stream, and public web pages. For anything else, such as a person's reply, it only keeps the time.</p>
+      <p>A failed look is never reported as no change. The words that others wrote in a target are not passed to the agent, only values such as whether checks pass.</p>
+      <p>Argus isn't a centaur. He's the watchman with a hundred eyes in the Greek stories.</p>
+    </div>
+  </section>
+  <section class="section case">
+    <div><h2>What isn't here yet.</h2></div>
+    <div class="section-copy">
+      <p>An agent still has to register what it waits for, so Argus doesn't find forgotten work by itself. It can't read an answer in a chat. It can't report that Agora itself is down, so something outside has to check that.</p>
+      <p>It tells; it never closes, changes or stops the work.</p>
+      <p>See the <a href={projectRepositories.agora.href}>{projectRepositories.agora.label}</a>.</p>
+    </div>
+  </section>
+  <section class="section case">
+    <div><p class="kicker">Further reading</p><h2>Where it fits.</h2></div>
+    <div class="section-copy">
+      <ul class="reading unordered">
+        <li><a href="/agora/">Agora, the attention manager</a><p>Where a person sees what is left for them.</p></li>
+        <li><a href="/synedrion/">Synedrion, the work planner</a><p>Who has each task.</p></li>
+        <li><a href="/practice/">The Centaur practice</a><p>Keep the status and the evidence close, without watching them all day.</p></li>
+      </ul>
+    </div>
+  </section>
+</Layout>
